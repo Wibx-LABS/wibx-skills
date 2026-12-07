@@ -1,6 +1,6 @@
 # Bora: identidade para decks (PROVISÓRIA)
 
-Medido de `boraclub.digital` e do app Bora.Club (white label `wibxcoin/wiboo.mobile`, prints da App Store) em
+Medido de `boraclub.digital` e do app Bora (white label `wibxcoin/wiboo.mobile`, prints da App Store) em
 2026-12-07. **Não é a identidade oficial.** A oficial está na plataforma do Dom, em manutenção; quando chegar,
 ela vence este arquivo e o `brand.json`. Deck Bora feito antes disso leva a ressalva no briefing.
 
@@ -23,11 +23,15 @@ Arquivo do site, sem edição.
 | Tinta / Preto | `#111111` / `#000000` | fundo de slide / palco e fundo de dados |
 | Card | `#1a1a1a` | cards e superfícies |
 | Cinza / Branco | `#808285` / `#ffffff` | texto de apoio / texto |
-| Verdes do app | `#13c000` / `#0ca400` / `#049f04` | segunda cor de dado (`--viz-accent-2`) e diagramas; nunca título |
-| Verde profundo / Amarelo | `#021400` / `#f8f830` | só em diagrama (mapa `diagram-map.json`); fora do starter |
+| Verde | `#049f04` | fundo do slide todo verde (`.on-green`) |
+| Verdes claros | `#13c000` / `#0ca400` | elementos no slide verde (blocos, cards, pixels, linhas) e segunda cor de dado (`--viz-accent-2`) |
+| Verde profundo | `#021400` | no slide verde: texto sobre verde claro, card secundário, linha, marca-texto |
+| Amarelo | `#f8f830` | só em diagrama (mapa `diagram-map.json`); fora do starter |
 
 Origem cor por cor: não registrada (o `brand.json` registra só "site + prints do app").
-Proporção: escuro domina, lima é a única cor de marca no slide.
+Proporção: escuro domina. Lima é a cor de marca no slide escuro e na faixa lima. Alguns slides podem ser todo verdes
+(`.on-green`, no starter: Passos e Números): fundo `#049f04`, elementos só em tons de verde, título branco, sem lima
+(Caio, 2026-12-07).
 
 ## Tipografia
 
@@ -40,6 +44,7 @@ Proporção: escuro domina, lima é a única cor de marca no slide.
 |---|---|
 | Pixels cheios e vazados (quadradinhos do site) | `.px-field`, hook `bora-pixels` |
 | Faixa lima cheia | slide `.on-lime` (manifesto) |
+| Slide todo verde, elementos em verde | slide `.on-green` (passos, números) |
 | Tag lima em caixa alta | `.tag`, `.kicker` |
 | Passos como missões | `.steps`, hook `bora-steps` |
 | Letreiro de mecânicas | `.mq`, hook `bora-marquee` |
@@ -58,10 +63,10 @@ Proporção: escuro domina, lima é a única cor de marca no slide.
 
 ## O que quebra a identidade
 
-Fundo claro; lima em texto longo; verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
+Fundo claro; lima em texto longo; lima dentro do slide verde; o nome "Bora Club" (a marca é só "Bora"); verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
 título em caixa baixa ou em fonte estreita.
 
 ## Telas do app
 
-`assets/app/tela-1..5.webp`: telas do app Bora.Club recortadas dos prints da App Store em 2026-12-07. Partes
+`assets/app/tela-1..5.webp`: telas do app Bora recortadas dos prints da App Store em 2026-12-07. Partes
 `BORA_APP_1..5`, para o componente `phone`. Quando o app mudar, trocar os prints.

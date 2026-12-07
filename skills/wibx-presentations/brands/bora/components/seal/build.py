@@ -6,7 +6,7 @@
 Monta a cena do zero (o símbolo da seta no círculo vem do logo oficial, último path do SVG), grava o .blend
 e, com --frames, renderiza o laço (120 quadros = 4 s a 30 fps, quadro 121 = quadro 1) com fundo transparente.
 --still grava uma pose parada em 2x para o PDF. A montagem do WebP fica no make.sh.
-Referência visual: o selo recortado do botão Play no app Bora.Club (roseta verde com miolo escuro).
+Referência visual: o selo recortado do botão Play no app Bora (roseta verde com miolo escuro).
 """
 import argparse
 import math

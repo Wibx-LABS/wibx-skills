@@ -76,6 +76,22 @@ h2 { font-size: 80px; line-height: 1.0; }
 .on-lime { background: var(--lime); color: var(--ink); }
 .on-lime .foot, .on-lime .foot .pg, .on-lime .kicker { color: var(--ink); }
 .on-lime .foot .sym path { fill: #111111; }
+/* Slide todo verde (.on-green): fundo verde da marca, elementos em tons de verde (claro #13c000, médio #0ca400,
+   profundo #021400). Título branco; lima não entra, para o slide ficar tonal. */
+.on-green { background: var(--green); color: var(--white); --packet: var(--app); }
+.on-green .kicker, .on-green .foot, .on-green .foot .pg { color: var(--deep); }
+.on-green .foot .sym path { fill: #021400; }
+.on-green .hl { --hl-bg: #021400; --hl-fg: #13c000; --hl-pre: #ffffff; }
+.on-green .px-field i { background: var(--app); }
+.on-green .px-field i.o { background: transparent; box-shadow: inset 0 0 0 3px var(--deep); }
+.on-green .steps .wire path { stroke: var(--deep); stroke-width: 3; }
+.on-green .step .num { background: var(--app); color: var(--deep); }
+.on-green .card { background: var(--deep); }
+.on-green .card .stat, .on-green .card .unit { color: var(--app); }
+.on-green .card.hero .stat, .on-green .card.hero .unit { color: var(--deep); }
+.on-green .card.hero { background: var(--app); color: var(--deep); }
+.on-green .card .desc { color: var(--white); }
+.on-green .card.hero .desc { color: var(--deep); }
 
 /* 01 Capa: símbolo que rola até o lugar e wordmark gigante sangrando no rodapé (o rodapé do site) */
 .cover .logo { position: absolute; left: 128px; top: 96px; width: 230px; }
@@ -199,7 +215,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
   </section>
 
   <!-- 03 Passos (bora-steps) -->
-  <section class="slide" data-hook="bora-steps" data-step="0.45">
+  <section class="slide on-green" data-hook="bora-steps" data-step="0.45">
     <div class="px-field" aria-hidden="true" data-qa-ignore>
       <i style="left:1780px;top:160px"></i><i class="o" style="left:1640px;top:930px"></i><i class="o" style="left:96px;top:930px"></i>
     </div>
@@ -255,7 +271,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
     </div>
     <div class="glow" aria-hidden="true" data-qa-ignore></div>
     <div class="phone-wrap">
-      <div class="vz-phone vz-shots" data-viz="phone" data-interval="2.6" role="img" aria-label="Telas reais do app Bora.Club: início, interações e Bora.Club Play">
+      <div class="vz-phone vz-shots" data-viz="phone" data-interval="2.6" role="img" aria-label="Telas reais do app Bora: início, interações e Play">
         <div class="vz-screen vz-shot"><img src="%%BORA_APP_1%%" alt=""></div>
         <div class="vz-screen vz-shot"><img src="%%BORA_APP_2%%" alt=""></div>
         <div class="vz-screen vz-shot"><img src="%%BORA_APP_3%%" alt=""></div>
@@ -282,7 +298,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
   </section>
 
   <!-- 07 Números -->
-  <section class="slide">
+  <section class="slide on-green">
     <div class="head">
       <div class="kicker" data-r>Resultado</div>
       <h2 data-r>O número que importa</h2>
