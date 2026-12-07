@@ -11,3 +11,11 @@
   --c-good: #d7ff1f; --c-crit: #808285; --ease: cubic-bezier(.23, 1, .32, 1);
   --rp-glow: rgba(215, 255, 31, .25); --rp-logo-h: 56px;
 }
+/* Bora não tem degradê (Caio, 2026-12-07). Este arquivo entra antes do layout, então os seletores levam body para vencer. */
+body .rp-hl { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--viz-accent); }
+body .rp-deco i { background: var(--viz-accent); }
+body .rp-glow::after { display: none; background: none; }
+body .ux-tile.ux-hero { background: var(--c-panel); }
+body .ux-seg[data-fl], body .ux-seg[data-fr] { -webkit-mask-image: none; mask-image: none; }
+body .vz-row.vz-hi .vz-rbar, body .vz-stage.vz-first .vz-sbar, body .vz-roadmap .vz-progress { background: var(--vz-a); }
+body .vz-chart.vz-eq .vz-bar { fill: var(--vz-a); }

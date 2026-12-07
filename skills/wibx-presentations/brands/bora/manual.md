@@ -63,7 +63,7 @@ Proporção: escuro domina. Lima é a cor de marca no slide escuro e na faixa li
 
 ## O que quebra a identidade
 
-Fundo claro; lima em texto longo; lima dentro do slide verde; o nome "Bora Club" (a marca é só "Bora"); verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
+Degradê de qualquer tipo (linear, radial, brilho, máscara que esfuma): Bora é só cor chapada (Caio, 2026-12-07); componentes compartilhados com degradê ganham override chapado no starter e no `report.css`. Fundo claro; lima em texto longo; lima dentro do slide verde; o nome "Bora Club" (a marca é só "Bora"); verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
 título em caixa baixa ou em fonte estreita.
 
 ## Telas do app

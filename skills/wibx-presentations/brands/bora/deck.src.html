@@ -41,7 +41,8 @@ h2 { font-size: 80px; line-height: 1.0; }
 .lime { color: var(--lime); }
 
 /* Marca-texto: o bloco cheio atrás das palavras ("SIMPLE", "Earn WIBX with every interaction").
-   No escuro: bloco lima, texto preto. Na faixa lima: bloco preto, texto lima. Entra varrendo da esquerda. */
+   No escuro: bloco lima, texto preto. Na faixa lima: bloco preto, texto lima. Entra varrendo da esquerda.
+   O linear-gradient abaixo tem uma cor só (bloco chapado); é o jeito de animar o background-size. */
 .hl { --hl-bg: #d7ff1f; --hl-fg: #111111; --hl-pre: #d7ff1f;
   background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 100% 100%; color: var(--hl-fg);
   padding: 0 0.16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -122,11 +123,13 @@ h2 { font-size: 80px; line-height: 1.0; }
 .mech { display: grid; gap: 22px; align-content: start; justify-items: start; }
 .mech p { margin: 0; font: 400 24px/1.45 var(--mono); color: var(--white); }
 
-/* 05 App: celular com telas reais (componente phone, templates/viz) e brilho verde atrás */
+/* Bora não tem degradê (Caio, 2026-12-07): as partes de dados que usam degradê saem em cor chapada */
+.vz-row.vz-hi .vz-rbar, .vz-stage.vz-first .vz-sbar, .vz-roadmap .vz-progress { background: var(--vz-a); }
+.vz-chart.vz-eq .vz-bar { fill: var(--vz-a); }
+
+/* 05 App: celular com telas reais (componente phone, templates/viz) e sem brilho */
 .app .copy { position: absolute; left: 128px; top: 300px; width: 860px; display: grid; gap: 36px; }
 .app .phone-wrap { position: absolute; left: 1240px; top: 110px; transform: scale(1.04); transform-origin: 50% 0; }
-.app .glow { position: absolute; left: 980px; top: 210px; width: 920px; height: 700px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(19, 192, 0, 0.45), rgba(2, 20, 0, 0) 70%); filter: blur(20px); }
 .app .vz-phone { position: relative; }
 .app ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; font: 400 26px var(--mono); }
 .app li::before { content: ''; display: inline-block; width: 14px; height: 14px; background: var(--lime); margin-right: 20px; vertical-align: middle; }
@@ -134,7 +137,7 @@ h2 { font-size: 80px; line-height: 1.0; }
 /* 06 Carteira: o cartão verde do app e o extrato, entrada a entrada */
 .wallet .copy { position: absolute; left: 128px; top: 300px; width: 760px; display: grid; gap: 36px; }
 .wallet .panel { position: absolute; left: 1020px; top: 140px; width: 772px; display: grid; gap: 18px; }
-.bal { border-radius: 28px; padding: 40px 44px; background: linear-gradient(135deg, #13c000 0%, #0ca400 100%); color: var(--black); display: grid; gap: 10px; transform-origin: 50% 50%; }
+.bal { border-radius: 28px; padding: 40px 44px; background: var(--app); color: var(--black); display: grid; gap: 10px; transform-origin: 50% 50%; }
 .bal small { font: 500 22px var(--mono); }
 .bal div { display: flex; align-items: baseline; gap: 16px; }
 .bal b { font: 400 104px/1 var(--display); }
@@ -161,8 +164,6 @@ h2 { font-size: 80px; line-height: 1.0; }
 .close .cta { position: absolute; left: 128px; top: 250px; width: 1100px; display: grid; gap: 48px; justify-items: start; }
 .close h1 { font-size: 220px; line-height: 0.9; }
 .close .seal { position: absolute; right: 120px; top: 170px; width: 640px; height: 640px; }
-.close .seal::before { content: ''; position: absolute; inset: 10%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(19, 192, 0, 0.5), rgba(2, 20, 0, 0) 70%); filter: blur(24px); }
 .close .seal img { position: relative; width: 100%; height: 100%; }
 .close .seal .still { display: none; }
 @media print { .close .seal .anim { display: none; } .close .seal .still { display: block; } }
@@ -269,7 +270,6 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
         <li>Recompensas e experiências exclusivas</li>
       </ul>
     </div>
-    <div class="glow" aria-hidden="true" data-qa-ignore></div>
     <div class="phone-wrap">
       <div class="vz-phone vz-shots" data-viz="phone" data-interval="2.6" role="img" aria-label="Telas reais do app Bora: início, interações e Play">
         <div class="vz-screen vz-shot"><img src="%%BORA_APP_1%%" alt=""></div>
