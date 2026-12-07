@@ -86,15 +86,16 @@ h2 { font-size: 72px; line-height: 1.0; letter-spacing: -0.03em; }
 .ml-card p { margin: 0; font-size: 26px; line-height: 1.35; color: var(--white-d); }
 .ml-card .arrow { position: absolute; right: 40px; bottom: 40px; }
 
-/* 04 Ingressos: colagem inclinada; borda com o nome repetido (o "ENSAIO • ENSAIO" dos tickets do site) */
+/* Ingressos: colagem inclinada; borda com o nome repetido (o "ENSAIO • ENSAIO" dos tickets do site) */
 .tickets { position: absolute; left: 1000px; top: 220px; width: 800px; height: 700px; }
-.tk { position: absolute; width: 400px; height: 270px; border-radius: 30px; padding: 30px; background: var(--c); transform: rotate(var(--r)); }
+.tk { position: absolute; width: 400px; height: 270px; border-radius: 30px; padding: 30px; background: var(--c); transform: rotate(var(--r)); overflow: hidden; }
 .tk .in { width: 100%; height: 100%; border-radius: 16px; background: var(--card); display: grid; align-content: end; padding: 26px; gap: 6px; }
 .tk .in b { font: 800 30px var(--display); text-transform: uppercase; letter-spacing: -0.02em; }
 .tk .in span { font-size: 20px; color: var(--muted); }
 .tk .rim { position: absolute; left: 0; right: 0; top: 4px; overflow: hidden; white-space: nowrap; font: 700 15px var(--display);
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); }
 .tk .rim.b { top: auto; bottom: 4px; }
+.tk .rim span { display: inline-block; }
 .tickets-copy { position: absolute; left: 128px; top: 330px; width: 800px; display: grid; gap: 32px; }
 .tickets-copy h2 { font-size: 62px; }
 
@@ -114,6 +115,29 @@ h2 { font-size: 72px; line-height: 1.0; letter-spacing: -0.03em; }
 .close h1 { font-size: 100px; }
 .close .eq i { width: 44px; }
 .powered { display: inline-flex; align-items: center; gap: 12px; }
+
+/* Onda (componente ml-wave): sinal de áudio com os três lóbulos do M, correndo atrás do título */
+.wave-slide .ml-wave { position: absolute; left: 0; top: 70px; width: 1920px; height: 1080px; }
+.ml-wave path { fill: none; stroke: url(#ml-wave-grad); stroke-linecap: round; }
+.ml-wave .w1 { stroke-width: 7; }
+.ml-wave .w2 { stroke-width: 4; opacity: 0.55; }
+.ml-wave .w3 { stroke-width: 3; opacity: 0.3; }
+.wave-slide .copy { position: absolute; left: 128px; right: 128px; top: 150px; display: grid; gap: 24px; justify-items: center; text-align: center; }
+.wave-slide h2 { font-size: 96px; max-width: 1500px; }
+.wave-slide .lead { position: absolute; left: 0; right: 0; bottom: 170px; margin: 0 auto; text-align: center; max-width: 1200px; }
+
+/* Cartão Gold Edition (componente gold-card, render 3D do Blender): WebP em laço; pose parada no PDF */
+.gold .copy { position: absolute; left: 128px; top: 300px; width: 820px; display: grid; gap: 32px; }
+.gold .stage3d { position: absolute; left: 1050px; top: 110px; width: 680px; height: 864px; }
+.gold .stage3d::before { content: ''; position: absolute; inset: 6% 0 4%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 110, 0, 0.45), rgba(255, 64, 0, 0.12) 60%, transparent); filter: blur(30px); }
+.gold .stage3d::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 0; height: 40px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), transparent); }
+.gold .stage3d img { position: relative; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+.gold .stage3d .still { display: none; }
+@media print { .gold .stage3d .anim { display: none; } .gold .stage3d .still { display: block; } }
+.gold ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 28px; color: var(--white-d); }
+.gold li::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 999px; background: var(--orange); margin-right: 18px; vertical-align: middle; }
 
 /* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
 .deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--muted); }
@@ -137,7 +161,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
 <div class="deck-viewport">
 <div class="deck-stage" id="deckStage">
 
-  <!-- 01 Capa -->
+  <!-- Capa -->
   <section class="slide cover">
     <div class="logo" data-r>%%LOGO%%</div>
     <div class="title">
@@ -151,7 +175,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
     </div>
   </section>
 
-  <!-- 02 Manifesto -->
+  <!-- Manifesto -->
   <section class="slide manifesto">
     <h2 data-r>Conexões reais com quem importa</h2>
     <div class="eq" data-qa-ignore aria-hidden="true">
@@ -160,7 +184,23 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Manifesto</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 03 Cards -->
+  <!-- Onda (componente ml-wave) -->
+  <section class="slide wave-slide" data-hook="ml-wave">
+    <svg class="ml-wave" viewBox="0 0 1920 1080" aria-hidden="true" data-qa-ignore>
+      <defs><linearGradient id="ml-wave-grad" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4000"/><stop offset="1" stop-color="#ff9233"/></linearGradient></defs>
+      <path class="w3" d="M0 541.8L6 533.9L12 526.2L18 519.0L24 512.4L30 506.6L36 501.8L42 498.3L48 496.1L54 495.3L60 496.1L66 498.3L72 502.1L78 507.2L84 513.7L90 521.3L96 529.8L102 538.9L108 548.4L114 558.0L120 567.3L126 576.0L132 583.7L138 590.2L144 595.1L150 598.3L156 599.5L162 598.6L168 595.6L174 590.5L180 583.4L186 574.5L192 564.1L198 552.5L204 540.1L210 527.3L216 514.6L222 502.5L228 491.4L234 481.8L240 474.1L246 468.5L252 465.4L258 464.9L264 467.0L270 471.8L276 479.1L282 488.6L288 500.0L294 513.0L300 527.0L306 541.5L312 556.1L318 570.1L324 583.1L330 594.5L336 604.0L342 611.1L348 615.8L354 617.7L360 616.9L366 613.4L372 607.3L378 599.0L384 588.8L390 577.0L396 564.1L402 550.6L408 537.1L414 524.0L420 511.7L426 500.8L432 491.5L438 484.1L444 478.9L450 476.0L456 475.4L462 477.0L468 480.8L474 486.5L480 493.9L486 502.5L492 512.2L498 522.5L504 533.0L510 543.3L516 553.2L522 562.3L528 570.2L534 576.9L540 582.1L546 585.6L552 587.5L558 587.8L564 586.4L570 583.6L576 579.3L582 573.9L588 567.4L594 560.3L600 552.5L606 544.5L612 536.5L618 528.7L624 521.4L630 514.7L636 508.9L642 504.2L648 500.6L654 498.3L660 497.4L666 497.8L672 499.7L678 503.0L684 507.6L690 513.4L696 520.2L702 527.8L708 536.1L714 544.7L720 553.5L726 562.0L732 570.1L738 577.4L744 583.7L750 588.6L756 592.0L762 593.7L768 593.6L774 591.6L780 587.6L786 581.9L792 574.4L798 565.4L804 555.1L810 544.0L816 532.3L822 520.5L828 509.0L834 498.3L840 488.7L846 480.6L852 474.5L858 470.5L864 468.9L870 469.8L876 473.2L882 479.1L888 487.3L894 497.5L900 509.4L906 522.6L912 536.6L918 550.9L924 565.0L930 578.3L936 590.4L942 600.7L948 609.0L954 614.8L960 618.0L966 618.4L972 616.1L978 611.1L984 603.6L990 593.9L996 582.4L1002 569.6L1008 555.9L1014 541.8L1020 527.9L1026 514.6L1032 502.5L1038 492.0L1044 483.4L1050 477.0L1056 472.9L1062 471.3L1068 472.2L1074 475.5L1080 480.8L1086 488.1L1092 496.9L1098 506.9L1104 517.7L1110 528.8L1116 539.8L1122 550.4L1128 560.1L1134 568.7L1140 575.8L1146 581.4L1152 585.2L1158 587.3L1164 587.6L1170 586.2L1176 583.3L1182 579.0L1188 573.6L1194 567.4L1200 560.6L1206 553.4L1212 546.3L1218 539.4L1224 532.9L1230 527.1L1236 522.2L1242 518.2L1248 515.2L1254 513.2L1260 512.4L1266 512.5L1272 513.6L1278 515.5L1284 518.2L1290 521.4L1296 525.0L1302 528.9L1308 533.0L1314 536.9L1320 540.8L1326 544.3L1332 547.4L1338 550.1L1344 552.3L1350 553.9L1356 555.0L1362 555.4L1368 555.4L1374 554.8L1380 553.7L1386 552.3L1392 550.5L1398 548.4L1404 546.2L1410 543.9L1416 541.6L1422 539.3L1428 537.2L1434 535.2L1440 533.5L1446 532.1L1452 530.9L1458 530.2L1464 529.8L1470 529.7L1476 530.0L1482 530.6L1488 531.5L1494 532.7L1500 534.1L1506 535.6L1512 537.3L1518 539.0L1524 540.7L1530 542.4L1536 544.0L1542 545.4L1548 546.6L1554 547.6L1560 548.3L1566 548.7L1572 548.8L1578 548.6L1584 548.1L1590 547.4L1596 546.4L1602 545.2L1608 543.8L1614 542.3L1620 540.7L1626 539.2L1632 537.6L1638 536.1L1644 534.8L1650 533.7L1656 532.7L1662 532.1L1668 531.7L1674 531.5L1680 531.7L1686 532.2L1692 532.9L1698 533.9L1704 535.1L1710 536.4L1716 537.9L1722 539.4L1728 541.0L1734 542.5L1740 544.0L1746 545.3L1752 546.4L1758 547.3L1764 547.9L1770 548.3L1776 548.4L1782 548.2L1788 547.7L1794 547.0L1800 546.0L1806 544.8L1812 543.4L1818 541.9L1824 540.4L1830 538.8L1836 537.3L1842 535.9L1848 534.6L1854 533.5L1860 532.6L1866 532.0L1872 531.7L1878 531.6L1884 531.8L1890 532.4L1896 533.1L1902 534.2L1908 535.4L1914 536.7L1920 538.2"/>
+      <path class="w2" d="M0 602.9L6 601.1L12 598.2L18 594.1L24 588.9L30 582.7L36 575.5L42 567.6L48 559.0L54 549.7L60 540.1L66 530.2L72 520.3L78 510.4L84 500.8L90 491.8L96 483.4L102 475.9L108 469.5L114 464.3L120 460.6L126 458.4L132 457.8L138 459.1L144 462.1L150 466.8L156 473.4L162 481.6L168 491.4L174 502.6L180 515.0L186 528.4L192 542.5L198 556.9L204 571.4L210 585.7L216 599.4L222 612.1L228 623.6L234 633.6L240 641.7L246 647.8L252 651.7L258 653.2L264 652.3L270 649.0L276 643.2L282 635.1L288 624.9L294 612.8L300 599.0L306 583.9L312 567.7L318 551.0L324 533.9L330 517.1L336 500.7L342 485.3L348 471.2L354 458.6L360 447.9L366 439.3L372 432.9L378 428.9L384 427.4L390 428.3L396 431.5L402 437.0L408 444.6L414 454.0L420 465.0L426 477.4L432 490.7L438 504.7L444 519.1L450 533.5L456 547.5L462 561.0L468 573.5L474 585.0L480 595.1L486 603.7L492 610.6L498 615.9L504 619.3L510 621.0L516 621.0L522 619.3L528 616.0L534 611.3L540 605.4L546 598.3L552 590.2L558 581.4L564 572.1L570 562.4L576 552.5L582 542.7L588 533.1L594 523.8L600 515.0L606 506.8L612 499.5L618 493.0L624 487.5L630 483.0L636 479.6L642 477.5L648 476.5L654 476.7L660 478.2L666 480.9L672 484.8L678 489.8L684 495.9L690 503.0L696 510.9L702 519.7L708 529.1L714 539.0L720 549.3L726 559.6L732 570.0L738 580.0L744 589.5L750 598.4L756 606.4L762 613.2L768 618.7L774 622.8L780 625.2L786 625.9L792 624.8L798 621.8L804 616.9L810 610.1L816 601.6L822 591.5L828 579.9L834 567.1L840 553.2L846 538.7L852 523.8L858 508.8L864 494.1L870 480.0L876 466.9L882 455.1L888 444.9L894 436.6L900 430.4L906 426.4L912 424.9L918 425.9L924 429.3L930 435.1L936 443.3L942 453.6L948 465.8L954 479.7L960 494.9L966 511.0L972 527.7L978 544.6L984 561.3L990 577.5L996 592.6L1002 606.5L1008 618.8L1014 629.2L1020 637.5L1026 643.6L1032 647.4L1038 648.7L1044 647.7L1050 644.5L1056 639.0L1062 631.6L1068 622.5L1074 611.9L1080 600.0L1086 587.3L1092 574.1L1098 560.6L1104 547.2L1110 534.1L1116 521.8L1122 510.3L1128 500.1L1134 491.1L1140 483.7L1146 477.8L1152 473.5L1158 470.9L1164 470.0L1170 470.5L1176 472.6L1182 476.0L1188 480.5L1194 486.1L1200 492.5L1206 499.5L1212 507.0L1218 514.7L1224 522.5L1230 530.1L1236 537.4L1242 544.4L1248 550.7L1254 556.4L1260 561.4L1266 565.6L1272 568.9L1278 571.4L1284 573.1L1290 573.9L1296 574.0L1302 573.4L1308 572.0L1314 570.1L1320 567.7L1326 564.9L1332 561.8L1338 558.4L1344 554.8L1350 551.2L1356 547.6L1362 544.0L1368 540.6L1374 537.4L1380 534.4L1386 531.7L1392 529.3L1398 527.2L1404 525.5L1410 524.2L1416 523.3L1422 522.7L1428 522.6L1434 522.7L1440 523.2L1446 524.0L1452 525.1L1458 526.5L1464 528.1L1470 529.8L1476 531.7L1482 533.7L1488 535.8L1494 537.9L1500 540.0L1506 542.1L1512 544.0L1518 545.9L1524 547.6L1530 549.1L1536 550.4L1542 551.5L1548 552.3L1554 552.9L1560 553.2L1566 553.2L1572 553.0L1578 552.5L1584 551.8L1590 550.8L1596 549.6L1602 548.3L1608 546.7L1614 545.1L1620 543.3L1626 541.5L1632 539.7L1638 537.8L1644 536.0L1650 534.4L1656 532.8L1662 531.4L1668 530.1L1674 529.1L1680 528.3L1686 527.7L1692 527.4L1698 527.4L1704 527.6L1710 528.0L1716 528.7L1722 529.7L1728 530.8L1734 532.2L1740 533.7L1746 535.3L1752 537.1L1758 538.9L1764 540.7L1770 542.5L1776 544.2L1782 545.9L1788 547.4L1794 548.8L1800 550.0L1806 551.0L1812 551.8L1818 552.3L1824 552.6L1830 552.6L1836 552.3L1842 551.8L1848 551.1L1854 550.1L1860 548.9L1866 547.5L1872 546.0L1878 544.3L1884 542.6L1890 540.8L1896 539.0L1902 537.2L1908 535.5L1914 533.8L1920 532.3"/>
+      <path class="w1" d="M0 540.0L6 549.8L12 559.5L18 569.0L24 578.4L30 587.5L36 596.1L42 604.4L48 612.1L54 619.2L60 625.7L66 631.3L72 636.1L78 640.0L84 642.8L90 644.6L96 645.2L102 644.6L108 642.8L114 639.6L120 635.2L126 629.4L132 622.3L138 614.0L144 604.4L150 593.7L156 581.9L162 569.1L168 555.5L174 541.3L180 526.5L186 511.4L192 496.2L198 481.1L204 466.2L210 451.8L216 438.1L222 425.4L228 413.8L234 403.4L240 394.6L246 387.4L252 382.0L258 378.5L264 377.0L270 377.5L276 380.0L282 384.6L288 391.2L294 399.7L300 410.0L306 422.0L312 435.5L318 450.3L324 466.3L330 483.2L336 500.7L342 518.7L348 536.8L354 554.8L360 572.5L366 589.5L372 605.8L378 621.0L384 634.9L390 647.5L396 658.5L402 667.8L408 675.3L414 681.0L420 684.8L426 686.8L432 686.8L438 685.1L444 681.7L450 676.6L456 670.0L462 662.0L468 652.8L474 642.6L480 631.5L486 619.6L492 607.2L498 594.5L504 581.6L510 568.6L516 555.8L522 543.3L528 531.2L534 519.6L540 508.6L546 498.4L552 489.1L558 480.5L564 473.0L570 466.3L576 460.7L582 456.1L588 452.4L594 449.8L600 448.2L606 447.6L612 447.9L618 449.2L624 451.4L630 454.5L636 458.5L642 463.2L648 468.8L654 475.1L660 482.1L666 489.8L672 498.1L678 506.9L684 516.3L690 526.1L696 536.3L702 546.8L708 557.5L714 568.3L720 579.1L726 589.8L732 600.3L738 610.5L744 620.1L750 629.2L756 637.6L762 645.1L768 651.6L774 657.0L780 661.2L786 664.0L792 665.4L798 665.3L804 663.7L810 660.4L816 655.5L822 649.0L828 640.8L834 631.2L840 620.1L846 607.7L852 594.0L858 579.3L864 563.7L870 547.4L876 530.6L882 513.6L888 496.6L894 479.8L900 463.4L906 447.8L912 433.0L918 419.5L924 407.3L930 396.6L936 387.7L942 380.6L948 375.5L954 372.5L960 371.5L966 372.6L972 375.8L978 381.1L984 388.3L990 397.3L996 408.1L1002 420.4L1008 434.0L1014 448.7L1020 464.4L1026 480.7L1032 497.4L1038 514.3L1044 531.1L1050 547.7L1056 563.7L1062 579.0L1068 593.3L1074 606.5L1080 618.5L1086 629.0L1092 638.1L1098 645.6L1104 651.4L1110 655.7L1116 658.3L1122 659.2L1128 658.7L1134 656.6L1140 653.2L1146 648.5L1152 642.7L1158 635.9L1164 628.2L1170 619.8L1176 610.8L1182 601.5L1188 591.9L1194 582.3L1200 572.6L1206 563.2L1212 554.0L1218 545.2L1224 536.9L1230 529.2L1236 522.2L1242 515.8L1248 510.1L1254 505.3L1260 501.1L1266 497.8L1272 495.2L1278 493.4L1284 492.2L1290 491.8L1296 491.9L1302 492.7L1308 494.0L1314 495.7L1320 497.9L1326 500.5L1332 503.3L1338 506.4L1344 509.7L1350 513.2L1356 516.7L1362 520.3L1368 523.9L1374 527.5L1380 531.0L1386 534.5L1392 537.8L1398 540.9L1404 543.9L1410 546.6L1416 549.2L1422 551.5L1428 553.6L1434 555.5L1440 557.1L1446 558.5L1452 559.6L1458 560.5L1464 561.1L1470 561.4L1476 561.6L1482 561.4L1488 561.1L1494 560.5L1500 559.7L1506 558.8L1512 557.6L1518 556.3L1524 554.8L1530 553.2L1536 551.4L1542 549.6L1548 547.7L1554 545.7L1560 543.7L1566 541.6L1572 539.6L1578 537.6L1584 535.6L1590 533.7L1596 531.9L1602 530.1L1608 528.5L1614 527.1L1620 525.8L1626 524.6L1632 523.7L1638 522.9L1644 522.4L1650 522.0L1656 521.8L1662 521.9L1668 522.1L1674 522.6L1680 523.3L1686 524.1L1692 525.2L1698 526.4L1704 527.8L1710 529.3L1716 530.9L1722 532.6L1728 534.5L1734 536.3L1740 538.3L1746 540.2L1752 542.2L1758 544.1L1764 545.9L1770 547.7L1776 549.4L1782 551.0L1788 552.5L1794 553.8L1800 555.0L1806 556.0L1812 556.8L1818 557.4L1824 557.8L1830 558.0L1836 558.0L1842 557.7L1848 557.3L1854 556.7L1860 555.9L1866 554.8L1872 553.7L1878 552.3L1884 550.8L1890 549.2L1896 547.5L1902 545.7L1908 543.8L1914 541.9L1920 540.0"/>
+    </svg>
+    <div class="copy">
+      <div class="kicker" data-r>Do artista para o fã</div>
+      <h2 data-r>Cada play vira uma conexão</h2>
+    </div>
+    <p class="lead" data-r>Frase de transição curta: o que muda daqui em diante.</p>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Seção</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- Cards -->
   <section class="slide">
     <div class="head">
       <div class="kicker" data-r>Do artista para o fã</div>
@@ -177,27 +217,45 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Produto</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 04 Ingressos -->
-  <section class="slide">
+  <!-- Cartão Gold Edition (componente gold-card) -->
+  <section class="slide gold">
+    <div class="copy">
+      <div class="kicker" data-r>Colecionável digital</div>
+      <h2 data-r>O cartão do fã de verdade</h2>
+      <ul data-r>
+        <li>Benefício um do cartão</li>
+        <li>Benefício dois do cartão</li>
+        <li>Benefício três do cartão</li>
+      </ul>
+    </div>
+    <div class="stage3d" data-r>
+      <img class="anim" src="%%ML_GOLD_CARD%%" alt="Cartão Music Lovers Gold Edition girando">
+      <img class="still" src="%%ML_GOLD_CARD_STILL%%" alt="" aria-hidden="true">
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Colecionável</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- Ingressos (componente ml-tickets) -->
+  <section class="slide" data-hook="ml-tickets">
     <div class="tickets-copy">
       <div class="kicker" data-r>Experiências</div>
       <h2 data-r>Cada encontro vira um ingresso</h2>
       <p class="lead" data-r>Ensaios, sessões de estúdio e o Best Fan Day: acesso que só quem é Music Lover vive.</p>
     </div>
     <div class="tickets">
-      <div class="tk" data-r style="--c:#2d18fa;--r:-7deg;left:10px;top:30px"><div class="rim" data-qa-ignore aria-hidden="true">Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio</div>
-        <div class="in"><b>Ensaio</b><span>Com a banda, antes do show</span></div><div class="rim b" data-qa-ignore aria-hidden="true">Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio</div></div>
-      <div class="tk" data-r style="--c:#fb6c61;--r:6deg;left:390px;top:0"><div class="rim" data-qa-ignore aria-hidden="true">Artefato • Artefato • Artefato • Artefato • Artefato • Artefato</div>
-        <div class="in"><b>Artefato</b><span>Peça única do artista</span></div><div class="rim b" data-qa-ignore aria-hidden="true">Artefato • Artefato • Artefato • Artefato • Artefato • Artefato</div></div>
-      <div class="tk" data-r style="--c:#f8eb80;--r:-4deg;left:20px;top:380px"><div class="rim" data-qa-ignore aria-hidden="true">Studio Sessions • Studio Sessions • Studio Sessions • Studio</div>
-        <div class="in"><b>Studio Sessions</b><span>Gravação ao vivo</span></div><div class="rim b" data-qa-ignore aria-hidden="true">Studio Sessions • Studio Sessions • Studio Sessions • Studio</div></div>
-      <div class="tk" data-r style="--c:#c191e2;--r:8deg;left:390px;top:350px"><div class="rim" data-qa-ignore aria-hidden="true">Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day</div>
-        <div class="in"><b>Best Fan Day</b><span>O dia do superfã</span></div><div class="rim b" data-qa-ignore aria-hidden="true">Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day</div></div>
+      <div class="tk" style="--c:#2d18fa;--r:-7deg;left:10px;top:30px"><div class="rim" data-qa-ignore aria-hidden="true"><span>Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • </span></div>
+        <div class="in"><b>Ensaio</b><span>Com a banda, antes do show</span></div><div class="rim b" data-qa-ignore aria-hidden="true"><span>Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • Ensaio • </span></div></div>
+      <div class="tk" style="--c:#fb6c61;--r:6deg;left:390px;top:0"><div class="rim" data-qa-ignore aria-hidden="true"><span>Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • </span></div>
+        <div class="in"><b>Artefato</b><span>Peça única do artista</span></div><div class="rim b" data-qa-ignore aria-hidden="true"><span>Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • Artefato • </span></div></div>
+      <div class="tk" style="--c:#f8eb80;--r:-4deg;left:20px;top:380px"><div class="rim" data-qa-ignore aria-hidden="true"><span>Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • </span></div>
+        <div class="in"><b>Studio Sessions</b><span>Gravação ao vivo</span></div><div class="rim b" data-qa-ignore aria-hidden="true"><span>Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • Studio Sessions • </span></div></div>
+      <div class="tk" style="--c:#c191e2;--r:8deg;left:390px;top:350px"><div class="rim" data-qa-ignore aria-hidden="true"><span>Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • </span></div>
+        <div class="in"><b>Best Fan Day</b><span>O dia do superfã</span></div><div class="rim b" data-qa-ignore aria-hidden="true"><span>Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • Best Fan Day • </span></div></div>
     </div>
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Experiências</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 05 Números -->
+  <!-- Números -->
   <section class="slide">
     <div class="head">
       <div class="kicker" data-r>Resultado</div>
@@ -211,7 +269,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultado</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 06 Fechamento -->
+  <!-- Fechamento -->
   <section class="slide close">
     <div class="cta">
       <div class="kicker" data-r>Próximo passo</div>
@@ -229,11 +287,14 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.
 
 <nav class="deck-controls" aria-label="Navegação">
   <button id="prevBtn" aria-label="Slide anterior">‹</button>
-  <span id="count">01 / 06</span>
+  <span id="count">01 / 08</span>
   <button id="nextBtn" aria-label="Próximo slide">›</button>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%ML_MOTION_JS%%
+</script>
 <script>
 %%CONTROLLER_JS%%
 </script>

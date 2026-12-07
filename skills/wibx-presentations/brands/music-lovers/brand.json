@@ -29,7 +29,11 @@
   "styles": [
     "escuro"
   ],
-  "parts": {},
+  "parts": {
+    "ML_MOTION_JS": "components/motion.js",
+    "ML_GOLD_CARD": "components/gold-card/gold-card.webp",
+    "ML_GOLD_CARD_STILL": "components/gold-card/gold-card-still.webp"
+  },
   "starter": "deck.src.html",
   "diagram_map": "diagram-map.json"
 }
