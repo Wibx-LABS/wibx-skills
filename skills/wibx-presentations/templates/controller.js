@@ -128,7 +128,8 @@ class SlidePresentation {
       const len = path.getTotalLength();
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('r', path.dataset.packetR || 4);
-      dot.setAttribute('fill', path.dataset.packet || '#9fffc6');
+      // cor: data-packet="#cor" > --packet da marca (CSS) > verde-claro do manual Wibx
+      dot.setAttribute('fill', path.dataset.packet || getComputedStyle(path).getPropertyValue('--packet').trim() || 'rgb(159, 255, 198)');
       dot.setAttribute('class', 'packet-dot');
       dot.style.opacity = 0;
       path.after(dot);

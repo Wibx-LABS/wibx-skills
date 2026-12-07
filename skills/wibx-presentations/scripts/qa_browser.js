@@ -8,7 +8,8 @@
    Sem Claude in Chrome: scripts/qa_headless.mjs roda este mesmo arquivo num Chromium local (lições E9). */
 window.apthtmlQA = (() => {
   const W = 1920, H = 1080;
-  const BRAND_FONT = 'Clash Display'; // família única do Manual da Marca Wibx (D4)
+  // D4: famílias da marca do deck (meta apthtml-fonts, gravada pelo build.py); sem meta, Manual Wibx
+  const BRAND_FONTS = (document.querySelector('meta[name="apthtml-fonts"]')?.content || 'Clash Display').split('|');
   const rel = (r, sr, k) => ({ l: (r.left - sr.left) / k, t: (r.top - sr.top) / k, r: (r.right - sr.left) / k, b: (r.bottom - sr.top) / k });
   const inter = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
 
@@ -83,13 +84,13 @@ window.apthtmlQA = (() => {
       if (el.closest('svg') || el.classList.contains('slide') || ignored(el)) return;
       if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 12) out.push(`${n}: .${name(el)} estoura na vertical (${el.scrollHeight}>${el.clientHeight})`);
     });
-    // D4: texto fora da família do manual (pre/code/kbd herdam monospace do navegador)
+    // D4: texto fora das famílias da marca (pre/code/kbd herdam monospace do navegador)
     const bad = new Set();
     s.querySelectorAll('*').forEach(el => {
       if (el.closest('svg') && el.tagName !== 'text' && el.tagName !== 'tspan') return;
       if (ignored(el)) return;
       const own = [...el.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
-      if (own && !getComputedStyle(el).fontFamily.includes(BRAND_FONT)) bad.add(`${el.tagName.toLowerCase()} (${getComputedStyle(el).fontFamily.slice(0, 40)})`);
+      if (own && !BRAND_FONTS.some(f => getComputedStyle(el).fontFamily.includes(f))) bad.add(`${el.tagName.toLowerCase()} (${getComputedStyle(el).fontFamily.slice(0, 40)})`);
     });
     bad.forEach(b => out.push(`${n}: texto fora da fonte do manual: ${b}`));
     return out;

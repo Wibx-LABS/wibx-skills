@@ -2,10 +2,10 @@
 """Gera a galeria completa do diagram-design (61 modelos) na marca do cliente.
 
 Uso:
-    python3 brand_gallery.py <saida>          # ex.: <projeto>/diagramas
+    python3 brand_gallery.py <saida> [--brand <marca>]    # ex.: <projeto>/diagramas; padrão wibx
 
 Lê:   vendor/diagram-design/assets/  (galeria oficial, MIT, ver vendor/diagram-design/LICENSE)
-      assets/diagram-map.json    (tokens padrão -> paleta do Manual da Marca, fontes)
+      diagram_map da marca     (brands/<marca>/brand.json; Wibx: assets/diagram-map.json)
 Grava: <saida>/                  (mesmos nomes de arquivo + index.html navegável)
 Nunca grave dentro da pasta da skill: o empacotamento leva tudo o que estiver nela.
 
@@ -44,11 +44,17 @@ def refont(html: str, fonts: dict) -> str:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    brand = args.pop(args.index("--brand") + 1) if "--brand" in args else "wibx"
+    args = [a for a in args if a != "--brand"]
+    if len(args) != 1:
         print(__doc__)
         return 2
-    cfg = json.loads((SKILL / "assets" / "diagram-map.json").read_text())
-    out = Path(sys.argv[1]).resolve()
+    sys.path.insert(0, str(SKILL / "templates"))
+    import brands
+    pack = brands.resolve(brand)
+    cfg = json.loads(pack["diagram_map"].read_text())
+    out = Path(args[0]).resolve()
     if SKILL in out.parents or out == SKILL:
         sys.exit("saída dentro da pasta da skill: escolha outro diretório")
     out.mkdir(parents=True, exist_ok=True)
@@ -62,7 +68,7 @@ def main() -> int:
         mode = "dark" if f.stem.endswith("-dark") else "light"
         html = refont(recolor(html, cfg[mode]), cfg["fonts"])
         if f.name == "index.html":
-            html = html.replace("Diagram Design · Gallery", "Diagram Design · Galeria WIBX")
+            html = html.replace("Diagram Design · Gallery", f"Diagram Design · Galeria {pack['name'].upper()}")
         for h in re.findall(r"#[0-9a-fA-F]{6}\b", re.sub(r"data:[^\"')]+", "", html)):
             if h.lower() not in known:
                 leftovers[h.lower()] += 1

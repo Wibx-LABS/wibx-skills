@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="apthtml-brand" content="wibx/organico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título do deck | Wibx</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap">
+<style>
+%%STAGE_CSS%%
+
+/* ===========================================
+   ESTILO ORGÂNICO (brands/_styles/organico/README.md): papel, tinta e lâmina viva.
+   Paleta: manual da marca + papel #f3eee4 (exceção da identidade orgânica). qa_static.py confere.
+   Para Maestro: troque a meta por content="maestro/organico" e o rótulo do rodapé.
+   =========================================== */
+:root {
+  --green: #22ff7b; --green-l: #9fffc6; --green-d: #0ec95a;
+  --ink: #070707; --ink-d: rgba(7, 7, 7, 0.64); --red: #ed2b2b;
+  --paper: #f3eee4; --stage-bg: var(--paper); --slide-bg: var(--paper);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { font-family: 'Clash Display', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: 'Clash Display', sans-serif; }
+
+/* Tipografia: títulos grandes e apertados; rótulo em caixa alta com barra verde */
+.eyebrow { font-weight: 500; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ''; width: 4px; height: 26px; background: var(--green); border-radius: 2px; }
+h1 { font-weight: 600; font-size: 104px; line-height: 0.94; letter-spacing: -0.03em; margin: 0; }
+h2 { font-weight: 600; font-size: 64px; line-height: 1.0; letter-spacing: -0.025em; margin: 0; }
+h3 { margin: 0; font-weight: 500; font-size: 36px; }
+p { margin: 0; }
+.lead { font-size: 32px; line-height: 1.28; color: var(--ink-d); max-width: 1000px; }
+/* Verde nunca é texto sobre papel (contraste 1,2:1): vira marca-texto atrás da tinta */
+.accent { background: linear-gradient(transparent 56%, rgba(34, 255, 123, 0.9) 56%, rgba(34, 255, 123, 0.9) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Lâmina viva: pose parada no fundo do .bio (PDF e reduced-motion); o canvas do shader cobre por cima */
+.bio { position: absolute; inset: 0; background: center / cover no-repeat; pointer-events: none; }
+.slide[data-bio="capa"] > .bio { background-image: url(%%BIO_CAPA%%); }
+.slide[data-bio="tres"] > .bio { background-image: url(%%BIO_TRES%%); }
+.slide[data-bio="destaque"] > .bio { background-image: url(%%BIO_DESTAQUE%%); }
+.slide[data-bio="fecho"] > .bio { background-image: url(%%BIO_FECHO%%); }
+.bio-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media print { .bio-cv { display: none; } }
+/* Marcas de corte: acabamento de prancha impressa */
+.bio-marks { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; fill: none; stroke: rgba(7, 7, 7, 0.55); stroke-width: 1.5; }
+.bio-x { stroke: rgba(7, 7, 7, 0.35); stroke-width: 1.2; }
+
+/* Moldura */
+.head { position: absolute; left: 128px; right: 128px; top: 104px; display: grid; gap: 24px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; display: flex; align-items: center; gap: 24px;
+  font-size: 18px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-d); }
+.foot .sym { width: 30px; height: 30px; }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--ink); }
+/* Logo em tinta sobre papel: wordmark preto, símbolo verde */
+.logo .cls-2, .sym .cls-2 { fill: #070707; }
+
+/* 01 Capa (lâmina "capa": núcleo à direita) */
+.cover .logo { position: absolute; left: 128px; top: 112px; width: 330px; }
+.cover .title { position: absolute; left: 128px; bottom: 150px; width: 1180px; display: grid; gap: 36px; }
+
+/* 02 Três blocos (lâmina "tres": paredes em 128/700/1272, topo 400, 520x440) */
+.og-tres { position: absolute; left: 128px; top: 400px; width: 1664px; height: 440px; display: grid; grid-template-columns: repeat(3, 520px); gap: 52px; }
+.og-tres > div { padding: 56px 48px; display: grid; align-content: start; gap: 18px; }
+.og-tres .n { font-size: 22px; font-weight: 500; letter-spacing: 0.16em; color: var(--ink-d); }
+.og-tres p { font-size: 26px; line-height: 1.38; color: var(--ink-d); }
+
+/* 03 Destaque (lâmina "destaque": célula de gel em 500,640 r300; parede em 960,420 832x420) */
+.og-num { position: absolute; left: 200px; top: 560px; width: 600px; text-align: center; font-size: 150px; font-weight: 600;
+  letter-spacing: -0.05em; line-height: 1; color: var(--ink); }
+.og-ctx { position: absolute; left: 960px; top: 420px; width: 832px; height: 420px; padding: 56px; display: grid; align-content: center; gap: 22px; }
+.og-ctx p { font-size: 28px; line-height: 1.38; color: var(--ink-d); }
+
+/* 04 Fechamento (lâmina "fecho": núcleo e filamentos à direita) */
+.cta { position: absolute; left: 128px; bottom: 170px; width: 1040px; display: grid; gap: 40px; }
+.link { font-size: 35px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--green-d);
+  text-underline-offset: 10px; text-decoration-thickness: 3px; }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--ink-d); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(7, 7, 7, 0.16);
+  background: rgba(255, 255, 255, 0.6); color: var(--ink); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--ink); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--green-d); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--green-d); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--green); color: var(--ink); font: 500 14px 'Clash Display', sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(14, 201, 90, 0.8); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa -->
+  <section class="slide cover" data-bio="capa">
+    <div class="bio" aria-hidden="true" data-qa-ignore></div>
+    <svg class="bio-marks" viewBox="0 0 1920 1080" aria-hidden="true" data-qa-ignore><path d="M40 72V40H72M1848 40H1880V72M1880 1008V1040H1848M72 1040H40V1008"/><path class="bio-x" d="M1470 352V448M1422 400H1518"/><circle class="bio-x" cx="1470" cy="400" r="150" stroke-dasharray="2 9"/></svg>
+    <div class="logo" data-r>%%LOGO%%</div>
+    <div class="title">
+      <div class="eyebrow" data-r>Contexto do deck</div>
+      <h1 data-r>Uma frase que <span class="accent">prende</span> a sala</h1>
+      <p class="lead" data-r>Apoio curto. O organismo ao lado é conteúdo: o núcleo é a marca, as células são o que ela gera.</p>
+    </div>
+  </section>
+
+  <!-- 02 Três blocos -->
+  <section class="slide" data-bio="tres">
+    <div class="bio" aria-hidden="true" data-qa-ignore></div>
+    <svg class="bio-marks" viewBox="0 0 1920 1080" aria-hidden="true" data-qa-ignore><path d="M40 72V40H72M1848 40H1880V72M1880 1008V1040H1848M72 1040H40V1008"/></svg>
+    <div class="head">
+      <div class="eyebrow" data-r>Como funciona</div>
+      <h2 data-r>Três frentes, <span class="accent">um organismo</span></h2>
+    </div>
+    <div class="og-tres">
+      <div data-r><span class="n">01 · TEMPO</span><h3>Primeira frente</h3><p>Anéis de crescimento: histórico, camadas, o que se acumula.</p></div>
+      <div data-r><span class="n">02 · REDE</span><h3>Segunda frente</h3><p>Poros: comunidade, a base que sustenta o resto.</p></div>
+      <div data-r><span class="n">03 · DADO</span><h3>Terceira frente</h3><p>Retícula: volume, mídia, o que se mede.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Seção</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Destaque -->
+  <section class="slide" data-bio="destaque">
+    <div class="bio" aria-hidden="true" data-qa-ignore></div>
+    <svg class="bio-marks" viewBox="0 0 1920 1080" aria-hidden="true" data-qa-ignore><path d="M40 72V40H72M1848 40H1880V72M1880 1008V1040H1848M72 1040H40V1008"/></svg>
+    <div class="head">
+      <div class="eyebrow" data-r>Resultado</div>
+      <h2 data-r>O número que importa</h2>
+    </div>
+    <div class="og-num" data-r><span data-count="92">92</span>%</div>
+    <div class="og-ctx">
+      <h3 data-r>Contexto do número</h3>
+      <p data-r>De onde ele vem, contra o quê se compara e o que muda para quem decide.</p>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Seção</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Fechamento -->
+  <section class="slide" data-bio="fecho">
+    <div class="bio" aria-hidden="true" data-qa-ignore></div>
+    <svg class="bio-marks" viewBox="0 0 1920 1080" aria-hidden="true" data-qa-ignore><path d="M40 72V40H72M1848 40H1880V72M1880 1008V1040H1848M72 1040H40V1008"/></svg>
+    <div class="cta">
+      <div class="eyebrow" data-r>Próximo passo</div>
+      <h1 data-r>Uma decisão, <span class="accent">um dono</span>, uma data</h1>
+      <a class="link" data-r href="https://wibx.io">wibx.io ↗</a>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 04</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+<script>
+%%BIO_JS%%
+</script>
+</body>
+</html>

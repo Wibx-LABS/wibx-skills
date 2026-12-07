@@ -1,0 +1,16 @@
+{
+  "name": "Wibx",
+  "source": "Manual da Marca Wibx (skill wibx-brand, escopo de decks)",
+  "palette_from": "../../../wibx-brand/references/manual.md",
+  "palette": [],
+  "fonts": ["Clash Display"],
+  "logo": {
+    "file": "../../../wibx-brand/assets/manual/logo-light.svg",
+    "recolor": {"#00ff70": "#22ff7b", "#141414": "#070707"},
+    "symbol_viewbox": "0 0 221.49 221.49"
+  },
+  "styles": ["escuro", "organico"],
+  "parts": {},
+  "starter": "../../templates/deck.src.html",
+  "diagram_map": "../../assets/diagram-map.json"
+}

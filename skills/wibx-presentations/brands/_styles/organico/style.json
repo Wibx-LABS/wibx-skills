@@ -1,0 +1,24 @@
+{
+  "name": "Orgânico (lâmina viva)",
+  "source": "maestro/brand/branding-v2 (identidade orgânica, proposta de outubro de 2026)",
+  "brands": [
+    "wibx",
+    "maestro"
+  ],
+  "palette": [
+    "#f3eee4",
+    "#070707",
+    "#22ff7b",
+    "#0ec95a",
+    "#9fffc6",
+    "#ed2b2b"
+  ],
+  "parts": {
+    "BIO_JS": "bio.js",
+    "BIO_CAPA": "bio/capa.jpg",
+    "BIO_TRES": "bio/tres.jpg",
+    "BIO_DESTAQUE": "bio/destaque.jpg",
+    "BIO_FECHO": "bio/fecho.jpg"
+  },
+  "starter": "deck.src.html"
+}

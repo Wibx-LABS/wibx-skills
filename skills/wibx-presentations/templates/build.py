@@ -7,14 +7,16 @@ Uso:
 Substitui no fonte:
   %%STAGE_CSS%%       templates/stage.css (palco 1920x1080, print, reduced-motion)
   %%CONTROLLER_JS%%   templates/controller.js (navegação, GSAP, modo edição)
-  %%LOGO%%            logo oficial "wibx COMPANY" (wibx-brand/assets/manual/logo-light.svg),
-                      cores trocadas para as do Manual da Marca (#22ff7b / #070707)
-  %%SYMBOL%%          mesmo SVG recortado só no símbolo (viewBox 0 0 221.49 221.49)
+  %%LOGO%%            logo da marca do deck (brands/<marca>/brand.json; Wibx: logo oficial "wibx COMPANY"
+                      de wibx-brand/assets/manual/logo-light.svg, cores trocadas para #22ff7b / #070707)
+  %%SYMBOL%%          mesmo SVG recortado só no símbolo (symbol_viewbox do brand.json)
+  %%<PARTE>%%         partes do pacote de marca e de estilo (brand.json/style.json "parts")
   %%<NOME>%%          qualquer chave de PARTS em <projeto>/parts.py (opcional), p.ex. SVG gerado
                       por diagrams.py ou imagem com alfa via alpha_circle_webp()
                       ou WebP/GIF animado com os bytes originais via raw_data_uri()
+Marca: <meta name="apthtml-brand" content="marca[/estilo]"> no fonte; sem ela, wibx/escuro (ver brands.py).
 Numera <span class="pg">NN</span> com o índice real do slide (lições E4) e falha se sobrar placeholder.
-Fontes vêm da CDN da Fontshare (link no deck.src.html); nada de woff2 embutido.
+Fontes vêm de CDN (link no deck.src.html); nada de woff2 embutido.
 """
 from __future__ import annotations  # `str | None` roda no Python 3.9 do macOS (/usr/bin/python3)
 
@@ -26,17 +28,43 @@ from pathlib import Path
 
 TEMPLATES = Path(__file__).resolve().parent
 SKILL = TEMPLATES.parent
-LOGO_DIR = SKILL.parent / "wibx-brand" / "assets" / "manual"
+sys.path.insert(0, str(TEMPLATES))
+import brands  # noqa: E402  (pacotes de marca em brands/)
 
 
-def logo_svg(viewbox: str | None = None) -> str:
-    svg = (LOGO_DIR / "logo-light.svg").read_text()
+def logo_svg(logo: dict, viewbox: str | None = None) -> str:
+    svg = Path(logo["file"]).read_text()
     svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
-    svg = re.sub(r'\s(id|data-name)="[^"]*"', "", svg)  # evita IDs duplicados no HTML
-    svg = svg.replace("#00ff70", "#22ff7b").replace("#141414", "#070707")
+    refs = set(re.findall(r'url\(#([\w-]+)\)|href="#([\w-]+)"', svg))
+    refs = {a or b for a, b in refs}  # id usado por gradiente/clip fica (renomeado por cópia em unique_ids)
+    svg = re.sub(r'\s(id|data-name)="([^"]*)"', lambda m: m.group(0) if m.group(2) in refs else "", svg)
+    for src, dst in logo.get("recolor", {}).items():
+        svg = svg.replace(src, dst)
     if viewbox:
         svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{viewbox}"', svg, count=1)
+    # tamanho vem do CSS: width/height fixos no <svg> raiz mostram o lockup inteiro em volta do recorte do símbolo
+    svg = re.sub(r"<svg\b[^>]*>", lambda m: re.sub(r'\s(width|height)="[^"]*"', "", m.group(0)), svg, count=1)
     return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
+
+
+def unique_ids(html: str, svg: str, key: str) -> str:
+    """Troca cada %%KEY%% por uma cópia do SVG com ids próprios (logo na capa e no fecho não duplica id)."""
+    ids = re.findall(r'\sid="([\w-]+)"', svg)
+    if not ids:
+        return html.replace(f"%%{key}%%", svg)
+    n = iter(range(1, 10**6))
+
+    def copy(_: re.Match) -> str:
+        k, out = next(n), svg
+        for i in ids:
+            out = re.sub(rf'(id="|url\(#|href="#){re.escape(i)}\b', rf"\g<1>{i}-{key.lower()}{k}", out)
+        return out
+    return re.sub(f"%%{key}%%", copy, html)
+
+
+def brand_parts(files: dict) -> dict:
+    """Partes do pacote de marca/estilo: imagem vira data URI, o resto entra como texto."""
+    return {k: raw_data_uri(p) if p.suffix.lower() in MIME else p.read_text() for k, p in files.items()}
 
 
 def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
@@ -62,7 +90,7 @@ def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png"}
+MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png", ".jpg": "image/jpeg"}
 
 
 def raw_data_uri(path: Path) -> str:
@@ -92,11 +120,16 @@ def main() -> int:
     root = Path(sys.argv[1]).resolve()
     out = Path(sys.argv[2]) if len(sys.argv) == 3 else root / "deck.html"
     html = (root / "deck.src.html").read_text()
+    name, style, explicit = brands.declared(html)
+    b = brands.resolve(name, style)
+    if explicit:  # o qa_browser.js lê as fontes da marca daqui (D4)
+        html = brands.META.sub(lambda m: m.group(0) + f'>\n<meta name="apthtml-fonts" content="{"|".join(b["fonts"])}"', html, count=1)
+    logo, symbol = logo_svg(b["logo"]), logo_svg(b["logo"], b["logo"]["symbol_viewbox"])
+    html = unique_ids(unique_ids(html, logo, "LOGO"), symbol, "SYMBOL")
     parts = {
         "STAGE_CSS": (TEMPLATES / "stage.css").read_text(),
         "CONTROLLER_JS": (TEMPLATES / "controller.js").read_text(),
-        "LOGO": logo_svg(),
-        "SYMBOL": logo_svg("0 0 221.49 221.49"),
+        **brand_parts(b["parts"]),
         **project_parts(root),
     }
     for k, v in parts.items():
