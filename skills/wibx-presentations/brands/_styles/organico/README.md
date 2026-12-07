@@ -4,7 +4,7 @@ Origem: `maestro/brand/branding-v2` (Wibx-LABS/maestro, pasta `brand/`), a ident
 outubro de 2026. Lá ficam o manual completo (43 páginas), o brandbook em 7 pranchas e o deck comercial do
 Maestro v4, que é o exemplo de referência deste estilo. Leia o README de lá antes de um deck grande.
 
-Vale para `wibx` e `maestro`. Outra marca com `/organico` faz o build parar.
+Vale só para `wibx`; outra marca com `/organico` faz o build parar. Deck do Maestro = `wibx/organico` com "Wibx Maestro" escrito no texto (rodapé, capa): o Maestro usa paleta e logo do Manual Wibx e não tem pacote próprio enquanto não houver identidade visual só dele.
 
 ## Regras (resumo do branding-v2)
 
