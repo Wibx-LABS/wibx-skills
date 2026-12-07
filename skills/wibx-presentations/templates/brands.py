@@ -35,7 +35,7 @@ def declared(html: str) -> tuple[str, str, bool]:
     if not m:
         return DEFAULT, "escuro", False
     brand, _, style = m.group(1).partition("/")
-    return brand, style or "escuro", True
+    return brand, style or None, True   # sem estilo: o primeiro de "styles" da marca
 
 
 def _load(path: Path) -> dict:
@@ -46,9 +46,11 @@ def _load(path: Path) -> dict:
     return data
 
 
-def resolve(brand: str, style: str = "escuro") -> dict:
-    """Marca + estilo já combinados: palette, fonts, logo, parts, starter, diagram_map."""
+def resolve(brand: str, style: str | None = None) -> dict:
+    """Marca + estilo já combinados: palette, fonts, logo, parts, starter, diagram_map.
+    Sem estilo, vale o primeiro de "styles" da marca (Maestro só tem organico)."""
     b = _load(BRANDS / brand / "brand.json")
+    style = style or b.get("styles", ["escuro"])[0]
     if style not in b.get("styles", ["escuro"]):
         raise SystemExit(f"estilo '{style}' não vale para a marca '{brand}' (aceita: {', '.join(b.get('styles', ['escuro']))})")
     s = _load(BRANDS / "_styles" / style / "style.json") if style != "escuro" else {"_dir": None}

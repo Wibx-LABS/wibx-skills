@@ -65,13 +65,13 @@ Pedido de report com os números de um perfil ou white label (não apresentaçã
 A skill faz decks de várias marcas da casa. Escolha marca e estilo no briefing; o `build.py`, o `qa_static.py` (D1, paleta) e o `qa_browser.js` (D4, fonte) seguem a marca que o deck declara:
 
 ```html
-<meta name="apthtml-brand" content="marca[/estilo]">   <!-- sem a meta: wibx/escuro -->
+<meta name="apthtml-brand" content="marca[/estilo]">   <!-- sem a meta: wibx/escuro; sem estilo: o primeiro da marca -->
 ```
 
 | Marca (`brands/`) | Estilos | Starter (copie para `<projeto>/deck.src.html`) | Lei da marca |
 |---|---|---|---|
 | `wibx` | `escuro`, `organico` | `templates/deck.src.html` / `brands/_styles/organico/deck.src.html` | `../wibx-brand/references/manual.md` |
-| `maestro` (lockup "Wibx Maestro") | `organico`, `escuro` | `brands/_styles/organico/deck.src.html` com `content="maestro/organico"` | manual Wibx + `brands/_styles/organico/README.md` |
+| `maestro` (lockup "Wibx Maestro") | só `organico` | `brands/_styles/organico/deck.src.html` com `content="maestro"` | manual Wibx + `brands/_styles/organico/README.md` |
 | `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` (com componentes animados: `brands/music-lovers/components/README.md`) | `brands/music-lovers/manual.md` |
 
 Bora: sem pacote ainda. A identidade do app (`boraclub.digital`) não é a oficial da marca; espere a fonte oficial e crie `brands/bora/` no mesmo formato (`templates/brands.py` documenta o `brand.json`). Marca ou estilo sem pacote: o build para com erro, nunca cai em outra marca.
