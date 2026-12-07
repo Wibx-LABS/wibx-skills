@@ -1,0 +1,41 @@
+{
+  "name": "Bora",
+  "source": "Provisório: medido de boraclub.digital e do app Bora.Club (wibxcoin/wiboo.mobile whitelabel/boraclub, prints da App Store) em 2026-12-07. A identidade oficial está na plataforma do Dom (em manutenção); quando chegar, ela vence este pacote.",
+  "palette": [
+    "#d7ff1f",
+    "#049f04",
+    "#13c000",
+    "#0ca400",
+    "#021400",
+    "#f8f830",
+    "#000000",
+    "#111111",
+    "#1a1a1a",
+    "#808285",
+    "#ffffff"
+  ],
+  "fonts": [
+    "Russo One",
+    "JetBrains Mono"
+  ],
+  "logo": {
+    "file": "assets/logo.svg",
+    "recolor": {},
+    "symbol_viewbox": "109.9 0 19.4 19.7"
+  },
+  "styles": [
+    "escuro"
+  ],
+  "parts": {
+    "BORA_MOTION_JS": "components/motion.js",
+    "BORA_APP_1": "assets/app/tela-1.webp",
+    "BORA_APP_2": "assets/app/tela-2.webp",
+    "BORA_APP_3": "assets/app/tela-3.webp",
+    "BORA_APP_4": "assets/app/tela-4.webp",
+    "BORA_APP_5": "assets/app/tela-5.webp",
+    "BORA_SEAL": "components/seal/seal.webp",
+    "BORA_SEAL_STILL": "components/seal/seal-still.webp"
+  },
+  "starter": "deck.src.html",
+  "diagram_map": "diagram-map.json"
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="apthtml-brand" content="bora">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título do deck | Bora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+%%STAGE_CSS%%
+%%VIZ_CSS%%
+
+/* ===========================================
+   TOKENS: Bora (brands/bora/manual.md). Só HEX do brand.json; qa_static.py confere.
+   Título: Octic Gothic do site (Adobe Fonts, paga) com Russo One (OFL) no lugar; texto: JetBrains Mono,
+   a mono do site. Lima domina no escuro; verde do app só em superfície de carteira e selo.
+   =========================================== */
+:root {
+  --lime: #d7ff1f; --green: #049f04; --app: #13c000; --app-b: #0ca400; --deep: #021400; --yellow: #f8f830;
+  --black: #000000; --ink: #111111; --card: #1a1a1a; --muted: #808285; --white: #ffffff;
+  --packet: #d7ff1f; --stage-bg: #000000; --slide-bg: var(--ink);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --display: 'Russo One', sans-serif; --mono: 'JetBrains Mono', monospace;
+  /* componentes de dados (templates/viz) */
+  --viz-fg: #ffffff; --viz-muted: #808285; --viz-bg: #000000; --viz-card: #1a1a1a; --viz-surface: #1a1a1a;
+  --viz-line: rgba(255, 255, 255, 0.14); --viz-accent: #d7ff1f; --viz-accent-2: #13c000;
+  --viz-up: #d7ff1f; --viz-down: #808285; --viz-display: 'Russo One', sans-serif; --viz-body: 'JetBrains Mono', monospace; --viz-radius: 8px;
+  --viz-1: #d7ff1f; --viz-2: #13c000; --viz-3: #808285; --viz-4: #ffffff; --viz-5: #1a1a1a;
+}
+body { font-family: var(--mono); color: var(--white); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: var(--mono); }
+
+/* Tipografia: título largo e quadrado em caixa alta (o "WANT TO SEE HOW SIMPLE" do site); texto mono */
+.kicker { font: 500 22px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime); }
+h1, h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 120px; line-height: 0.98; }
+h2 { font-size: 80px; line-height: 1.0; }
+.lead { font: 400 30px/1.4 var(--mono); color: var(--white); margin: 0; max-width: 900px; }
+.lime { color: var(--lime); }
+
+/* Marca-texto: o bloco cheio atrás das palavras ("SIMPLE", "Earn WIBX with every interaction").
+   No escuro: bloco lima, texto preto. Na faixa lima: bloco preto, texto lima. Entra varrendo da esquerda. */
+.hl { --hl-bg: #d7ff1f; --hl-fg: #111111; --hl-pre: #d7ff1f;
+  background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 100% 100%; color: var(--hl-fg);
+  padding: 0 0.16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.on-lime .hl { --hl-bg: #111111; --hl-fg: #d7ff1f; --hl-pre: #111111; }
+/* o bloco enche da esquerda em cada linha (box-decoration-break) e o texto troca de cor junto */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .hl { animation: hl-fill 0.8s var(--ease) both; animation-delay: var(--d, 0.6s); }
+}
+@keyframes hl-fill { from { background-size: 0% 100%; color: var(--hl-pre); } to { background-size: 100% 100%; color: var(--hl-fg); } }
+
+/* Pixels: os quadradinhos soltos do site, cheios e vazados (boraPixels pisca e troca) */
+.px-field { position: absolute; inset: 0; pointer-events: none; }
+.px-field i { position: absolute; width: 18px; height: 18px; background: var(--lime); }
+.px-field i.o { background: transparent; box-shadow: inset 0 0 0 3px var(--lime); }
+.on-lime .px-field i { background: var(--ink); }
+.on-lime .px-field i.o { background: transparent; box-shadow: inset 0 0 0 3px var(--ink); }
+
+/* Bloco-rótulo: retângulo cheio com o nome da mecânica ("PLAY", "INDICA+") */
+.tag { display: inline-block; padding: 14px 24px 10px; background: var(--lime); color: var(--ink); font: 400 52px/1 var(--display); text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; gap: 18px; height: 88px; padding: 0 44px; border-radius: 999px;
+  background: var(--lime); color: var(--ink); font: 700 30px var(--mono); }
+.pill .sym { width: 40px; height: 40px; }
+.pill .sym path { fill: #111111; }
+
+/* Moldura comum */
+.head { position: absolute; left: 128px; right: 128px; top: 104px; display: grid; gap: 24px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; display: flex; align-items: center; gap: 22px;
+  font: 500 18px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.foot .sym { width: 36px; height: 36px; }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--white); }
+.on-lime { background: var(--lime); color: var(--ink); }
+.on-lime .foot, .on-lime .foot .pg, .on-lime .kicker { color: var(--ink); }
+.on-lime .foot .sym path { fill: #111111; }
+
+/* 01 Capa: símbolo que rola até o lugar e wordmark gigante sangrando no rodapé (o rodapé do site) */
+.cover .logo { position: absolute; left: 128px; top: 96px; width: 230px; }
+.cover .title { position: absolute; left: 128px; top: 250px; width: 1180px; display: grid; gap: 40px; }
+.cover .roll { position: absolute; right: 150px; top: 180px; width: 330px; height: 330px; }
+.cover .giant { position: absolute; left: 96px; bottom: -190px; width: 1728px; opacity: 0.16; }
+
+/* 02 Manifesto na faixa lima */
+.manifesto h2 { position: absolute; left: 128px; right: 128px; top: 250px; font-size: 104px; line-height: 1.02; }
+.manifesto .lead { position: absolute; left: 128px; top: 720px; color: var(--ink); font-size: 36px; max-width: 1200px; }
+
+/* 03 Passos: blocos numerados ligados por linha fina lima (seção 01/02/03 do site) */
+.steps { position: absolute; left: 128px; right: 128px; top: 380px; height: 520px; }
+.steps svg.wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.steps .wire path { fill: none; stroke: var(--lime); stroke-width: 2; }
+.step { position: absolute; top: 0; width: 460px; display: grid; gap: 40px; }
+.step .num { width: 190px; height: 190px; display: grid; place-items: center; background: var(--lime); color: var(--ink); font: 400 116px/1 var(--display); }
+.step p { margin: 0; font: 400 34px/1.45 var(--mono); }
+
+/* 04 Mecânicas: letreiro em duas faixas sobre o lima + rótulos */
+.mq { position: absolute; left: 0; right: 0; top: 330px; height: 250px; background: var(--lime); overflow: hidden; display: grid; align-content: center; gap: 6px; }
+.mq-row { display: flex; width: max-content; white-space: nowrap; font: 400 92px/1.05 var(--display); text-transform: uppercase; color: var(--ink); }
+.mq-row span { display: inline-flex; align-items: center; gap: 36px; padding-right: 36px; }
+.mq-row .sym { width: 64px; height: 64px; display: inline-block; }
+.mq-row .sym path { fill: #111111; }
+.mq-row.out { color: transparent; -webkit-text-stroke: 2px #111111; }
+.mechs { position: absolute; left: 128px; right: 128px; top: 640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.mech { display: grid; gap: 22px; align-content: start; justify-items: start; }
+.mech p { margin: 0; font: 400 24px/1.45 var(--mono); color: var(--white); }
+
+/* 05 App: celular com telas reais (componente phone, templates/viz) e brilho verde atrás */
+.app .copy { position: absolute; left: 128px; top: 300px; width: 860px; display: grid; gap: 36px; }
+.app .phone-wrap { position: absolute; left: 1240px; top: 110px; transform: scale(1.04); transform-origin: 50% 0; }
+.app .glow { position: absolute; left: 980px; top: 210px; width: 920px; height: 700px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(19, 192, 0, 0.45), rgba(2, 20, 0, 0) 70%); filter: blur(20px); }
+.app .vz-phone { position: relative; }
+.app ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; font: 400 26px var(--mono); }
+.app li::before { content: ''; display: inline-block; width: 14px; height: 14px; background: var(--lime); margin-right: 20px; vertical-align: middle; }
+
+/* 06 Carteira: o cartão verde do app e o extrato, entrada a entrada */
+.wallet .copy { position: absolute; left: 128px; top: 300px; width: 760px; display: grid; gap: 36px; }
+.wallet .panel { position: absolute; left: 1020px; top: 140px; width: 772px; display: grid; gap: 18px; }
+.bal { border-radius: 28px; padding: 40px 44px; background: linear-gradient(135deg, #13c000 0%, #0ca400 100%); color: var(--black); display: grid; gap: 10px; transform-origin: 50% 50%; }
+.bal small { font: 500 22px var(--mono); }
+.bal div { display: flex; align-items: baseline; gap: 16px; }
+.bal b { font: 400 104px/1 var(--display); }
+.bal span { font: 700 30px var(--mono); }
+.lg-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 22px; padding: 18px 26px; border-radius: 18px; background: var(--card); }
+.lg-row .ic { width: 56px; height: 56px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--lime); display: grid; place-items: center; }
+.lg-row .ic svg { width: 26px; height: 26px; }
+.lg-row b { display: block; font: 700 24px var(--mono); }
+.lg-row small { font: 400 19px var(--mono); color: var(--muted); }
+.lg-row .amt { font: 700 26px var(--mono); text-align: right; }
+.lg-row .amt small { display: block; }
+
+/* 07 Números */
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: var(--card); padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
+.card.hero { background: var(--lime); color: var(--ink); }
+.card > div { line-height: 1; }
+.card .stat { font: 400 112px var(--display); line-height: 1; }
+.card .unit { font: 400 52px var(--display); }
+.card .desc { font: 400 24px/1.35 var(--mono); color: var(--white); margin: 0; }
+.card.hero .desc { color: var(--ink); }
+
+/* 08 Fechamento */
+.close .cta { position: absolute; left: 128px; top: 250px; width: 1100px; display: grid; gap: 48px; justify-items: start; }
+.close h1 { font-size: 220px; line-height: 0.9; }
+.close .seal { position: absolute; right: 120px; top: 170px; width: 640px; height: 640px; }
+.close .seal::before { content: ''; position: absolute; inset: 10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(19, 192, 0, 0.5), rgba(2, 20, 0, 0) 70%); filter: blur(24px); }
+.close .seal img { position: relative; width: 100%; height: 100%; }
+.close .seal .still { display: none; }
+@media print { .close .seal .anim { display: none; } .close .seal .still { display: block; } }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font: 14px var(--mono); letter-spacing: 0.14em; color: var(--muted); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.6); color: var(--white); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--lime); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--lime); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--lime); color: var(--ink); font: 500 14px var(--mono); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0.6); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa (bora-cover) -->
+  <section class="slide cover" data-hook="bora-cover">
+    <div class="px-field" aria-hidden="true" data-qa-ignore>
+      <i style="left:100px;top:600px"></i><i class="o" style="left:1000px;top:120px"></i><i style="left:1820px;top:560px"></i>
+      <i class="o" style="left:1300px;top:700px"></i><i style="left:880px;top:840px"></i><i class="o" style="left:1700px;top:110px"></i>
+    </div>
+    <div class="giant" aria-hidden="true" data-qa-ignore>%%LOGO%%</div>
+    <div class="logo" data-r>%%LOGO%%</div>
+    <div class="title">
+      <h1 data-r>A atenção<br><span class="hl" style="--d:1s">virou valor</span></h1>
+      <p class="lead" data-r>Um ecossistema que converte interação em benefício: quem era só audiência passa a ser recompensado por um hábito que já tem.</p>
+    </div>
+    <div class="roll" aria-hidden="true" data-qa-ignore>%%SYMBOL%%</div>
+  </section>
+
+  <!-- 02 Manifesto -->
+  <section class="slide on-lime manifesto" data-hook="bora-pixels">
+    <div class="px-field" aria-hidden="true" data-qa-ignore>
+      <i style="left:1700px;top:150px"></i><i class="o" style="left:1560px;top:820px"></i><i style="left:128px;top:150px"></i><i class="o" style="left:960px;top:900px"></i>
+    </div>
+    <h2 data-r>Quem era audiência agora é <span class="hl" style="--d:0.9s">recompensado</span></h2>
+    <p class="lead" data-r>Assistir, ouvir, indicar e responder: o hábito de sempre, agora com recompensa.</p>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Manifesto</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Passos (bora-steps) -->
+  <section class="slide" data-hook="bora-steps" data-step="0.45">
+    <div class="px-field" aria-hidden="true" data-qa-ignore>
+      <i style="left:1780px;top:160px"></i><i class="o" style="left:1640px;top:930px"></i><i class="o" style="left:96px;top:930px"></i>
+    </div>
+    <div class="head">
+      <div class="kicker" data-r>Como funciona</div>
+      <h2 data-r>Três passos para começar</h2>
+    </div>
+    <div class="steps">
+      <svg class="wire" viewBox="0 0 1664 520" preserveAspectRatio="none" aria-hidden="true">
+        <path class="draw" data-seq="1" data-packet d="M190 95 H602"/>
+        <path class="draw" data-seq="3" data-packet d="M792 95 H1204"/>
+      </svg>
+      <div class="step" style="left:0"><div class="num pop" data-seq="0">01</div><p class="fade" data-seq="0.5">Baixe o app e faça o seu cadastro.</p></div>
+      <div class="step" style="left:602px"><div class="num pop" data-seq="2">02</div><p class="fade" data-seq="2.5">Aproveite as missões. <span class="hl" style="--d:2s">Ganhe WIBX em cada interação.</span></p></div>
+      <div class="step" style="left:1204px"><div class="num pop" data-seq="4">03</div><p class="fade" data-seq="4.5">Troque por recompensas incríveis.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Como funciona</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Mecânicas (bora-marquee) -->
+  <section class="slide" data-hook="bora-marquee">
+    <div class="head">
+      <div class="kicker" data-r>Interações</div>
+      <h2 data-r>Jeitos de ganhar</h2>
+    </div>
+    <div class="mq" aria-hidden="true" data-qa-ignore>
+      <div class="mq-row">
+        <span>Play <i class="sym">%%SYMBOL%%</i> Indica+ <i class="sym">%%SYMBOL%%</i> Clique e responda <i class="sym">%%SYMBOL%%</i> Circuito <i class="sym">%%SYMBOL%%</i></span>
+        <span>Play <i class="sym">%%SYMBOL%%</i> Indica+ <i class="sym">%%SYMBOL%%</i> Clique e responda <i class="sym">%%SYMBOL%%</i> Circuito <i class="sym">%%SYMBOL%%</i></span>
+      </div>
+      <div class="mq-row out">
+        <span>Assista · Ouça · Indique · Responda · Conquiste ·</span><span>Assista · Ouça · Indique · Responda · Conquiste ·</span>
+      </div>
+    </div>
+    <div class="mechs">
+      <div class="mech" data-r><span class="tag">Play</span><p>Recompensa por assistir conteúdos e ouvir música nas plataformas de streaming.</p></div>
+      <div class="mech" data-r><span class="tag">Indica+</span><p>Recompensa o seu poder de influência: compartilhe conteúdos, links de oferta e campanhas.</p></div>
+      <div class="mech" data-r><span class="tag">Clique e responda</span><p>Avaliações, pesquisas e quizzes das marcas, com resposta de A a E.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Interações</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 05 App (componente phone) -->
+  <section class="slide app" data-hook="viz">
+    <div class="copy">
+      <div class="kicker" data-r>O app</div>
+      <h2 data-r>Seu super app de vantagens</h2>
+      <ul data-r>
+        <li>Missões de marcas e criadores</li>
+        <li>Conteúdos especiais para assistir e ouvir</li>
+        <li>Recompensas e experiências exclusivas</li>
+      </ul>
+    </div>
+    <div class="glow" aria-hidden="true" data-qa-ignore></div>
+    <div class="phone-wrap">
+      <div class="vz-phone vz-shots" data-viz="phone" data-interval="2.6" role="img" aria-label="Telas reais do app Bora.Club: início, interações e Bora.Club Play">
+        <div class="vz-screen vz-shot"><img src="%%BORA_APP_1%%" alt=""></div>
+        <div class="vz-screen vz-shot"><img src="%%BORA_APP_2%%" alt=""></div>
+        <div class="vz-screen vz-shot"><img src="%%BORA_APP_3%%" alt=""></div>
+      </div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Produto</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 06 Carteira (bora-ledger) -->
+  <section class="slide wallet" data-hook="bora-ledger">
+    <div class="copy">
+      <div class="kicker" data-r>Carteira</div>
+      <h2 data-r>Cada interação cai na carteira</h2>
+      <p class="lead" data-r>Saldo, nível de engajamento e extrato num lugar só, atualizados a cada missão concluída.</p>
+    </div>
+    <div class="panel" aria-label="Exemplo de carteira com extrato (dados fictícios)">
+      <div class="bal"><small>Saldo total da carteira</small><div><b data-value="17" data-step="1">17,00</b><span>WBX</span></div></div>
+      <div class="lg-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#d7ff1f" stroke-width="2.4" fill="none"/></svg></span><span><b>Recebido</b><small>Faça seu login diário</small></span><span class="amt">+1,00<small>07/12/2026</small></span></div>
+      <div class="lg-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#d7ff1f" stroke-width="2.4" fill="none"/></svg></span><span><b>Recebido</b><small>Dê o play no que te move</small></span><span class="amt">+1,00<small>06/12/2026</small></span></div>
+      <div class="lg-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#d7ff1f" stroke-width="2.4" fill="none"/></svg></span><span><b>Recebido</b><small>Indica+ compartilhado</small></span><span class="amt">+1,00<small>05/12/2026</small></span></div>
+      <div class="lg-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#d7ff1f" stroke-width="2.4" fill="none"/></svg></span><span><b>Recebido</b><small>Faça seu login diário</small></span><span class="amt">+1,00<small>04/12/2026</small></span></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Carteira · dados fictícios</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 07 Números -->
+  <section class="slide">
+    <div class="head">
+      <div class="kicker" data-r>Resultado</div>
+      <h2 data-r>O número que importa</h2>
+    </div>
+    <div class="bento">
+      <div class="card hero" data-r><div><span class="stat" data-count="4000">4.000</span></div><p class="desc">Descrição curta do número principal.</p></div>
+      <div class="card" data-r><div><span class="stat" data-count="92">92</span><span class="unit">%</span></div><p class="desc">Métrica de apoio.</p></div>
+      <div class="card" data-r><div><span class="stat" data-count="30">30</span><span class="unit">d</span></div><p class="desc">Métrica de apoio.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultado</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 08 Fechamento -->
+  <section class="slide close" data-hook="bora-cover">
+    <div class="px-field" aria-hidden="true" data-qa-ignore>
+      <i style="left:1100px;top:160px"></i><i class="o" style="left:1780px;top:820px"></i><i style="left:128px;top:900px"></i>
+    </div>
+    <div class="cta">
+      <div class="kicker" data-r>Próximo passo</div>
+      <h1 data-r>Bora<span class="lime">?</span></h1>
+      <span class="pill" data-r><span class="sym">%%SYMBOL%%</span>Baixe o app</span>
+    </div>
+    <div class="seal" data-r data-qa-ignore>
+      <img class="anim" src="%%BORA_SEAL%%" alt="Selo de missão Bora girando">
+      <img class="still" src="%%BORA_SEAL_STILL%%" alt="" aria-hidden="true">
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Powered by Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 08</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%VIZ_JS%%
+</script>
+<script>
+%%BORA_MOTION_JS%%
+</script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>
