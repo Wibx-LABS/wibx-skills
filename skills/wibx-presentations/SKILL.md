@@ -1,6 +1,6 @@
 ---
 name: wibx-presentations
-description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx, Wibx Maestro, Music Lovers; estilo escuro ou orgânico) e QA automático por marca.
+description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx escuro, Wibx Maestro orgânico, Music Lovers) e QA automático por marca.
 compatibility: "python3 (stdlib; Pillow no alpha_circle_webp e na folha de conferência Quartz do export_pdf.sh). Navegador Chromium para o QA visual. CDN em runtime do deck (Fontshare, Google Fonts, jsDelivr/GSAP). Depende da skill wibx-brand instalada ao lado. Opcional: Google Chrome + poppler (`pdfseparate`) para PDF no macOS; ffmpeg, Blender e, no venv `~/.venvs/apthtml`, Pillow, numpy e psd-tools (scripts 3D)."
 ---
 
@@ -65,13 +65,13 @@ Pedido de report com os números de um perfil ou white label (não apresentaçã
 A skill faz decks de várias marcas da casa. Escolha marca e estilo no briefing; o `build.py`, o `qa_static.py` (D1, paleta) e o `qa_browser.js` (D4, fonte) seguem a marca que o deck declara:
 
 ```html
-<meta name="apthtml-brand" content="marca[/estilo]">   <!-- sem a meta: wibx/escuro -->
+<meta name="apthtml-brand" content="marca[/estilo]">   <!-- sem a meta: wibx/escuro; sem estilo: o primeiro da marca -->
 ```
 
 | Marca (`brands/`) | Estilos | Starter (copie para `<projeto>/deck.src.html`) | Lei da marca |
 |---|---|---|---|
-| `wibx` | `escuro`, `organico` | `templates/deck.src.html` / `brands/_styles/organico/deck.src.html` | `../wibx-brand/references/manual.md` |
-| `maestro` (lockup "Wibx Maestro") | `organico`, `escuro` | `brands/_styles/organico/deck.src.html` com `content="maestro/organico"` | manual Wibx + `brands/_styles/organico/README.md` |
+| `wibx` | só `escuro` | `templates/deck.src.html` | `../wibx-brand/references/manual.md` |
+| `maestro` (lockup "Wibx Maestro") | só `organico` | `brands/_styles/organico/deck.src.html` (`content="maestro"`) | manual Wibx + `brands/_styles/organico/README.md` |
 | `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` (com componentes animados: `brands/music-lovers/components/README.md`) | `brands/music-lovers/manual.md` |
 
 Bora: sem pacote ainda. A identidade do app (`boraclub.digital`) não é a oficial da marca; espere a fonte oficial e crie `brands/bora/` no mesmo formato (`templates/brands.py` documenta o `brand.json`). Marca ou estilo sem pacote: o build para com erro, nunca cai em outra marca.
@@ -79,7 +79,7 @@ Bora: sem pacote ainda. A identidade do app (`boraclub.digital`) não é a ofici
 1. Leia a lei da marca escolhida INTEIRA (tabela acima): cores, fontes, logo, elementos visuais, proibições. Deck Wibx nunca usa o tema Admin Dashboard (`#00ff70`, Red Hat Display), que é de UI de produto.
 2. Logo oficial sempre (nunca redesenhe): o `build.py` embute o arquivo do `brand.json` como `%%LOGO%%` e o recorte do símbolo como `%%SYMBOL%%` (cada uso ganha ids próprios). Fontes por CDN (Fontshare, Google Fonts); woff2 não são redistribuídos.
 3. Diagramas na marca: `python3 scripts/brand_gallery.py <projeto>/diagramas --brand <marca>` (mapa no `diagram_map` do `brand.json`). O script lista HEX sem mapeamento: complete até zerar. Nunca grave dentro da pasta da skill.
-4. Estilo `organico` (lâmina viva): leia `brands/_styles/organico/README.md`. Cada slide escolhe uma lâmina por `data-bio`; texto mora dentro das paredes do organismo. Layout novo = PLATES novas no `bio.js` do projeto + `scripts/bake_bio.mjs` para as poses paradas (sem elas o organismo some do PDF).
+4. Estilo `organico` (lâmina viva, só Maestro): leia `brands/_styles/organico/README.md`. Cada slide escolhe uma lâmina por `data-bio`; texto mora dentro das paredes do organismo. Layout novo = PLATES novas no `bio.js` do projeto + `scripts/bake_bio.mjs` para as poses paradas (sem elas o organismo some do PDF).
 5. **URL de site como referência** (a qualquer momento): leia do `vendor/ai-website-cloner/clone-website/SKILL.md` só as seções 2 (Observe before building) e 4 (Compare, repair, repeat), e `vendor/ai-website-cloner/clone-website/references/inspection-guide.md` (+ `vendor/ai-website-cloner/clone-website/references/framer-and-motion.md` se o site for Framer ou tiver animação de rolagem). Siga:
    1. Abrir no navegador, rolar até o fim, ver desktop e celular; distinguir o que muda por rolagem, clique, hover ou tempo.
    2. Ler valores declarados (`getComputedStyle`, variáveis CSS, `document.fonts`), não chutar do print: escala tipográfica, grid e espaçamento, raios, sombras, tempo e curva do movimento.

@@ -172,7 +172,7 @@ def selftest() -> int:
         # D1 por marca: o verde Wibx passa sem meta e falha num deck Music Lovers
         ("D1 wibx", page(".a{color:#22ff7b}"), "[D1]", False),
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
-        ("D1 orgânico", '<meta name="apthtml-brand" content="wibx/organico">' + page(".a{color:#f3eee4}"), "[D1]", False),
+        ("D1 orgânico", '<meta name="apthtml-brand" content="maestro">' + page(".a{color:#f3eee4}"), "[D1]", False),
     ]
     rep = '<script id="report-data" type="application/json">{"fonte": "%s"}</script>'
     for name, html, needle, want in [
