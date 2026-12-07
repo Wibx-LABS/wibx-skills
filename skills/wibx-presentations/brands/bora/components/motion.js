@@ -46,7 +46,7 @@ window.deckHooks['bora-marquee'] = (slide, g) => {
 };
 
 /* CARTEIRA (data-hook="bora-ledger"): o saldo conta até o valor e cada interação entra no extrato
-   pelo topo, com o +valor piscando em verde. O HTML estático já mostra o extrato e o saldo finais. */
+   pelo topo, com o +valor piscando em lima. O HTML estático já mostra o extrato e o saldo finais. */
 window.deckHooks['bora-ledger'] = (slide, g) => {
   const bal = slide.querySelector('.bal b');
   const rows = [...slide.querySelectorAll('.lg-row')];

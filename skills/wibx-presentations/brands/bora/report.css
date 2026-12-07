@@ -3,9 +3,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap');
 :root {
   --viz-fg: #ffffff; --viz-muted: #808285; --viz-bg: #111111; --viz-card: #1a1a1a; --viz-surface: #1a1a1a;
-  --viz-line: rgba(255, 255, 255, 0.14); --viz-accent: #d7ff1f; --viz-accent-2: #13c000;
+  --viz-line: rgba(255, 255, 255, 0.14); --viz-accent: #d7ff1f; --viz-accent-2: #ffffff;
   --viz-up: #d7ff1f; --viz-down: #808285; --viz-display: 'Russo One', sans-serif; --viz-body: 'JetBrains Mono', monospace; --viz-radius: 8px;
-  --viz-1: #d7ff1f; --viz-2: #13c000; --viz-3: #808285; --viz-4: #ffffff; --viz-5: #1a1a1a;
+  --viz-1: #d7ff1f; --viz-2: #ffffff; --viz-3: #808285; --viz-4: #ffffff; --viz-5: #1a1a1a;
   --c-ink: #111111; --c-panel: #1a1a1a; --c-surface: #1a1a1a; --c-high: #1a1a1a; --c-line: rgba(255, 255, 255, 0.14);
   --c-fg: #ffffff; --c-sub: #ffffff; --c-mute: #808285; --c-brand: #d7ff1f; --c-onbrand: #111111; --brand-text: #d7ff1f;
   --c-good: #d7ff1f; --c-crit: #808285; --ease: cubic-bezier(.23, 1, .32, 1);

@@ -51,7 +51,6 @@ def mat(name, hexcolor, metal, rough, coat=0.0, spec=0.5):
     return m
 
 
-GREEN = mat("verde-app", "#13c000", 0.0, 0.38, 0.15)    # plástico brilhante, como o selo do app
 LIME = mat("lima", "#d7ff1f", 0.0, 0.3, 0.1)
 INK = mat("miolo", "#111111", 0.0, 0.7, 0.0, 0.08)
 
@@ -87,7 +86,7 @@ sc.collection.objects.link(seal)
 
 T, BV = 0.09, 0.03                                          # meia espessura do selo e chanfro da borda
 F = T + BV                                                  # face da roseta (o chanfro soma à extrusão)
-slab("roseta", [outline(lambda t: R * (1 + WAVE * math.cos(LOBES * t)))], T, BV, GREEN, 0)
+slab("roseta", [outline(lambda t: R * (1 + WAVE * math.cos(LOBES * t)))], T, BV, LIME, 0)
 for side in (1, -1):
     slab(f"miolo{side}", [outline(lambda t: R * 0.74)], 0.012, 0.0, INK, side * (F + 0.012))
     slab(f"anel{side}", [outline(lambda t: R * 0.84), outline(lambda t: R * 0.78)], 0.02, 0.008, LIME, side * (F + 0.02))

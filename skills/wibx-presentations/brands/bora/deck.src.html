@@ -15,19 +15,19 @@
 /* ===========================================
    TOKENS: Bora (brands/bora/manual.md). Só HEX do brand.json; qa_static.py confere.
    Título: Octic Gothic do site (Adobe Fonts, paga) com Russo One (OFL) no lugar; texto: JetBrains Mono,
-   a mono do site. Lima domina no escuro; verde do app só em superfície de carteira e selo.
+   a mono do site. Escuro domina, lima é a única cor; sem verde e sem degradê.
    =========================================== */
 :root {
-  --lime: #d7ff1f; --green: #049f04; --app: #13c000; --app-b: #0ca400; --deep: #021400; --yellow: #f8f830;
+  --lime: #d7ff1f;
   --black: #000000; --ink: #111111; --card: #1a1a1a; --muted: #808285; --white: #ffffff;
   --packet: #d7ff1f; --stage-bg: #000000; --slide-bg: var(--ink);
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --display: 'Russo One', sans-serif; --mono: 'JetBrains Mono', monospace;
   /* componentes de dados (templates/viz) */
   --viz-fg: #ffffff; --viz-muted: #808285; --viz-bg: #000000; --viz-card: #1a1a1a; --viz-surface: #1a1a1a;
-  --viz-line: rgba(255, 255, 255, 0.14); --viz-accent: #d7ff1f; --viz-accent-2: #13c000;
+  --viz-line: rgba(255, 255, 255, 0.14); --viz-accent: #d7ff1f; --viz-accent-2: #ffffff;
   --viz-up: #d7ff1f; --viz-down: #808285; --viz-display: 'Russo One', sans-serif; --viz-body: 'JetBrains Mono', monospace; --viz-radius: 8px;
-  --viz-1: #d7ff1f; --viz-2: #13c000; --viz-3: #808285; --viz-4: #ffffff; --viz-5: #1a1a1a;
+  --viz-1: #d7ff1f; --viz-2: #ffffff; --viz-3: #808285; --viz-4: #ffffff; --viz-5: #1a1a1a;
 }
 body { font-family: var(--mono); color: var(--white); -webkit-font-smoothing: antialiased; }
 pre, code, kbd, samp { font-family: var(--mono); }
@@ -77,22 +77,15 @@ h2 { font-size: 80px; line-height: 1.0; }
 .on-lime { background: var(--lime); color: var(--ink); }
 .on-lime .foot, .on-lime .foot .pg, .on-lime .kicker { color: var(--ink); }
 .on-lime .foot .sym path { fill: #111111; }
-/* Slide todo verde (.on-green): fundo verde da marca, elementos em tons de verde (claro #13c000, médio #0ca400,
-   profundo #021400). Título branco; lima não entra, para o slide ficar tonal. */
-.on-green { background: var(--green); color: var(--white); --packet: var(--app); }
-.on-green .kicker, .on-green .foot, .on-green .foot .pg { color: var(--deep); }
-.on-green .foot .sym path { fill: #021400; }
-.on-green .hl { --hl-bg: #021400; --hl-fg: #13c000; --hl-pre: #ffffff; }
-.on-green .px-field i { background: var(--app); }
-.on-green .px-field i.o { background: transparent; box-shadow: inset 0 0 0 3px var(--deep); }
-.on-green .steps .wire path { stroke: var(--deep); stroke-width: 3; }
-.on-green .step .num { background: var(--app); color: var(--deep); }
-.on-green .card { background: var(--deep); }
-.on-green .card .stat, .on-green .card .unit { color: var(--app); }
-.on-green .card.hero .stat, .on-green .card.hero .unit { color: var(--deep); }
-.on-green .card.hero { background: var(--app); color: var(--deep); }
-.on-green .card .desc { color: var(--white); }
-.on-green .card.hero .desc { color: var(--deep); }
+/* Slide todo lima, como as faixas do site: fundo lima, blocos e textos em tinta (#111111), número e
+   destaque em lima dentro do bloco preto, caixa vazada com borda preta. Bora não tem verde nem degradê. */
+.on-lime .steps .wire path { stroke: var(--ink); stroke-width: 3; }
+.on-lime .step .num { background: var(--ink); color: var(--lime); }
+.on-lime .step p { color: var(--ink); }
+.on-lime .card { background: transparent; box-shadow: inset 0 0 0 3px var(--ink); color: var(--ink); }
+.on-lime .card .desc { color: var(--ink); }
+.on-lime .card.hero { background: var(--ink); box-shadow: none; color: var(--lime); }
+.on-lime .card.hero .desc { color: var(--white); }
 
 /* 01 Capa: símbolo que rola até o lugar e wordmark gigante sangrando no rodapé (o rodapé do site) */
 .cover .logo { position: absolute; left: 128px; top: 96px; width: 230px; }
@@ -134,10 +127,10 @@ h2 { font-size: 80px; line-height: 1.0; }
 .app ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; font: 400 26px var(--mono); }
 .app li::before { content: ''; display: inline-block; width: 14px; height: 14px; background: var(--lime); margin-right: 20px; vertical-align: middle; }
 
-/* 06 Carteira: o cartão verde do app e o extrato, entrada a entrada */
+/* 06 Carteira: o cartão lima do saldo e o extrato, entrada a entrada */
 .wallet .copy { position: absolute; left: 128px; top: 300px; width: 760px; display: grid; gap: 36px; }
 .wallet .panel { position: absolute; left: 1020px; top: 140px; width: 772px; display: grid; gap: 18px; }
-.bal { border-radius: 28px; padding: 40px 44px; background: var(--app); color: var(--black); display: grid; gap: 10px; transform-origin: 50% 50%; }
+.bal { border-radius: 28px; padding: 40px 44px; background: var(--lime); color: var(--ink); display: grid; gap: 10px; transform-origin: 50% 50%; }
 .bal small { font: 500 22px var(--mono); }
 .bal div { display: flex; align-items: baseline; gap: 16px; }
 .bal b { font: 400 104px/1 var(--display); }
@@ -216,7 +209,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
   </section>
 
   <!-- 03 Passos (bora-steps) -->
-  <section class="slide on-green" data-hook="bora-steps" data-step="0.45">
+  <section class="slide on-lime" data-hook="bora-steps" data-step="0.45">
     <div class="px-field" aria-hidden="true" data-qa-ignore>
       <i style="left:1780px;top:160px"></i><i class="o" style="left:1640px;top:930px"></i><i class="o" style="left:96px;top:930px"></i>
     </div>
@@ -298,7 +291,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(215, 255, 31, 0
   </section>
 
   <!-- 07 Números -->
-  <section class="slide on-green">
+  <section class="slide on-lime">
     <div class="head">
       <div class="kicker" data-r>Resultado</div>
       <h2 data-r>O número que importa</h2>

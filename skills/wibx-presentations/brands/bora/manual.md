@@ -1,6 +1,6 @@
 # Bora: identidade para decks (PROVISÓRIA)
 
-Medido de `boraclub.digital` e do app Bora (white label `wibxcoin/wiboo.mobile`, prints da App Store) em
+Medido de `boraclub.digital` (referência visual) e do app Bora (white label `wibxcoin/wiboo.mobile`, prints da App Store) em
 2026-12-07. **Não é a identidade oficial.** A oficial está na plataforma do Dom, em manutenção; quando chegar,
 ela vence este arquivo e o `brand.json`. Deck Bora feito antes disso leva a ressalva no briefing.
 
@@ -19,19 +19,16 @@ Arquivo do site, sem edição.
 
 | Nome | HEX | Uso no starter |
 |---|---|---|
-| Lima | `#d7ff1f` | cor da marca: rótulo, tag, número de passo, faixa cheia, pixels, barra de progresso |
-| Tinta / Preto | `#111111` / `#000000` | fundo de slide / palco e fundo de dados |
-| Card | `#1a1a1a` | cards e superfícies |
-| Cinza / Branco | `#808285` / `#ffffff` | texto de apoio / texto |
-| Verde | `#049f04` | fundo do slide todo verde (`.on-green`) |
-| Verdes claros | `#13c000` / `#0ca400` | elementos no slide verde (blocos, cards, pixels, linhas) e segunda cor de dado (`--viz-accent-2`) |
-| Verde profundo | `#021400` | no slide verde: texto sobre verde claro, card secundário, linha, marca-texto |
-| Amarelo | `#f8f830` | só em diagrama (mapa `diagram-map.json`); fora do starter |
+| Lima | `#d7ff1f` | cor da marca: faixa e slide cheio, rótulo, tag, número, pixels, barra de progresso, cartão de saldo |
+| Tinta / Preto | `#111111` / `#000000` | fundo de slide / palco e fundo de dados; bloco e texto sobre lima |
+| Card | `#1a1a1a` / `#222222` | cards e superfícies no escuro |
+| Cinza / Branco | `#808285` / `#ffffff` | texto de apoio / texto; branco é a segunda cor de dado (`--viz-accent-2`) |
 
-Origem cor por cor: não registrada (o `brand.json` registra só "site + prints do app").
-Proporção: escuro domina. Lima é a cor de marca no slide escuro e na faixa lima. Alguns slides podem ser todo verdes
-(`.on-green`, no starter: Passos e Números): fundo `#049f04`, elementos só em tons de verde, título branco, sem lima
-(Caio, 2026-12-07).
+Só essas cores (Caio, 2026-12-07). Os verdes das telas do app (`#13c000`, `#049f04`...) não são da marca: aparecem só
+dentro dos prints do app, nunca em fundo, texto, card, gráfico ou diagrama. Referência visual: o site `boraclub.digital`.
+Proporção: escuro domina. Alguns slides são todo lima, como as faixas do site (`.on-lime`; no starter: Manifesto,
+Passos e Números): fundo lima, blocos e texto em tinta, número em lima dentro do bloco preto, caixa vazada com
+borda preta.
 
 ## Tipografia
 
@@ -43,8 +40,7 @@ Proporção: escuro domina. Lima é a cor de marca no slide escuro e na faixa li
 | Elemento | No starter |
 |---|---|
 | Pixels cheios e vazados (quadradinhos do site) | `.px-field`, hook `bora-pixels` |
-| Faixa lima cheia | slide `.on-lime` (manifesto) |
-| Slide todo verde, elementos em verde | slide `.on-green` (passos, números) |
+| Slide todo lima (faixa do site) | slide `.on-lime` (manifesto, passos, números) |
 | Tag lima em caixa alta | `.tag`, `.kicker` |
 | Passos como missões | `.steps`, hook `bora-steps` |
 | Letreiro de mecânicas | `.mq`, hook `bora-marquee` |
@@ -63,7 +59,7 @@ Proporção: escuro domina. Lima é a cor de marca no slide escuro e na faixa li
 
 ## O que quebra a identidade
 
-Degradê de qualquer tipo (linear, radial, brilho, máscara que esfuma): Bora é só cor chapada (Caio, 2026-12-07); componentes compartilhados com degradê ganham override chapado no starter e no `report.css`. Fundo claro; lima em texto longo; lima dentro do slide verde; o nome "Bora Club" (a marca é só "Bora"); verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
+Degradê de qualquer tipo (linear, radial, brilho, máscara que esfuma): Bora é só cor chapada (Caio, 2026-12-07); componentes compartilhados com degradê ganham override chapado no starter e no `report.css`. Fundo claro; lima em texto longo; verde de qualquer tom fora dos prints do app; amarelo `#f8f830`; o nome "Bora Club" (a marca é só "Bora"); verde Wibx `#22ff7b` como destaque (Wibx entra só como "Powered by");
 título em caixa baixa ou em fonte estreita.
 
 ## Telas do app

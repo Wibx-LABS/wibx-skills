@@ -1,16 +1,12 @@
 {
   "name": "Bora",
-  "source": "Provisório: medido de boraclub.digital e do app Bora (wibxcoin/wiboo.mobile whitelabel/boraclub, prints da App Store) em 2026-12-07. A identidade oficial está na plataforma do Dom (em manutenção); quando chegar, ela vence este pacote.",
+  "source": "Provisório: medido de boraclub.digital (referência visual) em 2026-12-07; paleta só preto, branco, cinza e lima (Caio). A identidade oficial está na plataforma do Dom (em manutenção); quando chegar, ela vence este pacote.",
   "palette": [
     "#d7ff1f",
-    "#049f04",
-    "#13c000",
-    "#0ca400",
-    "#021400",
-    "#f8f830",
     "#000000",
     "#111111",
     "#1a1a1a",
+    "#222222",
     "#808285",
     "#ffffff"
   ],
