@@ -1,9 +1,4 @@
----
-name: tandera-sov
-description: Medir share of voice e presença REAL da marca em LLMs e AI search (ChatGPT, AI Overviews, Gemini, Meta AI, Perplexity, Copilot) com protocolo estatístico de runs repetidos. Acionar quando pedir para medir presença em LLMs, rodar baseline ou ciclo mensal de SoV, verificar se a marca aparece nas respostas de IA, ou mapear que fontes as IAs citam. Para auditoria técnica do site use tandera-audit; para escrever conteúdo citável use tandera-conteudo.
----
-
-# Tandera SoV — presença real em LLMs
+# Modo presença: share of voice real em LLMs
 
 Mede o **Bloco P** da metodologia Olho de Tandera (25 pts): a marca aparece quando usuários reais perguntam às IAs? Com que sentimento, em que posição, sustentada por quais fontes? Protocolo estatístico obrigatório — **n=1 não é medida** (variância intra-LLM de 10-34% no mesmo prompt; overlap de fontes de só 34-42% entre dias).
 
@@ -34,7 +29,7 @@ Mede o **Bloco P** da metodologia Olho de Tandera (25 pts): a marca aparece quan
 
 ### Passo 1 — carregar o pack de prompts
 
-`reference/prompts_wibx.md` — famílias A-G com framing-alvo por query e baseline 2026-08 embutido (núcleo de 10 queries já medido). Para outra marca: usar o pack como template, trocar marca/categoria/concorrentes.
+`references/prompts_wibx.md` — famílias A-G com framing-alvo por query e baseline 2026-08 embutido (núcleo de 10 queries já medido). Para outra marca: usar o pack como template, trocar marca/categoria/concorrentes.
 
 ### Passo 2 — lente automatizada (agente)
 
@@ -56,7 +51,7 @@ Para cada engine mensal do roster: conversa nova por run, n≥3 espaçados, regi
 
 ### Passo 5 — relatório mensal
 
-Preencher `reference/template_relatorio_mensal.md` → salvar como `./sov_reports/YYYY-MM.md` no projeto onde rodou. Seções obrigatórias: score P, tabela por família, **mapa de fontes citadas** (domínio × frequência × família) com os 5 principais alvos de PR digital derivados, deltas vs mês anterior, limitações do ciclo.
+Preencher `references/template_relatorio_mensal.md` → salvar como `./sov_reports/YYYY-MM.md` no projeto onde rodou. Seções obrigatórias: score P, tabela por família, **mapa de fontes citadas** (domínio × frequência × família) com os 5 principais alvos de PR digital derivados, deltas vs mês anterior, limitações do ciclo.
 
 **Fechamento do ciclo:** arquivar o baseline junto ao pack e entregar o relatório ao dono do ciclo de SoV definido pela marca — alimenta o KPI de SoV (cadência mensal). Sem essa entrega o ciclo não conta.
 

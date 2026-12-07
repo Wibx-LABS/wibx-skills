@@ -41,12 +41,12 @@ Antes de escrever uma linha, decida o modo.
 
 **Modo Wibx (compliance ativo)** — entre neste modo se *qualquer* destes sinais aparecer:
 
-- Menção a Wibx, WBX, WIBX LABS, ou qualquer white label (BORA, Music Lovers, Gate0, WomanX, Amplyfiq, Uau CAIXA, Wibx app)
+- Menção a Wibx, WBX, WIBX LABS, ou qualquer comunidade ou parceiro do Hub (BORA, Music Lovers, Wibx app, Iuby, Uau Caixa; roster atual em `compliance_wbx.md` §5)
 - Menção a assets internos (AMOS, MINU, ACSOS, Finesta, RADAR, CS Oficial, NEXUS, Home Configurator)
 - Pedro indicar que a copy é institucional / vai pra canal Wibx
 - Diretório de trabalho indicar contexto Wibx (`/Desktop/LABS/`, `WIBX LABS/`, etc.)
 
-No modo Wibx, aplique o compliance da **§10** ANTES de escrever — substituições obrigatórias, never-say e o enquadramento correto de WBX estão lá. Violar compliance é falha grave: WBX é token de utilidade, nunca investimento. O glossário interno completo e a lista de white labels não acompanham a skill distribuída; quando o trabalho exigir esse nível, peça o material de compliance interno antes de escrever.
+No modo Wibx, leia o compliance canônico **inteiro** ANTES de escrever: skill `tandera`, arquivo `references/compliance_wbx.md` (fonte única, verbatim da Bíblia Wibx; o mesmo arquivo serve ao modo conteúdo da tandera). Violar compliance é falha grave: WBX é token de utilidade, nunca investimento. Sem a skill `tandera` instalada, a **§10** é o mínimo; peça o material de compliance antes de escrever peça pública.
 
 **Modo Genérico** — qualquer outra coisa. Sem amarras de compliance Wibx, mas o resto da skill (frameworks, voz, VS) continua valendo.
 
@@ -329,12 +329,13 @@ Cada formato tem peculiaridades. Detalhe em `references/format_recipes.md`. Sum�
 
 ## 10. Compliance Wibx — releitura obrigatória antes de entregar
 
-Em modo Wibx, releia a copy contra esta lista antes de devolver. Pontos não negociáveis:
+Em modo Wibx, releia a copy contra o checklist §6 de `compliance_wbx.md` (skill `tandera`) antes de devolver. A lista abaixo é o resumo mínimo; em qualquer diferença, vale o `compliance_wbx.md`.
 
-- **Substituições obrigatórias**: "valor demonstrado" → "transparência operacional"; "investimentos ESG" → "iniciativas ESG"; "retorno" → "resultado operacional".
-- **WBX nunca é**: investimento, ativo, valorização, ROI garantido, "vai subir", yield, especulação.
-- **WBX é**: token de utilidade, infraestrutura de loyalty, mecanismo de acesso/recompensa, ativo de execução e prova.
-- Public-facing só. Em copy interna (digest, RADAR, intel interna), compliance não se aplica — ver feedback registrado em memory.
+- **Substituições obrigatórias**: "valor demonstrado" → "transparência operacional"; "investimentos ESG" → "iniciativas ESG"; "retorno" → "resultado operacional"; "ativo" / "moeda" referindo o WBX → "Token".
+- **WBX nunca é**: investimento, ativo, moeda, valorização, ROI do token, "vai subir", yield, especulação. ROI, CAC e LTV **da campanha** do cliente são livres (regra de bolso: operação = livre; token = proibido).
+- **WBX é**: token de utilidade, infraestrutura de loyalty, mecanismo de acesso/recompensa, token de execução e prova.
+- Peça pública fecha com o selo e o lockup canônicos (`compliance_wbx.md` §10).
+- Escopo: peça pública. Rascunho interno (digest, RADAR, intel interna) afrouxa as substituições, mas mantém o glossário canônico.
 
 Se a copy entregue violar compliance, isso conta como bug — corrija e entregue novamente sem precisar ser solicitado.
 
