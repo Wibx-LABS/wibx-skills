@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report trimestral · Q4 2026 | Wibx</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap">
+<style>
+%%STAGE_CSS%%
+
+/* ===========================================
+   TOKENS: Manual da Marca (wibx-brand/references/manual.md). Só HEX do manual; qa_static.py confere.
+   =========================================== */
+:root {
+  --green: #22ff7b; --green-l: #9fffc6; --green-d: #0ec95a;
+  --black: #070707; --black-l: #141414;
+  --white: #ffffff; --white-l: #f4f4f4; --white-d: #cccccc;
+  --stage-bg: #000000; --slide-bg: var(--black);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { font-family: 'Clash Display', sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+/* pre/code/kbd/samp herdam monospace do navegador: o manual tem família única (lições D4) */
+pre, code, kbd, samp { font-family: 'Clash Display', sans-serif; }
+
+/* Atmosfera do manual: brilho verde difuso vindo de um canto */
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(1100px 760px at 100% 100%, rgba(14, 201, 90, 0.22), transparent 70%); }
+.slide.glow-tl::before { background: radial-gradient(1100px 760px at 0% 0%, rgba(14, 201, 90, 0.22), transparent 70%); }
+
+/* Tipografia (escala do manual no palco 1920) */
+.eyebrow { font-weight: 500; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green);
+  display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ''; width: 4px; height: 26px; background: var(--green); border-radius: 2px; }
+h1 { font-weight: 600; font-size: 156px; line-height: 0.91; letter-spacing: -0.03em; margin: 0; }
+h2 { font-weight: 600; font-size: 88px; line-height: 0.95; letter-spacing: -0.025em; margin: 0; }
+.lead { font-weight: 400; font-size: 34px; line-height: 1.25; color: var(--white-d); margin: 0; max-width: 1000px; }
+.accent { color: var(--green); }
+
+/* Moldura comum do slide */
+.head { position: absolute; left: 128px; right: 128px; top: 112px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; align-items: center; gap: 24px;
+  font-size: 18px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-d); }
+.foot .sym { width: 30px; height: 30px; }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--white); }
+
+/* Capa */
+.cover .logo { position: absolute; left: 128px; top: 112px; width: 360px; }
+.cover .title { position: absolute; left: 128px; bottom: 190px; max-width: 1500px; display: grid; gap: 36px; }
+
+/* Abertura de seção: número gigante + título no canto inferior esquerdo, apoio no quadrante superior direito */
+.section .num { position: absolute; left: 128px; bottom: 170px; font-size: 360px; font-weight: 600; line-height: 0.8;
+  letter-spacing: -0.05em; color: var(--green); }
+.section .title { position: absolute; left: 128px; bottom: 150px; transform: translateY(-330px); }
+.section .aside { position: absolute; right: 128px; top: 150px; width: 640px; }
+
+/* Bento de números: cards de raio grande, sem borda, sem sombra (manual) */
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: var(--black-l); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 380px; }
+.card.hero { background: linear-gradient(90deg, #22ff7b 10%, #9fffc6 90%); color: var(--black); }
+.card .stat { font-size: 132px; font-weight: 600; line-height: 0.9; letter-spacing: -0.04em; }
+.card .unit { font-size: 48px; font-weight: 500; }
+.card .desc { font-size: 24px; line-height: 1.3; color: var(--white-d); }
+.card.hero .desc { color: var(--black); }
+
+/* Diagrama */
+.dg { position: absolute; left: 128px; right: 128px; top: 330px; height: 560px; width: auto; }
+.dg text { font-family: 'Clash Display', sans-serif; fill: var(--white); }
+.dg .t-node { font-size: 26px; font-weight: 500; }
+.dg .t-sub { font-size: 16px; font-weight: 500; letter-spacing: 0.14em; fill: var(--white-d); }
+
+/* CTA / fechamento: link com sublinhado verde + seta (manual) */
+.cta { position: absolute; left: 128px; bottom: 190px; display: grid; gap: 40px; }
+.link { font-size: 35px; font-weight: 500; color: var(--white); text-decoration: underline; text-decoration-color: var(--green);
+  text-underline-offset: 10px; text-decoration-thickness: 3px; }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--white-d); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(7, 7, 7, 0.6); color: var(--white); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--green); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--green); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--green); color: var(--black); font: 500 14px 'Clash Display', sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(34, 255, 123, 0.6); outline-offset: 6px; }
+
+/* Componentes de dados (templates/viz): cores do Manual Wibx */
+%%VIZ_CSS%%
+:root {
+  --viz-fg: #ffffff; --viz-muted: #cccccc; --viz-bg: #070707; --viz-card: #141414; --viz-surface: rgba(255, 255, 255, 0.1);
+  --viz-line: rgba(255, 255, 255, 0.12); --viz-accent: #0ec95a; --viz-accent-2: #22ff7b;
+  --viz-up: #22ff7b; --viz-down: #ed2b2b; --viz-display: 'Clash Display', sans-serif; --viz-body: 'Clash Display', sans-serif; --viz-radius: 24px;
+}
+.mock { position: absolute; right: 128px; top: 52px; padding: 8px 18px; border-radius: 999px; border: 1px solid #ed2b2b;
+  color: #ed2b2b; font-size: 16px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.area { position: absolute; left: 128px; right: 128px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- Capa -->
+  <section class="slide cover glow-tl">
+    <div class="logo" data-r>%%LOGO%%</div>
+    <div class="title">
+      <div class="eyebrow" data-r>Report trimestral · Q4 2026</div>
+      <h1 data-r>Trimestre em <span class="accent">dados</span></h1>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="slide" data-hook="viz">
+    <div class="mock">Dados fictícios</div>
+    <div class="head"><div class="eyebrow" data-r>Resumo</div><h2 data-r style="margin-top:28px">O trimestre em três números</h2></div>
+    <div class="area vz-kpis" data-viz="kpis" style="top: 400px; height: 430px"><script type="application/json">{"vs": "vs Q3", "source": "Fonte: dados fictícios para demonstração · Q4 2026", "items": [{"label": "Carteiras ativas", "value": 1284000, "prev": 1102000, "fmt": "compact", "spark": [702000, 815000, 930000, 1102000, 1284000]}, {"label": "Transações on-chain", "value": 18.4, "prev": 15.1, "fmt": "dec1", "ctx": "milhões no trimestre", "spark": [8.2, 10.4, 12.9, 15.1, 18.4]}, {"label": "Custo por transação", "value": 1.2, "prev": 1.5, "fmt": "dec1", "good": "down", "ctx": "centavos de real por transação", "spark": [3.1, 2.4, 1.9, 1.5, 1.2]}]}</script></div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resumo</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- Gráfico combinado -->
+  <section class="slide" data-hook="viz">
+    <div class="mock">Dados fictícios</div>
+    <div class="head"><div class="eyebrow" data-r>Receita</div><h2 data-r style="margin-top:28px">Receita cresce, custo fica plano</h2></div>
+    <div class="area vz-chart" data-viz="chart" style="top: 400px; height: 540px"><script type="application/json">{"labels": ["Q1 25", "Q2 25", "Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26", "Q4 26"], "fmt": "compact", "axisFmt": "compact", "series": [{"name": "Receita (R$)", "values": [1900000.0, 2200000.0, 2600000.0, 3100000.0, 3000000.0, 3600000.0, 4200000.0, 5100000.0]}, {"name": "Custo operacional (R$)", "kind": "line", "values": [1600000.0, 1700000.0, 1900000.0, 2000000.0, 2100000.0, 2200000.0, 2300000.0, 2400000.0]}], "goal": 4500000.0, "goalLabel": "Meta Q4", "source": "Fonte: dados fictícios para demonstração", "notes": [{"at": 4, "text": "Migração de rede"}]}</script></div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Receita</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- Funil -->
+  <section class="slide" data-hook="viz">
+    <div class="mock">Dados fictícios</div>
+    <div class="head"><div class="eyebrow" data-r>Comercial</div><h2 data-r style="margin-top:28px">Do lead ao parceiro em produção</h2></div>
+    <div class="area vz-funnel" data-viz="funnel" style="top: 360px"><script type="application/json">{"fmt": "int", "source": "Fonte: dados fictícios · onboarding de parceiros, Q4 2026", "stages": [{"label": "Leads", "value": 1840}, {"label": "Reunião", "value": 620}, {"label": "Proposta", "value": 310}, {"label": "Contrato", "value": 122}, {"label": "Em produção", "value": 87}]}</script></div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Comercial</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="slide" data-hook="viz">
+    <div class="head"><div class="eyebrow" data-r>Roadmap</div><h2 data-r style="margin-top:28px">Próximos quatro trimestres</h2></div>
+    <div class="area vz-roadmap" data-viz="roadmap" style="top: 380px; height: 560px; left: 200px; right: 300px"><script type="application/json">{"start": "2026-10", "end": "2027-09", "today": "2026-12-07", "source": "Datas ilustrativas", "items": [{"date": "2026-10-20", "title": "Maestro v4", "text": "Gestão de campanhas"}, {"date": "2026-11-25", "title": "Wibx ID", "text": "Login único"}, {"date": "2027-02-01", "title": "Nova carteira", "text": "Experiência redesenhada"}, {"date": "2027-04-15", "title": "API pública", "text": "Parceiros integram sozinhos"}, {"date": "2027-07-01", "title": "Expansão LATAM", "text": "Dois países novos"}, {"date": "2027-09-01", "title": "Rede 2.0", "text": "Custo por transação menor"}]}</script></div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Roadmap</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 05</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%VIZ_JS%%
+</script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>
