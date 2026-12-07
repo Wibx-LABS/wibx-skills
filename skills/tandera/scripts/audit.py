@@ -17,12 +17,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-# Política canônica Wibx (tandera-audit/reference/robots_txt_para_geo.md):
+# Política canônica Wibx (skill tandera, references/robots_txt_para_geo.md):
 # search + user-fetch sempre liberados; treino é decisão editorial caso a caso.
 SEARCH_BOTS = ["Googlebot", "Bingbot", "Applebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]
 USER_BOTS = ["ChatGPT-User", "Claude-User", "Perplexity-User"]
 TRAIN_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "Bytespider"]
-UA = "seo-geo-audit/1.0"
+UA = "tandera-seo-audit/1.0"
 
 
 class Page(HTMLParser):

@@ -10,7 +10,7 @@ Prioridade: P0 bloqueia indexação/citação · P1 perde ranking/clique · P2 p
 4. Internacionalização (P1)
 5. Structured data / JSON-LD (P1)
 6. Social (P2)
-7. GEO → skill tandera-audit
+7. GEO → modo auditoria
 8. Performance (P1)
 
 ---
@@ -19,8 +19,8 @@ Prioridade: P0 bloqueia indexação/citação · P1 perde ranking/clique · P2 p
 
 | Item | Por que | Verificar | Correção |
 |---|---|---|---|
-| Conteúdo no HTML servido | Googlebot renderiza JS com atraso; crawlers de IA (OAI-SearchBot, Claude-SearchBot, PerplexityBot) **não executam JS**. SPA sem prerender = página vazia para IA. | `curl -s URL \| sed 's/<[^>]*>//g' \| wc -w`; o `audit.py` acusa <80 palavras | Prerender/SSG/SSR (ver `stacks.md`) |
-| `robots.txt` não bloqueia bots de search nem de fetch do usuário | Bloqueio = sumiço do índice e das citações. Bots de treino: decisão editorial | `audit.py` | Modelo canônico em tandera-audit `reference/robots_txt_para_geo.md` |
+| Conteúdo no HTML servido | Googlebot renderiza JS com atraso; crawlers de IA (OAI-SearchBot, Claude-SearchBot, PerplexityBot) **não executam JS**. SPA sem prerender = página vazia para IA. | `curl -s URL \| sed 's/<[^>]*>//g' \| wc -w`; o `audit.py` acusa <80 palavras | Prerender/SSG/SSR (ver `seo_stacks.md`) |
+| `robots.txt` não bloqueia bots de search nem de fetch do usuário | Bloqueio = sumiço do índice e das citações. Bots de treino: decisão editorial | `audit.py` | Modelo canônico em `references/robots_txt_para_geo.md` |
 | Linha `Sitemap:` no robots | Descoberta | idem | `Sitemap: https://dominio/sitemap.xml` |
 | `sitemap.xml` só com URLs canônicas, 200, indexáveis | Sitemap com 404/redirect/noindex queima crawl budget e confiança | Cruzar `<loc>` com status HTTP | Gerar a partir da mesma fonte que define as rotas |
 | `noindex` só onde é intencional | Um `noindex` esquecido em produção derruba a página | `audit.py` lista todos | Confirmar com o dono; drafts/paginação podem ser intencionais |
@@ -75,7 +75,7 @@ Regras:
 ## 7. GEO (P0/P1)
 
 Não duplicado aqui. Nota de prontidão GEO, política de bots por categoria e gotchas:
-skill **tandera-audit** (`reference/robots_txt_para_geo.md`, `reference/gotchas_2026.md`).
+modo **auditoria** (`references/robots_txt_para_geo.md`, `references/gotchas_2026.md`).
 O que esta checklist já cobre e é pré-requisito de GEO: conteúdo no HTML sem JS (§1),
 `Organization` com `sameAs` (§5) e FAQ visível + `FAQPage` (§5). Lembrete: 76% das páginas
 citadas em AI Overviews estão no top-10 orgânico, então SEO clássico é o caminho.

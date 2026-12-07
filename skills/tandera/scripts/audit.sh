@@ -63,7 +63,7 @@ header() {
   echo "> ⚠ **Aviso de leitura:** rating técnico ≠ previsão de visibilidade em LLMs."
   echo "> Este score mede PRONTIDÃO técnica e CONTROLE DE NARRATIVA do site. A evidência"
   echo "> (Fase 0, 2026-08) mostra que a maior alavanca de citação é corpus de terceiros"
-  echo "> (earned media ≈ 84% das citações). Meça presença real com a skill \`tandera-sov\`."
+  echo "> (earned media ≈ 84% das citações). Meça presença real com o modo presença da skill \`tandera\`."
   echo ""
 }
 
@@ -108,7 +108,7 @@ if [[ ! "$GATE_CODE" =~ ^2 ]] || [[ $IS_CHALLENGE -gt 0 ]]; then
   echo "um site pode estar invisível para LLMs por decisão de infraestrutura, não de conteúdo."
   echo ""
   echo "Próximos passos: (1) confirmar no navegador que o site está no ar; (2) auditar via"
-  echo "logs de servidor/CDN se houver acesso; (3) rodar o Bloco P (tandera-sov) normalmente —"
+  echo "logs de servidor/CDN se houver acesso; (3) rodar o Bloco P (modo presença da skill tandera) normalmente —"
   echo "presença em LLM não depende deste fetch."
   echo ""
   echo "---"
@@ -150,7 +150,7 @@ if [[ "$ROBOTS_CODE" == "200" ]] && [[ -n "$ROBOTS" ]]; then
   if [[ $N_AI -gt 0 ]]; then
     pass 10 "robots.txt — política de AI bots DELIBERADA (${N_AI} user-agents de IA citados)"
     REPORT+=$'\n'"   → Postura por categoria: treino=${N_TRAIN} UAs citados · search=${N_SEARCH} · user-fetch=${N_FETCH}"
-    REPORT+=$'\n'"   → NOTA: pontos por config deliberada (allow OU block). Bloquear bots de SEARCH (OAI-SearchBot, Claude-SearchBot, PerplexityBot) = sumir das citações; bloquear só TREINO preserva citação. Revisar postura contra a intenção GEO — ver reference/robots_txt_para_geo.md"
+    REPORT+=$'\n'"   → NOTA: pontos por config deliberada (allow OU block). Bloquear bots de SEARCH (OAI-SearchBot, Claude-SearchBot, PerplexityBot) = sumir das citações; bloquear só TREINO preserva citação. Revisar postura contra a intenção GEO — ver references/robots_txt_para_geo.md"
   elif [[ $HAS_DISALLOW -gt 0 ]]; then
     pass 3 "robots.txt — existe mas sem regra específica para AI bots"
     warn "parcial" "robots.txt — nenhuma decisão sobre bots de IA (postura permissiva por omissão: doa conteúdo para treino e depende de default para search)"
@@ -160,7 +160,7 @@ if [[ "$ROBOTS_CODE" == "200" ]] && [[ -n "$ROBOTS" ]]; then
   fi
 else
   fail 0 "robots.txt — NÃO EXISTE (HTTP ${ROBOTS_CODE})"
-  warn "crítico" "Criar robots.txt com política explícita de AI bots (ver reference/robots_txt_para_geo.md)"
+  warn "crítico" "Criar robots.txt com política explícita de AI bots (ver references/robots_txt_para_geo.md)"
 fi
 
 # T3: Sitemap — 1º a declaração no robots.txt, depois paths fixos
@@ -347,13 +347,13 @@ else
   warn "alta prioridade" "Sem narrativa citável própria, os LLMs constroem o framing da marca SÓ com fontes de terceiros (caso Wibx 2026-08: framing 'cripto-investimento' por ausência de alternativa própria)"
 fi
 
-# ─── BLOCO P — PRESENÇA LLM (25 pts — manual via tandera-sov) ────────────────
-section "BLOCO P — Presença em LLMs (25 pts — medir com a skill tandera-sov)"
+# ─── BLOCO P — PRESENÇA LLM (25 pts — manual via modo presença) ────────────────
+section "BLOCO P — Presença em LLMs (25 pts — medir com o modo presença da skill tandera)"
 
 add 25
 
 REPORT+=$'\n'"
-> **Este bloco NÃO é medido por este script.** Use a skill \`tandera-sov\` (mesmo plugin):
+> **Este bloco NÃO é medido por este script.** Use o modo presença da skill \`tandera\` (\`references/presenca.md\`):
 > protocolo de n≥5 runs por prompt, roster de engines 2026 (ChatGPT, AI Overviews/AI Mode,
 > Gemini, Meta AI/WhatsApp, Perplexity, Copilot) e mapa de fontes citadas.
 >
@@ -362,7 +362,7 @@ REPORT+=$'\n'"
 > - Category presence: 0-10 pts (% de runs em que aparece no top-3 da categoria)
 > - Red-team defense: 0-5 pts (% de runs sem afirmação negativa falsa)
 >
-> **Inserir o resultado do tandera-sov manualmente no relatório final.**"
+> **Inserir o resultado do modo presença manualmente no relatório final.**"
 
 # ─── CÁLCULO DE SCORE ────────────────────────────────────────────────────────
 TECH_SCORE=$SCORE
@@ -380,7 +380,7 @@ echo "| T — Técnico | ${SCORE_T} | 30 pts |"
 echo "| G — Governança IA | ${SCORE_G} | 15 pts |"
 echo "| C — Conteúdo | ${SCORE_C} | 30 pts |"
 echo "| **TOTAL AUTOMÁTICO** | **${TECH_SCORE}** | **${TECH_MAX}** |"
-echo "| P — Presença LLM (tandera-sov) | _manual_ | 25 pts |"
+echo "| P — Presença LLM (modo presença) | _manual_ | 25 pts |"
 echo "| **TOTAL FINAL** | **${TECH_SCORE} + P** | **100** |"
 echo ""
 
@@ -407,10 +407,10 @@ echo "---"
 echo ""
 echo "## Próximos Passos Recomendados"
 echo ""
-echo "1. **Política de AI bots no robots.txt** — por categoria treino/search/user-fetch (ver \`reference/robots_txt_para_geo.md\` desta skill)"
+echo "1. **Política de AI bots no robots.txt** — por categoria treino/search/user-fetch (ver \`references/robots_txt_para_geo.md\` da skill tandera)"
 echo "2. **Narrativa citável própria** — página institucional auto-contida que responda 'o que é [marca]' (controla o framing que os LLMs reproduzem)"
 echo "3. **Schema Organization + sameAs** — ancorar knowledge graph (LinkedIn, Wikidata, Crunchbase)"
-echo "4. **Rodar tandera-sov** — medir presença real (Bloco P) com protocolo estatístico"
+echo "4. **Rodar o modo presença** — medir presença real (Bloco P) com protocolo estatístico"
 echo "5. **Camada de opt-out machine-readable** — robots AI-directives no mínimo; RSL se houver estratégia de licenciamento"
 echo ""
 echo "---"

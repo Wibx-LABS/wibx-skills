@@ -1,47 +1,22 @@
----
-name: seo-geo
-description: >-
-  Executor de SEO técnico por página: varre TODAS as páginas do build ou do sitemap e
-  CORRIGE no repo, numa branch, respeitando os gates. Cobre title/description, canonical,
-  hreflang, H1 único e hierarquia de headings, Open Graph/Twitter, validade e tipos de
-  JSON-LD (Organization, WebSite, FAQPage, Breadcrumb), alt de imagem, página que só
-  renderiza com JS, robots.txt e sitemap. Agnóstica de stack (Next, Vite, Astro, Nuxt,
-  WordPress, Webflow). É a base de SEO de que GEO depende. Use quando o usuário pedir para
-  otimizar, auditar ou corrigir SEO de um site, ranquear no Google, ajustar meta tags,
-  schema/structured data, hreflang, canonical, sitemap, ou aplicar no código as correções
-  de um relatório tandera-audit. Dispara em "otimiza o site pra busca", "audita o SEO",
-  "corrige as meta tags", "coloca schema", "por que não aparecemos no Google", "/seo-geo".
-  Nota GEO/AEO do site → tandera-audit; medir presença em IAs → tandera-sov; escrever
-  conteúdo citável → tandera-conteudo.
----
+# Modo SEO: correção técnica página a página (executor)
 
-# SEO + GEO (executor)
-
-Esta skill **conserta**. Ela cobre a camada de SEO técnico, página por página, de que
+Este modo **conserta**. Ele cobre a camada de SEO técnico, página por página, de que
 qualquer visibilidade em IA depende: 76% das páginas citadas em AI Overviews estão no
 top-10 orgânico, e motores generativos recuperam do índice de busca antes de responder.
 
-## Fronteira com a família tandera
+## Fonte da verdade compartilhada
 
-| Pergunta | Skill |
-|---|---|
-| "Qual a nota GEO/AEO do site?" / política de bots de IA | **tandera-audit** |
-| "A marca aparece no ChatGPT/Perplexity?" | **tandera-sov** |
-| "Escreve a página 'o que é' / FAQ citável" | **tandera-conteudo** (gate de compliance WBX) |
-| "Corrige o SEO de todas as páginas, no código" | **seo-geo** (esta) |
-
-Fonte da verdade compartilhada, **não redefina aqui**: política de `robots.txt` (search
-e user-fetch sempre liberados, treino é decisão editorial) em
-`tandera-audit/reference/robots_txt_para_geo.md`; `llms.txt` como ruído fora de site de
-documentação em `tandera-audit/reference/gotchas_2026.md` §6. Se o usuário trouxer um
-relatório tandera-audit, use os itens técnicos dele como backlog desta skill.
+**Não redefina aqui**: política de `robots.txt` (search e user-fetch sempre liberados,
+treino é decisão editorial) em `references/robots_txt_para_geo.md`; `llms.txt` como ruído
+fora de site de documentação em `references/gotchas_2026.md` §6. Se o usuário trouxer um
+relatório do modo auditoria, use os itens técnicos dele como backlog deste modo.
 
 ## Arquivos de apoio
 
 - `scripts/audit.py`: auditoria determinística por página, só stdlib. Rode sempre.
-- `references/checklist.md`: cada item com por quê, como verificar e correção. Leia antes
-  do relatório.
-- `references/stacks.md`: onde aplicar cada correção em cada stack. Leia antes de editar.
+- `references/seo_checklist.md`: cada item com por quê, como verificar e correção. Leia
+  antes do relatório.
+- `references/seo_stacks.md`: onde aplicar cada correção em cada stack. Leia antes de editar.
 
 ## Fluxo
 
@@ -50,7 +25,7 @@ relatório tandera-audit, use os itens técnicos dele como backlog desta skill.
 - Leia `CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md` e os scripts do `package.json`.
   Repos Wibx têm regra de branch/PR e gates de conteúdo, e a correção precisa passar por
   eles.
-- Detecte a stack (`stacks.md`) e **onde a meta já é definida** (arquivo de conteúdo,
+- Detecte a stack (`seo_stacks.md`) e **onde a meta já é definida** (arquivo de conteúdo,
   layout, plugin). Corrija na fonte, nunca no HTML gerado.
 - Descubra o domínio canônico de produção e os idiomas.
 
@@ -58,9 +33,9 @@ relatório tandera-audit, use os itens técnicos dele como backlog desta skill.
 
 ```bash
 # com repo: build primeiro, depois a pasta de saída
-python3 <skill>/scripts/audit.py dist
+python3 <caminho-da-skill-tandera>/scripts/audit.py dist
 # site ao vivo, ou sem repo (WordPress, Webflow)
-python3 <skill>/scripts/audit.py https://dominio.com --max 30
+python3 <caminho-da-skill-tandera>/scripts/audit.py https://dominio.com --max 30
 ```
 
 Exit 1 = há ERROR. O script cobre o mecânico, sem você gastar tokens lendo dezenas de
@@ -73,7 +48,7 @@ exige julgamento:
 
 Se houver URL de produção, audite também. Prod e build divergem (CDN, redirects). Se
 `curl` devolver 403, o site bloqueia clientes não-browser: registre e consulte
-tandera-audit gotchas §1 em vez de inventar resultado.
+`references/gotchas_2026.md` §1 em vez de inventar resultado.
 
 ### 3. Relatório
 
@@ -110,7 +85,7 @@ Escopo padrão: P0 + P1 técnicos.
 - Não troque a ferramenta de meta/prerender que o repo já usa. SPA sem prerender é
   mudança de arquitetura: proponha antes de fazer.
 - Encurtar title/description muda texto de marca. Proponha o novo texto e peça
-  aprovação. Para conteúdo novo (FAQ, página "o que é"), passe a bola à tandera-conteudo,
+  aprovação. Para conteúdo novo (FAQ, página "o que é"), passe a bola ao modo conteúdo,
   que tem o gate de compliance WBX.
 
 ### 5. Verificar
@@ -121,7 +96,7 @@ Escopo padrão: P0 + P1 técnicos.
 - JSON-LD novo validado em <https://validator.schema.org>.
 - Liste o que fica com o dono: submeter o sitemap no Search Console e no Bing Webmaster
   Tools (o Bing alimenta ChatGPT e Copilot), toggle de bots de IA na CDN, perfis
-  `sameAs`. Sugira rodar tandera-audit e tandera-sov depois para medir o efeito.
+  `sameAs`. Sugira rodar os modos auditoria e presença depois para medir o efeito.
 
 ## Armadilhas
 

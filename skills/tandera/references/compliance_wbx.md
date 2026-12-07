@@ -1,6 +1,6 @@
 # Compliance WBX — gate obrigatório (textos canônicos VERBATIM)
 
-> Este arquivo é a régua do gate da skill `tandera-conteudo`. As listas abaixo são CÓPIAS VERBATIM da fonte canônica — a **Bíblia Wibx** (canon vivo; esta sincronização: versão **2026-08-06**) — com complementos do compliance da skill `sexy-copy` onde marcado. NUNCA parafrasear, resumir ou "modernizar": paráfrase deriva, e derivação em compliance é defeito. Atualização só por re-sincronização com versão nova da Bíblia (citar a data da versão neste header).
+> Este arquivo é a régua do gate do modo conteúdo da skill `tandera` e do modo Wibx da skill `sexy-copy` (fonte única das duas). As listas abaixo são CÓPIAS VERBATIM da fonte canônica — a **Bíblia Wibx** (canon vivo; esta sincronização: versão **2026-08-06**) — com complementos do compliance da skill `sexy-copy` onde marcado. NUNCA parafrasear, resumir ou "modernizar": paráfrase deriva, e derivação em compliance é defeito. Atualização só por re-sincronização com versão nova da Bíblia (citar a data da versão neste header).
 
 ## 1. Substituições obrigatórias
 
