@@ -13,6 +13,7 @@ Checa (ver references/licoes.md):
   A4  contrato de acessibilidade dos SVGs de diagrama (role=img)
   B5  colisão de classe CSS (mesma classe como regra solta em 2+ lugares)
   C3  elemento controlado por hook de animação que também tem data-r
+  S1  dado interno no arquivo distribuído: UUID, URL de painel/API interna, SQL, token (report de perfil: só com --report)
 Sai com código 1 se houver falha.
 """
 import argparse
@@ -136,6 +137,28 @@ def check(src: str, palette: bool) -> list[str]:
     return fails
 
 
+# S1: o que nunca sai num report distribuído (cliente, artista, parceiro). Procura no arquivo inteiro, JSON embutido incluso.
+S1 = [
+    (r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "UUID (id de perfil, white label, empresa ou campanha)"),
+    (r"https?://(?:[\w-]+\.)*(?:wibx\.io|wibx\.com\.br|grafana\.[\w.-]+)(?:/|\b)", "URL interna (painel, API ou sistema da casa)"),
+    (r"\b(?:dashboard|grafana)\.wibx\.io\b", "endereço do Grafana"),
+    (r"(?i)\bselect\b[^<]{0,200}\bfrom\b\s+[a-z_]+\.", "SQL"),
+    (r"(?i)\b(?:bearer\s+[a-z0-9._-]{16,}|glsa_[a-z0-9_]{20,}|service[ _-]?account)\b", "token ou conta de serviço"),
+    (r"(?i)\b(?:datasource|rawSql|uid)\s*[\"':=]", "metadado do Grafana"),
+]
+
+
+def check_report(src: str) -> list[str]:
+    no_code = re.sub(r"<script>.*?</script>", " ", src, flags=re.S)  # JS dos componentes (<script> sem atributo) fica fora; o JSON de dados entra
+    fails = []
+    for pat, what in S1:
+        for m in re.finditer(pat, no_code):
+            ctx = no_code[max(0, m.start() - 40): m.end() + 20].replace("\n", " ")
+            fails.append(f"[S1] {what}: ...{ctx.strip()[:110]}...")
+            break
+    return fails
+
+
 def selftest() -> int:
     def page(css: str = "", body: str = "", js: str = "") -> str:
         return f"<style>{css}</style>{body}<script>{js}</script>"
@@ -151,6 +174,16 @@ def selftest() -> int:
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
         ("D1 orgânico", '<meta name="apthtml-brand" content="wibx/organico">' + page(".a{color:#f3eee4}"), "[D1]", False),
     ]
+    rep = '<script id="report-data" type="application/json">{"fonte": "%s"}</script>'
+    for name, html, needle, want in [
+        ("S1 uuid", rep % "WL 53408617-335c-4568-88f0-094d67f6dc0e", "[S1] UUID", True),
+        ("S1 url", rep % "https://dashboard.wibx.io/d/x", "[S1]", True),
+        ("S1 limpo", rep % "Grafana da WibX, painel do Music Lovers", "[S1]", False),
+    ]:
+        got = any(needle in f for f in check_report(html))
+        if got != want:
+            print(f"FAIL {name}: esperado {'falha' if want else 'sem falha'} com {needle!r}")
+            return 1
     bad = 0
     for name, html, needle, want in cases:
         got = any(needle in f for f in check(html, needle.startswith("[D1]")))
@@ -165,6 +198,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("html", nargs="?")
     ap.add_argument("--no-palette", action="store_true")
+    ap.add_argument("--report", action="store_true", help="report de perfil para distribuir: roda também a S1")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -172,7 +206,7 @@ def main() -> int:
     if not a.html:
         ap.error("html é obrigatório (ou use --selftest)")
     src = Path(a.html).read_text()
-    fails = check(src, not a.no_palette)
+    fails = check(src, not a.no_palette) + (check_report(src) if a.report or 'id="report-data"' in src else [])
     n_slides = len(re.findall(r'class="slide[\s"]', src))
     if fails:
         print(f"QA estático: {len(fails)} falha(s) em {n_slides} slides")

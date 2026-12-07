@@ -1,0 +1,42 @@
+/* Layout do report (sem cor fixa: tudo vem de --viz-* e --c-* do report.css da marca). */
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; background: var(--viz-bg); color: var(--viz-fg); font-family: var(--viz-body); }
+button { font: inherit; cursor: pointer; }
+#rp-scaler { width: 1600px; transform-origin: 0 0; }
+.rp-page { padding: 72px 80px 96px; }
+.rp-top { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.rp-logo svg { height: var(--rp-logo-h, 64px); width: auto; display: block; }
+.rp-meta { text-align: right; color: var(--viz-muted); font-size: 17px; line-height: 1.5; }
+.rp-meta b { color: var(--viz-fg); font-weight: 600; }
+.rp-hero { margin: 64px 0 48px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+.rp-kicker { color: var(--c-brand); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 18px; margin: 0 0 16px; }
+.rp-hero h1 { font-family: var(--viz-display); font-weight: var(--rp-h1-weight, 800); text-transform: var(--rp-case, uppercase); font-size: 104px; line-height: 0.92; letter-spacing: -0.04em; margin: 0; }
+.rp-hl { background: linear-gradient(20deg, var(--viz-accent) 25%, var(--viz-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Equalizador do hero: seis barras-cápsula que respiram (a marca pode esconder com --rp-deco: none) */
+.rp-deco { display: var(--rp-deco, flex); gap: 10px; align-items: flex-end; height: 120px; }
+.rp-deco i { width: 22px; border-radius: 999px; background: linear-gradient(0deg, var(--viz-accent), var(--viz-accent-2)); transform-origin: bottom; animation: rp-eq 1.6s cubic-bezier(.23, 1, .32, 1) infinite alternate; }
+.rp-deco i:nth-child(1) { height: 40%; } .rp-deco i:nth-child(2) { height: 85%; animation-delay: .2s; } .rp-deco i:nth-child(3) { height: 60%; animation-delay: .4s; }
+.rp-deco i:nth-child(4) { height: 100%; animation-delay: .1s; } .rp-deco i:nth-child(5) { height: 50%; animation-delay: .3s; } .rp-deco i:nth-child(6) { height: 75%; animation-delay: .5s; }
+@keyframes rp-eq { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .rp-deco i { animation: none; } }
+.rp-block { margin-top: 88px; }
+.rp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+.rp-head h2 { font-family: var(--viz-display); font-weight: 700; text-transform: var(--rp-case, uppercase); font-size: 44px; letter-spacing: -0.02em; line-height: 1; margin: 0; }
+.rp-head p { margin: 12px 0 0; color: var(--viz-muted); font-size: 18px; max-width: 760px; line-height: 1.45; }
+.rp-ctrls { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.rp-card { background: var(--viz-card); border-radius: var(--viz-radius); padding: 40px; position: relative; overflow: hidden; }
+.rp-glow::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -120px; height: 160px; background: radial-gradient(closest-side, var(--rp-glow), transparent); pointer-events: none; }
+.rp-foot { margin-top: 96px; color: var(--viz-muted); font-size: 15px; line-height: 1.6; border-top: 1px solid var(--viz-line); padding-top: 28px; }
+.rp-foot b { color: var(--viz-fg); }
+.rp-foot ol { padding-left: 20px; margin: 8px 0 0; }
+/* Tabela */
+.rp-tblwrap { max-height: 720px; overflow: auto; }
+.rp-tbl { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.rp-tbl th { position: sticky; top: 0; background: var(--viz-card); text-align: right; color: var(--viz-muted); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+.rp-tbl th:first-child, .rp-tbl td:first-child { text-align: left; }
+.rp-tbl th[aria-sort] { color: var(--viz-accent-2); }
+.rp-tbl th[aria-sort="ascending"]::after { content: ' ▲'; } .rp-tbl th[aria-sort="descending"]::after { content: ' ▼'; }
+.rp-tbl td { text-align: right; padding: 12px; border-top: 1px solid var(--viz-line); white-space: nowrap; }
+.rp-tbl td:first-child { white-space: normal; max-width: 420px; }
+.rp-tbl td small { display: block; color: var(--viz-muted); font-size: 13px; }
+.rp-tbl tr:hover td { background: var(--viz-surface); }
