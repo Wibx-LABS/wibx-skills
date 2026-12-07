@@ -1,0 +1,35 @@
+{
+  "name": "Music Lovers",
+  "source": "Medido de musiclovers.app em 2026-12-07 (CSS computado, SVG do logo e amostragem de captura). Falta confirmar com o dono da marca.",
+  "palette": [
+    "#ff6e00",
+    "#ff4000",
+    "#ff9233",
+    "#000000",
+    "#141414",
+    "#1f1f1f",
+    "#ffffff",
+    "#e4e4e4",
+    "#bdbdbd",
+    "#f8eb80",
+    "#fb6c61",
+    "#2d18fa",
+    "#c191e2"
+  ],
+  "fonts": [
+    "Unbounded",
+    "Telgra",
+    "Poppins"
+  ],
+  "logo": {
+    "file": "assets/logo.svg",
+    "recolor": {},
+    "symbol_viewbox": "0 0 134 140"
+  },
+  "styles": [
+    "escuro"
+  ],
+  "parts": {},
+  "starter": "deck.src.html",
+  "diagram_map": "diagram-map.json"
+}

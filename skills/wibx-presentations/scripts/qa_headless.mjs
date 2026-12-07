@@ -45,7 +45,10 @@ page.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text()))
 page.on('pageerror', e => logs.push(`pageerror: ${e.message}`));
 await page.goto(url, { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
-const fontOk = await page.evaluate(() => document.fonts.check('600 64px "Clash Display"'));
+const fontOk = await page.evaluate(() => {  // a 1ª família da marca (meta apthtml-fonts; sem meta, Clash Display)
+  const f = (document.querySelector('meta[name="apthtml-fonts"]')?.content || 'Clash Display').split('|')[0];
+  return document.fonts.check(`600 64px "${f}"`);
+});
 await page.evaluate(QA);
 const n = await page.evaluate(() => document.querySelectorAll('.slide').length);
 const issues = await page.evaluate(() => apthtmlQA.run());

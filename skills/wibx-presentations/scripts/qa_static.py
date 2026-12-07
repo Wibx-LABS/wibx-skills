@@ -9,7 +9,7 @@ Checa (ver references/licoes.md):
   D2  travessões (— e –) no texto visível
   E*  placeholders %%X%% que sobraram do build
   A5  ids duplicados
-  D1  HEX fora da paleta do Manual da Marca (wibx-brand/references/manual.md)
+  D1  HEX fora da paleta da marca do deck (brands/<marca>/brand.json; sem meta, Manual Wibx)
   A4  contrato de acessibilidade dos SVGs de diagrama (role=img)
   B5  colisão de classe CSS (mesma classe como regra solta em 2+ lugares)
   C3  elemento controlado por hook de animação que também tem data-r
@@ -45,15 +45,13 @@ def strip_at_blocks(css: str) -> str:
         i = j
 
 
-MANUAL = Path(__file__).resolve().parents[2] / "wibx-brand" / "references" / "manual.md"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "templates"))
+import brands  # noqa: E402  (paleta da marca declarada no deck; sem meta = Manual Wibx)
 
 
-def brand_palette() -> set[str]:
-    p = MANUAL
-    if not p.exists():
-        sys.exit(f"Manual da marca não encontrado: {p} (a skill wibx-brand precisa estar instalada ao lado)")
-    hexes = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", p.read_text())}
-    return hexes | {"#000000", "#ffffff"}
+def brand_palette(src: str) -> tuple[str, set[str]]:
+    b = brands.resolve(*brands.declared(src)[:2])
+    return b["name"], b["palette"]
 
 
 def check(src: str, palette: bool) -> list[str]:
@@ -73,12 +71,12 @@ def check(src: str, palette: bool) -> list[str]:
             fails.append(f"[A5] id duplicado ({v}x): {k}")
 
     if palette:
-        pal = brand_palette()
+        bname, pal = brand_palette(src)
         no_data = re.sub(r"data:[^\"')]+", "", src)
         used = collections.Counter(h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", no_data))
         for h, n in used.items():
             if h not in pal:
-                fails.append(f"[D1] cor fora da paleta Wibx: {h} ({n}x)")
+                fails.append(f"[D1] cor fora da paleta {bname}: {h} ({n}x)")
 
     for m in re.finditer(r"<svg\b[^>]*role=\"img\"[^>]*>(.*?)</svg>", src, flags=re.S):
         tag = src[m.start(): src.index(">", m.start()) + 1]
@@ -148,10 +146,14 @@ def selftest() -> int:
         ("B5 em @media", page(".a{} @media print{.a{}}"), "[B5]", False),
         ("B5 framework", page(".slide{} .slide{}"), "[B5]", False),
         ("C3 hook+data-r", page(body='<section data-hook="h"><div class="x" data-r></div></section>', js=hook), "[C3] .x", True),
+        # D1 por marca: o verde Wibx passa sem meta e falha num deck Music Lovers
+        ("D1 wibx", page(".a{color:#22ff7b}"), "[D1]", False),
+        ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
+        ("D1 orgânico", '<meta name="apthtml-brand" content="wibx/organico">' + page(".a{color:#f3eee4}"), "[D1]", False),
     ]
     bad = 0
     for name, html, needle, want in cases:
-        got = any(needle in f for f in check(html, False))
+        got = any(needle in f for f in check(html, needle.startswith("[D1]")))
         if got != want:
             bad += 1
             print(f"FAIL {name}: esperado {'falha' if want else 'sem falha'} com {needle!r}")
