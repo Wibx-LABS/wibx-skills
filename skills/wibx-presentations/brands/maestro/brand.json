@@ -15,8 +15,7 @@
     "symbol_viewbox": "0 0 221.49 221.49"
   },
   "styles": [
-    "organico",
-    "escuro"
+    "organico"
   ],
   "parts": {},
   "starter": "../_styles/organico/deck.src.html",

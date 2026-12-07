@@ -4,7 +4,7 @@ Origem: `maestro/brand/branding-v2` (Wibx-LABS/maestro, pasta `brand/`), a ident
 outubro de 2026. Lá ficam o manual completo (43 páginas), o brandbook em 7 pranchas e o deck comercial do
 Maestro v4, que é o exemplo de referência deste estilo. Leia o README de lá antes de um deck grande.
 
-Vale para `wibx` e `maestro`. Outra marca com `/organico` faz o build parar.
+É o estilo do Maestro (veio do `maestro/brand/branding-v2`) e só vale para `maestro`: `content="maestro"` já sai orgânico. Não existe Wibx orgânico; `wibx/organico` e qualquer outra marca com `/organico` fazem o build parar.
 
 ## Regras (resumo do branding-v2)
 

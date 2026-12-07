@@ -1,8 +1,8 @@
 """Pacotes de marca e de estilo (brands/). Lido pelo build.py, qa_static.py e brand_gallery.py.
 
 O deck escolhe a marca no próprio fonte:
-    <meta name="apthtml-brand" content="music-lovers">          marca, estilo padrão (escuro)
-    <meta name="apthtml-brand" content="wibx/organico">         marca/estilo
+    <meta name="apthtml-brand" content="music-lovers">          marca, no primeiro estilo dela
+    <meta name="apthtml-brand" content="maestro/organico">      marca/estilo
 Sem a meta, a marca é wibx/escuro (decks antigos continuam iguais).
 
 brands/<marca>/brand.json:
@@ -10,7 +10,7 @@ brands/<marca>/brand.json:
     palette         HEX permitidos (D1); palette_from: arquivo de onde ler mais HEX (ex.: o manual)
     fonts           famílias permitidas no texto (D4), a primeira é a de título
     logo            {file, recolor {de: para}, symbol_viewbox}
-    styles          estilos permitidos ("escuro" é o padrão)
+    styles          estilos permitidos; o primeiro é o padrão (sem o campo: ["escuro"])
     parts           {CHAVE: arquivo}: vira %%CHAVE%% no build (texto, ou data URI se for imagem)
     starter         deck.src.html de partida da marca
     diagram_map     mapa de cor da galeria de diagramas (brand_gallery.py)
@@ -35,7 +35,7 @@ def declared(html: str) -> tuple[str, str, bool]:
     if not m:
         return DEFAULT, "escuro", False
     brand, _, style = m.group(1).partition("/")
-    return brand, style or "escuro", True
+    return brand, style or None, True   # sem estilo: o primeiro de "styles" da marca
 
 
 def _load(path: Path) -> dict:
@@ -46,9 +46,10 @@ def _load(path: Path) -> dict:
     return data
 
 
-def resolve(brand: str, style: str = "escuro") -> dict:
+def resolve(brand: str, style: str | None = None) -> dict:
     """Marca + estilo já combinados: palette, fonts, logo, parts, starter, diagram_map."""
     b = _load(BRANDS / brand / "brand.json")
+    style = style or b.get("styles", ["escuro"])[0]
     if style not in b.get("styles", ["escuro"]):
         raise SystemExit(f"estilo '{style}' não vale para a marca '{brand}' (aceita: {', '.join(b.get('styles', ['escuro']))})")
     s = _load(BRANDS / "_styles" / style / "style.json") if style != "escuro" else {"_dir": None}
