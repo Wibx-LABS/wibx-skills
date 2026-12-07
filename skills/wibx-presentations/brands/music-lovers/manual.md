@@ -49,6 +49,11 @@ Proporção: preto domina, laranja é a única cor de marca. As cores de ingress
 | Card com brilho laranja no pé | cards "Seus favoritos", "Dê o play" | `.ml-card` |
 | Ingressos inclinados | "ENSAIO • ARTEFATO • STUDIO SESSIONS" | `.tk` com o nome repetido na borda |
 | Rótulo laranja em caixa alta | "DO ARTISTA PARA O FÃ" | `.kicker` |
+| Cartão Gold Edition em 3D | `GOLDCARDML.webp` do site | componente `gold-card` (Blender), slide "Colecionável digital" |
+| Ingressos embaralhando | os ingressos acima, em movimento | componente `ml-tickets` |
+| Onda sonora correndo | os três lóbulos do M | componente `ml-wave` |
+
+Componentes animados: `components/README.md`.
 
 ## O que quebra a identidade
 

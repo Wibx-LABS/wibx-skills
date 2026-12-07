@@ -66,7 +66,7 @@ A skill faz decks de várias marcas da casa. Escolha marca e estilo no briefing;
 |---|---|---|---|
 | `wibx` | `escuro`, `organico` | `templates/deck.src.html` / `brands/_styles/organico/deck.src.html` | `../wibx-brand/references/manual.md` |
 | `maestro` (lockup "Wibx Maestro") | `organico`, `escuro` | `brands/_styles/organico/deck.src.html` com `content="maestro/organico"` | manual Wibx + `brands/_styles/organico/README.md` |
-| `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` | `brands/music-lovers/manual.md` |
+| `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` (com componentes animados: `brands/music-lovers/components/README.md`) | `brands/music-lovers/manual.md` |
 
 Bora: sem pacote ainda. A identidade do app (`boraclub.digital`) não é a oficial da marca; espere a fonte oficial e crie `brands/bora/` no mesmo formato (`templates/brands.py` documenta o `brand.json`). Marca ou estilo sem pacote: o build para com erro, nunca cai em outra marca.
 
