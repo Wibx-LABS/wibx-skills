@@ -59,3 +59,7 @@ Componentes animados: `components/README.md`.
 
 Fundo claro; laranja em texto longo; verde Wibx como cor de destaque (Wibx entra só como "Powered by");
 ingresso sem rotação ou com cor fora das quatro; título em fonte estreita ou em caixa baixa.
+
+## Telas do app
+
+`assets/app/tela-1..5.webp`: telas reais do app Music Lovers (1 início, 2 interações, 3 carteira, 4 Music Lovers Play, 5 Indica+), recortadas dos prints da App Store (id 6749379861) em 2026-12-07. Partes `ML_APP_1..5`. Para uso no componente `phone` (`templates/viz/README.md`). Quando o app mudar, trocar os prints.
