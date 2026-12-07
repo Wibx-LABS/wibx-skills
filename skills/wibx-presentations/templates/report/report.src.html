@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apthtml-brand" content="%%BRAND%%">
+<title>Report</title>
+<style>
+%%REPORT_CSS%%
+%%REPORT_LAYOUT_CSS%%
+%%MAESTRO_PARTS_CSS%%
+%%VIZ_CSS%%
+%%REPORT_FIX_CSS%%
+</style>
+</head>
+<body>
+<div id="rp-scaler"><div class="rp-page">
+  <header class="rp-top">
+    <div class="rp-logo">%%LOGO%%</div>
+    <div class="rp-meta" id="rp-meta"></div>
+  </header>
+  <div class="rp-hero">
+    <div>
+      <p class="rp-kicker" id="rp-kicker"></p>
+      <h1><span id="rp-t1"></span><br><span class="rp-hl" id="rp-t2"></span></h1>
+    </div>
+    <div class="rp-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <main id="report-main"></main>
+  <footer class="rp-foot" id="rp-foot"></footer>
+</div></div>
+<script id="report-data" type="application/json">%%REPORT_DATA%%</script>
+<script>%%VIZ_JS%%</script>
+<script>%%REPORT_JS%%</script>
+</body>
+</html>

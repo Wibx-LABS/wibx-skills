@@ -1,0 +1,13 @@
+/* Report de perfil na marca Music Lovers (manual.md desta pasta): preto domina, laranja é a única cor de marca.
+   Variáveis --viz-* (componentes de dados) e --c-* (partes do MCP do Maestro). Fontes: Unbounded no lugar da Telgra, Poppins no texto. */
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap');
+:root {
+  --viz-fg: #ffffff; --viz-muted: #bdbdbd; --viz-bg: #000000; --viz-card: #141414; --viz-surface: #1f1f1f;
+  --viz-line: rgba(255, 255, 255, 0.12); --viz-accent: #ff4000; --viz-accent-2: #ff9233;
+  --viz-up: #f8eb80; --viz-down: #fb6c61; --viz-display: 'Unbounded', sans-serif; --viz-body: 'Poppins', sans-serif; --viz-radius: 32px;
+  --viz-1: #ff6e00; --viz-2: #ff9233; --viz-3: #bdbdbd; --viz-4: #e4e4e4; --viz-5: #1f1f1f;
+  --c-ink: #000000; --c-panel: #141414; --c-surface: #1f1f1f; --c-high: #1f1f1f; --c-line: rgba(255, 255, 255, 0.12);
+  --c-fg: #ffffff; --c-sub: #e4e4e4; --c-mute: #bdbdbd; --c-brand: #ff6e00; --c-onbrand: #000000; --brand-text: #ff9233;
+  --c-good: #f8eb80; --c-crit: #fb6c61; --ease: cubic-bezier(.23, 1, .32, 1);
+  --rp-glow: rgba(255, 110, 0, .35); --rp-logo-h: 72px;
+}

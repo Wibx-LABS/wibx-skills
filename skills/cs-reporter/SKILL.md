@@ -84,6 +84,12 @@ Relatório de performance | [mês/ano] | Carteira [NOME]
 - A estrutura de números (base, engajados, convertidos, WBX, comunicação) é a que o sistema
   de análise do time consome — manter os nomes dos campos estáveis.
 
+## Report visual de perfil ou white label
+
+Pedido de report para mandar a cliente, artista ou parceiro (página com gráficos e troca de visualização, não o texto do
+Notion): use o modo report da skill `wibx-presentations` (`references/report-perfil.md`). Ele pergunta de onde vêm os
+números, pede só a lista mínima e não exige acesso ao Grafana.
+
 ## Verificação
 
 - Os totais do relatório batem com a contagem da fonte (conferir 2–3 números por amostragem

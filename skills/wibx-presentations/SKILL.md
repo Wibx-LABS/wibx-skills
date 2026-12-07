@@ -1,6 +1,6 @@
 ---
 name: wibx-presentations
-description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx, Wibx Maestro, Music Lovers; estilo escuro ou orgânico) e QA automático por marca.
+description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx, Wibx Maestro, Music Lovers; estilo escuro ou orgânico) e QA automático por marca.
 compatibility: "python3 (stdlib; Pillow no alpha_circle_webp e na folha de conferência Quartz do export_pdf.sh). Navegador Chromium para o QA visual. CDN em runtime do deck (Fontshare, Google Fonts, jsDelivr/GSAP). Depende da skill wibx-brand instalada ao lado. Opcional: Google Chrome + poppler (`pdfseparate`) para PDF no macOS; ffmpeg, Blender e, no venv `~/.venvs/apthtml`, Pillow, numpy e psd-tools (scripts 3D)."
 ---
 
@@ -19,7 +19,7 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `references/diagramas.md` | Catálogo dos 61 modelos do diagram-design: quando usar, tipo, receita de animação |
 | `vendor/diagram-design/assets/` | Galeria oficial (61 modelos × variantes) |
 | `templates/` | `build.py`, `deck.src.html` (esqueleto na marca), `diagrams.py` (geometria paramétrica), `controller.js` (palco, navegação, GSAP, edição), `stage.css` |
-| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3) |
+| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), dado interno em report distribuído (S1) |
 | `scripts/qa_browser.js` | QA no navegador: fora do palco, texto estourando, títulos longos, sobreposição, bloco passando do rodapé, estouro vertical, fonte fora do manual, rótulos x círculos |
 | `scripts/qa_headless.mjs` | Roda o `qa_browser.js` e as capturas do meio e do fim num Chromium local, quando o Claude in Chrome não está conectado |
 | `scripts/brand_gallery.py` | Gera a galeria inteira na marca Wibx |
@@ -29,6 +29,8 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `scripts/setup_3d.sh` | Confere as ferramentas do 3D (venv, ffmpeg, Blender) e, com `--install blend\|frames\|video`, instala só o que aquele caminho precisa |
 | `templates/duel-*` | Padrão Confronto ("nós × concorrente"): `duel-slide.html` (o `<section>`), `duel.css`, `duel-hook.js` (hook `duel`) |
 | `templates/check_verbatim.py` | Copiado para o projeto: confere se todo texto visível do deck é literal de `<projeto>/source/proposta.txt` |
+| `references/report-perfil.md` | **Modo report de perfil ou white label** (não é deck): de onde vêm os números (pergunta antes, sem presumir Grafana), contrato do `data.json`, build, QA S1 |
+| `templates/report/` | `build_report.py`, `report.js` (seções e seletores), CSS de layout, partes do MCP do Maestro, exemplos fictícios |
 | `vendor/ai-website-cloner/` | AI Website Cloner (JCodesMore, MIT): método para observar, medir e comparar um site citado como referência (Fase 0.5) |
 
 Exemplo de referência completo e aprovado: deck Cash Management (WiBX, 14 slides). Não vem neste pacote; peça ao autor se precisar.
@@ -47,6 +49,10 @@ Exemplo de referência completo e aprovado: deck Cash Management (WiBX, 14 slide
 | Site de referência | `vendor/ai-website-cloner/clone-website/SKILL.md` | Como observar e medir um site citado como referência |
 
 Conflito: Manual da Marca > `frontend-slides` (estrutura) > `frontend-design` + `high-end-visual-design` (visual) > `diagram-design` (dentro do diagrama) > GSAP (movimento).
+
+## Report de perfil ou white label (modo próprio)
+
+Pedido de report com os números de um perfil ou white label (não apresentação): leia `references/report-perfil.md` inteiro e siga as fases dele (R0 dados, contrato, build, QA). As Fases 0 a 5 abaixo são de deck e não se aplicam, exceto a lei da marca (Fase 0.5, item 1). Primeira pergunta: de onde vêm os números. Não presuma acesso ao Grafana; peça só a lista mínima.
 
 ## Fase 0: Briefing
 

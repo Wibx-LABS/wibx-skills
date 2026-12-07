@@ -1,0 +1,16 @@
+/* Ajustes dos componentes (viz e partes do Maestro) para a lona de report de 1600 px. Entra depois de viz.css. */
+#report-main .vz-kpis { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#report-main .vz-kpis .vz-kpi .vz-num { font-size: min(64px, calc(100cqw / (var(--ch, 6) * 0.68))); }
+#report-main .rp-chart { height: 560px; margin-top: 56px; }
+#report-main .rp-funnel { min-height: 240px; }
+#report-main .vz-race .vz-period { display: none; }
+#report-main .vz-race .vz-row { grid-template-columns: 56px 640px 1fr; }
+#report-main .vz-race .vz-row .vz-name { font-size: 22px; }
+#report-main .ux-splitbar { height: 28px; margin: 8px 0 32px; }
+#report-main .rp-split { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#report-main .rp-split .ux-tile { padding: 24px; border-radius: 24px; gap: 10px; }
+#report-main .rp-split .ux-tile-k { font-size: 17px; }
+#report-main .rp-split .ux-tile-k i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+#report-main .rp-split .ux-tile-v { font-family: var(--viz-display); font-size: 40px; }
+#report-main .rp-split .ux-tile-v small { font-family: var(--viz-body); font-size: 18px; }
+#report-main .rp-split .ux-tile-d { font-size: 16px; }

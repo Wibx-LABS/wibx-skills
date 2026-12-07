@@ -1,0 +1,50 @@
+{
+ "brand": "music-lovers",
+ "kicker": "Report de performance · do artista para o fã",
+ "titulo": ["Artista", "Exemplo"],
+ "linha": "Music Lovers",
+ "meta": [["Perfil", "Artista Exemplo · Music Lovers"], ["Janela", "01/01/2026 a 30/06/2026"], ["Coletado em", "01/07/2026 09:00"]],
+ "kpis": {"titulo": "Números principais", "texto": "Dados fictícios. Troque o grupo para ver público, engajamento ou dinheiro.", "grupos": [
+  {"id": "publico", "label": "Público", "items": [
+   {"label": "Fãs impactados", "value": 1250, "fmt": "int", "ctx": "pessoas distintas que tentaram ao menos uma ação"},
+   {"label": "Fãs convertidos", "value": 1180, "fmt": "int", "ctx": "receberam ao menos uma recompensa"},
+   {"label": "Conversão de fãs", "value": 94.4, "fmt": "pct", "ctx": "convertidos ÷ impactados"},
+   {"label": "Campanhas", "value": 6, "fmt": "int", "ctx": "na janela"}]},
+  {"id": "engaj", "label": "Engajamento", "items": [
+   {"label": "Engajamentos", "value": 84200, "fmt": "compact", "spark": [9100, 12400, 15800, 11200, 17900, 17800], "ctx": "ações registradas"},
+   {"label": "Conversões", "value": 60100, "fmt": "compact", "spark": [6300, 8800, 11500, 8100, 12800, 12600], "ctx": "ações aprovadas e pagas"},
+   {"label": "Taxa de conversão", "value": 71.4, "fmt": "pct", "ctx": "conversões ÷ engajamentos"},
+   {"label": "Excedentes", "value": 21400, "fmt": "compact", "ctx": "ações rejeitadas ou acima do limite"}]},
+  {"id": "dinheiro", "label": "WiBX e R$", "items": [
+   {"label": "WiBX distribuídas", "value": 240000, "fmt": "compact", "spark": [25000, 35000, 46000, 32000, 51000, 51000], "ctx": "pagas aos fãs"},
+   {"label": "Em reais", "value": 1460, "fmt": "brl", "ctx": "R$ do momento de cada pagamento"},
+   {"label": "Budget usado", "value": 12.0, "fmt": "pct", "ctx": "de 2,0 mi WiBX reservadas"},
+   {"label": "WiBX por fã", "value": 203, "fmt": "int", "ctx": "distribuídas ÷ fãs convertidos"}]}]},
+ "tempo": {"titulo": "Ao longo do tempo", "metricas": [
+   {"id": "conv", "label": "Conversões", "fmt": "compact"}, {"id": "wibx", "label": "WiBX distribuídas", "fmt": "compact"}],
+  "grupos": [{"id": "mes", "label": "Mês", "labels": ["JAN 26", "FEV 26", "MAR 26", "ABR 26", "MAI 26", "JUN 26"],
+   "series": {"conv": [6300, 8800, 11500, 8100, 12800, 12600], "wibx": [25000, 35000, 46000, 32000, 51000, 51000]}}]},
+ "divisao": {"titulo": "Por mecânica", "texto": "Quanto cada mecânica converteu e quanto pagou.",
+  "medidas": [{"id": "conv", "label": "Conversões", "unit": "conversões"}, {"id": "wibx", "label": "WiBX pagas", "unit": "WiBX"}],
+  "items": [{"name": "Assista / Ouça e Ganhe", "values": {"conv": 52000, "wibx": 190000}},
+            {"name": "Compartilhe e Ganhe", "values": {"conv": 7400, "wibx": 38000}},
+            {"name": "Responda", "values": {"conv": 700, "wibx": 12000}}]},
+ "funis": {"titulo": "Funil", "grupos": [
+  {"id": "acoes", "label": "Ações", "stages": [{"label": "Engajamentos", "value": 84200}, {"label": "Conversões", "value": 60100}], "texto": "De cada 100 ações registradas, 71,4 viram pagamento."},
+  {"id": "fas", "label": "Fãs", "stages": [{"label": "Fãs impactados", "value": 1250}, {"label": "Fãs convertidos", "value": 1180}]}]},
+ "rankings": [{"titulo": "Plataformas", "texto": "Onde o fã engaja.", "medidas": [{"id": "eng", "label": "Engajamentos"}, {"id": "pct", "label": "% dos engajamentos", "fmt": "pct"}],
+  "items": [{"name": "Spotify", "values": {"eng": 61000, "pct": 72.4}}, {"name": "Youtube", "values": {"eng": 9800, "pct": 11.6}},
+            {"name": "Instagram", "values": {"eng": 6900, "pct": 8.2}}, {"name": "Deezer", "values": {"eng": 6500, "pct": 7.7}}]}],
+ "tabela": {"titulo": "Todas as campanhas", "texto": "Clique no cabeçalho para ordenar.", "filtro": "mec", "sub": "mec", "ordem": "aceitos",
+  "colunas": [{"id": "campanha", "label": "Campanha", "fmt": "text"}, {"id": "inicio", "label": "Início", "fmt": "date"}, {"id": "part", "label": "Partic."},
+              {"id": "aceitos", "label": "Aceitos"}, {"id": "conv_pct", "label": "% conv.", "fmt": "pct"}, {"id": "uso_wibx", "label": "WiBX pagas"}],
+  "linhas": [
+   {"campanha": "Ouça o single novo", "mec": "Assista / Ouça e Ganhe", "inicio": "05/01/2026 10:00", "part": 640, "aceitos": 18200, "conv_pct": 96.1, "uso_wibx": 64000},
+   {"campanha": "Assista o clipe", "mec": "Assista / Ouça e Ganhe", "inicio": "02/03/2026 12:00", "part": 710, "aceitos": 21500, "conv_pct": 95.0, "uso_wibx": 72000},
+   {"campanha": "Ouça o álbum ao vivo", "mec": "Assista / Ouça e Ganhe", "inicio": "04/05/2026 18:00", "part": 590, "aceitos": 12300, "conv_pct": 93.2, "uso_wibx": 54000},
+   {"campanha": "Compartilhe a turnê", "mec": "Compartilhe e Ganhe", "inicio": "10/02/2026 09:00", "part": 420, "aceitos": 4100, "conv_pct": 88.4, "uso_wibx": 21000},
+   {"campanha": "Poste com a hashtag", "mec": "Compartilhe e Ganhe", "inicio": "15/04/2026 09:00", "part": 380, "aceitos": 3300, "conv_pct": 85.7, "uso_wibx": 17000},
+   {"campanha": "Qual sua música favorita?", "mec": "Responda", "inicio": "20/06/2026 15:00", "part": 700, "aceitos": 700, "conv_pct": 100, "uso_wibx": 12000}]},
+ "fonte": "Dados fictícios para exemplo. Num report real: o sistema de origem e o recorte, sem endereço, id ou consulta (regra S1).",
+ "notas": ["Usuários são pessoas distintas na janela inteira; não somam por mês."]
+}
