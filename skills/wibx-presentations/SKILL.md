@@ -1,6 +1,6 @@
 ---
 name: wibx-presentations
-description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx escuro, Wibx Maestro orgânico, Music Lovers, BoostZone, Wibx × Uau Caixa) e QA automático por marca.
+description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 90 diagramas, marcas da casa (Wibx escuro, Wibx Maestro orgânico, Music Lovers, BoostZone, Wibx × Uau Caixa) e QA automático por marca.
 compatibility: "python3 (stdlib; Pillow no alpha_circle_webp e na folha de conferência Quartz do export_pdf.sh). Navegador Chromium para o QA visual. CDN em runtime do deck (Fontshare, Google Fonts, jsDelivr/GSAP). Depende da skill wibx-brand instalada ao lado. Opcional: Google Chrome + poppler (`pdfseparate`) para PDF no macOS; ffmpeg, Blender e, no venv `~/.venvs/apthtml`, Pillow, numpy e psd-tools (scripts 3D)."
 ---
 
@@ -16,9 +16,9 @@ Caminhos abaixo são relativos à pasta desta skill.
 | Caminho | Para quê |
 |---|---|
 | `references/licoes.md` | Erros reais já cometidos e corrigidos. **Leia antes da Fase 4.** |
-| `references/diagramas.md` | Catálogo dos 61 modelos do diagram-design: quando usar, tipo, receita de animação |
+| `references/diagramas.md` | Catálogo dos 90 modelos do diagram-design: quando usar, tipo, receita de animação |
 | `references/receitas-comerciais.md` | Componentes animados, receitas de slide, co-branding e arco de proposta tirados dos decks comerciais do Wibx Creative. **Leia na Fase 1 de deck comercial ou com parceiro.** |
-| `vendor/diagram-design/assets/` | Galeria oficial (61 modelos × variantes) |
+| `vendor/diagram-design/assets/` | Galeria oficial (90 modelos × variantes) |
 | `templates/` | `build.py`, `deck.src.html` (esqueleto na marca), `diagrams.py` (geometria paramétrica), `controller.js` (palco, navegação, GSAP, edição), `stage.css` |
 | `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), hook pedido e não definido (E24), HTML salvo do navegador (E20), revelação longa (E21), `role="button"` sem clique (E23), dado interno em report distribuído (S1) |
 | `scripts/qa_browser.js` | QA no navegador: fora do palco, texto estourando, títulos longos, sobreposição, bloco passando do rodapé, estouro vertical, fonte fora do manual, rótulos x círculos |
@@ -48,7 +48,7 @@ Exemplo de referência completo e aprovado: deck Cash Management (WiBX, 14 slide
 | Direção estética | `vendor/frontend-design/SKILL.md` | Tese visual, tipografia, risco estético justificado |
 | Anti-slop / dials | `vendor/taste-skill/design-taste-frontend/SKILL.md` | Dials `DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY` e pre-flight |
 | Acabamento premium | `vendor/taste-skill/high-end-visual-design/SKILL.md` | Espaçamento, double-bezel, física de mola |
-| Diagramas | `vendor/diagram-design/SKILL.md` | Tudo dentro de cada diagrama (61 modelos; ver catálogo) |
+| Diagramas | `vendor/diagram-design/SKILL.md` | Tudo dentro de cada diagrama (90 modelos em 52 tipos; ver catálogo) |
 | Animação | `vendor/gsap-skills/gsap-core/SKILL.md`, `vendor/gsap-skills/gsap-timeline/SKILL.md` (+ `gsap-plugins`, `gsap-performance`) | Coreografia por slide |
 | Deck existente | `vendor/taste-skill/redesign-existing-projects/SKILL.md` | Só quando o usuário traz um HTML/deck pronto |
 | Site de referência | `vendor/ai-website-cloner/clone-website/SKILL.md` | Como observar e medir um site citado como referência |
@@ -103,7 +103,7 @@ Bora: sem pacote ainda. A identidade do app (`boraclub.digital`) não é a ofici
 2. Leia `vendor/taste-skill/design-taste-frontend/SKILL.md` como filtro (sem Inter, sem roxo genérico, sem 3 cards iguais, zero travessões).
 3. Com o Manual da Marca: declare a direção em uma linha e siga (previews do frontend-slides só se houver liberdade real).
 
-## Fase 2: Diagramas (61 modelos disponíveis)
+## Fase 2: Diagramas (90 modelos disponíveis)
 
 1. Leia `vendor/diagram-design/SKILL.md` e `references/diagramas.md`. O onboarding de estilo do diagram-design não se aplica: a marca já vem do `brand_gallery.py`.
 2. Para cada slide que explica sistema, processo, tempo, hierarquia, comparação ou números, escolha o modelo pela tabela "O slide precisa mostrar...". Prefira diagrama a bullet quando ele ensina mais que o parágrafo. Varie os modelos ao longo do deck (não repita a mesma família em slides seguidos).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a galeria completa do diagram-design (61 modelos) na marca do cliente.
+"""Gera a galeria completa do diagram-design (90 modelos) na marca do cliente.
 
 Uso:
     python3 brand_gallery.py <saida> [--brand <marca>]    # ex.: <projeto>/diagramas; padrão wibx
@@ -10,7 +10,8 @@ Grava: <saida>/                  (mesmos nomes de arquivo + index.html navegáve
 Nunca grave dentro da pasta da skill: o empacotamento leva tudo o que estiver nela.
 
 O recolor é determinístico: os exemplos usam os tokens do skin padrão (dark: #2d3142/#f5f5f5/#f08a59,
-light: #f5f5f5/#2d3142/#eb6c36); cada variante usa seu mapa (arquivos *-dark.html -> "dark").
+light: #f5f5f5/#2d3142/#bf4520; o acento claro era #eb6c36 até o commit dc1ace47 do upstream e o mapa
+traz os dois); cada variante usa seu mapa (arquivos *-dark.html -> "dark").
 Relata HEX que sobraram sem mapeamento para você completar o diagram-map.json.
 """
 import collections

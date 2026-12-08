@@ -33,7 +33,7 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
 - [x] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
       no repo. Decisão do Caio (2026-12-08): o CSS mantém o nome da família e embute uma fonte aberta
       parecida como substituta (venceu Futura local, que só existe no Mac, e esperar licença da Caixa).
-- [ ] 6. Merge seletivo do V5 (lista "Entra" abaixo).
+- [x] 6. Merge seletivo do V5 (lista "Entra" abaixo).
 - [ ] 7. Deck de exemplo por marca nova, `build.py` + `qa_static.py` + `qa_headless.mjs`, testes
       negativos de D1, spec atualizado, PR.
 
@@ -192,3 +192,30 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
   branch passa tudo.
 - `kit.py` e `icon-anim` ficam fora: as tarefas 4 e 5 não trouxeram kit de ícones (o do BoostZone tem
   licença não verificada; a Uau não tem).
+
+## Tarefa 6: o que saiu (parte 2, lições e diagram-design)
+
+- `licoes.md`: 21 lições novas do V5 e 4 fundidas em lições existentes.
+  - Novas: A10 a A15, B9, B10, C4, C5, D9 a D13, E25 a E29, F4.
+  - Fundidas: E15 do V5 na E17, J3 na E24, I1 na A9, A4 na A4.
+  - H3 continua livre.
+- Lições que pedem código ainda não feito: guardadas como trabalho futuro, fora deste PR.
+  - fonte mínima em card;
+  - fallback de `background-clip:text` no print;
+  - `mask` e `clipPath` em SVG no PDF;
+  - hook definido depois do controller;
+  - `.cls-N` repetida em logo embutido;
+  - links no PDF;
+  - componente de ícone animado;
+  - barra de status do iPhone;
+  - enquadramento de fotos.
+- `vendor/diagram-design`: de `dc1ace4` para `0eeda75` (cathrynlavery/diagram-design).
+  - Auditoria `security-audit`: 0 achados na pasta copiada. Os achados HIGH ficam em `scripts/` da raiz do upstream, que não vem junto.
+  - Depois da cópia, `diff -rq` contra o upstream fica igual, com uma exceção: o LICENSE da raiz, como antes.
+  - Agora são 90 modelos em 52 tipos (antes, 61 em 41). O "82" do V5 não confere.
+  - `references/diagramas.md` cataloga os 90. As contagens foram atualizadas em SKILL.md, MANUAL.md e README.
+- Mapas de cor: o upstream trocou os tokens padrão.
+  - Trocas: `#eb6c36` virou `#bf4520`, `#7a8399` virou `#5a6580`, `#8e98ac` virou `#949eb2` e `#6a95d8` virou `#739fdf`.
+  - Os mapas foram estendidos pelo mesmo papel da cor antiga, e o `#3d4460` do modo claro foi fechado.
+  - Conferido: as galerias de wibx, maestro, music-lovers, boostzone e uau-caixa (240 arquivos cada) saem com 0 HEX fora da paleta.
+  - Sobram 5 tuplas `rgba()` antigas no modo claro (radar, dp-integration, it-state, high-level-vertical), que o script não verifica. Também ficam como trabalho futuro.
