@@ -1,0 +1,26 @@
+# Versões (release-please, conventional commits), o mesmo modelo dos repos do Maestro. Cada merge na
+# main com título conventional (feat/fix/docs...) atualiza a PR de versão; o merge dela cria a tag
+# vX.Y.Z e a release com o CHANGELOG. A PR é aberta pelo token do workflow, o que pede "Allow GitHub
+# Actions to create pull requests" ligado na org.
+name: release
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1, o mesmo SHA do Maestro
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
