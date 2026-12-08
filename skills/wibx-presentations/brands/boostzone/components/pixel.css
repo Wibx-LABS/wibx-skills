@@ -1,0 +1,52 @@
+/* BoostZone: peças pixel da marca (parte BZ_PIXEL_CSS). Medidas do deck oficial BoostZone-Esportes.html
+   (Wibx Creative, Matheus DOMM). Cor só por variável do starter (--green, --ink, --navy, --outline). */
+
+/* Borda melt: blocos desencontrados entre duas áreas de cor. SVG da parte BZ_MELT (currentColor),
+   1920 x 75 no palco; a área cheia começa 1px acima do fim da borda para não abrir fresta. */
+.bz-melt { position: absolute; left: 0; width: 1920px; height: 75px; max-width: none; color: var(--green); }
+.bz-melt.flip { transform: scaleY(-1); }
+
+/* Cartão chanfrado: degraus no canto no lugar de raio. clip-path corta borda e sombra: sem moldura. */
+.pxc { --st: 7px; background: rgba(2, 17, 41, 0.92);
+  clip-path: polygon(0 calc(var(--st) * 2), var(--st) calc(var(--st) * 2), var(--st) var(--st), calc(var(--st) * 2) var(--st), calc(var(--st) * 2) 0,
+    calc(100% - var(--st) * 2) 0, calc(100% - var(--st) * 2) var(--st), calc(100% - var(--st)) var(--st), calc(100% - var(--st)) calc(var(--st) * 2), 100% calc(var(--st) * 2),
+    100% calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st)), calc(100% - var(--st) * 2) calc(100% - var(--st)), calc(100% - var(--st) * 2) 100%,
+    calc(var(--st) * 2) 100%, calc(var(--st) * 2) calc(100% - var(--st)), var(--st) calc(100% - var(--st)), var(--st) calc(100% - var(--st) * 2), 0 calc(100% - var(--st) * 2)); }
+.pxc.on { background: linear-gradient(160deg, rgba(74, 248, 44, 0.2), rgba(74, 248, 44, 0.07) 60%); }
+/* Quadrado de ícone ou número (64px, degrau de 4px); .on = preto no verde */
+.pix { --st: 4px; width: 64px; height: 64px; display: grid; place-items: center; flex: none; color: var(--green); background: var(--navy);
+  font: 600 26px 'Clash Display', sans-serif;
+  clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+.pix.on { background: var(--green); color: var(--black-px); }
+
+/* Grafismos 8-bit (partes BZ_PX_*): contorno --outline; sobre verde o contorno vira preto */
+.bz-px, .bz-melt, .logo svg { shape-rendering: crispEdges; }
+.bz-px { display: block; height: 100%; width: auto; }
+.on-green .bz-px path[fill="#141d3f"] { fill: var(--black-px); }
+
+/* Rótulo com fio verde à esquerda */
+.tag { display: inline-block; font: 600 17px 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green);
+  padding-left: 14px; border-left: 2px solid var(--green); line-height: 1.25; }
+.tag.y { color: var(--yellow); border-left-color: var(--yellow); }
+.tag.b { color: var(--blue); border-left-color: var(--blue); }
+
+/* Brilho de canto (radial verde-escuro) e grade de construção */
+.slide.glow::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 80% at var(--gx, 100%) var(--gy, 100%), rgba(47, 196, 23, 0.42) 0%, rgba(47, 196, 23, 0.13) 34%, transparent 68%); opacity: var(--go, 0.45); }
+.slide.glow-tl { --gx: 0%; --gy: 0%; }
+.slide.glow-tr { --gx: 100%; --gy: 0%; }
+.slide.grid::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 24px 24px; -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); }
+
+/* Flutuação dos grafismos: só com o slide ativo e sem reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .flt { animation: bz-float 4.6s ease-in-out infinite; }
+  .slide.active .flt:nth-child(2n) { animation-delay: -1.7s; }
+  .slide.active .flt:nth-child(3n) { animation-delay: -3.1s; }
+  .slide.active .bz-tick span { animation: bz-tick 40s linear infinite; }
+}
+@keyframes bz-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bz-tick { to { transform: translateX(-50%); } }

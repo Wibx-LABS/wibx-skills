@@ -8,6 +8,7 @@ Substitui no fonte:
   %%STAGE_CSS%%       templates/stage.css (palco 1920x1080, print, reduced-motion)
   %%CONTROLLER_JS%%   templates/controller.js (navegação, GSAP, modo edição)
   %%VIZ_CSS%%, %%VIZ_JS%%  templates/viz/ (componentes de dados: KPIs, gráfico, ranking, funil, roadmap, celular)
+  %%MOTION_CSS%%, %%MOTION_JS%%  templates/motion/ (tour de celulares, toque guiado, tela que rola, divisor)
   %%LOGO%%            logo da marca do deck (brands/<marca>/brand.json; Wibx: logo oficial "wibx COMPANY"
                       de wibx-brand/assets/manual/logo-light.svg, cores trocadas para #22ff7b / #070707)
   %%SYMBOL%%          mesmo SVG recortado só no símbolo (symbol_viewbox do brand.json)
@@ -64,8 +65,12 @@ def unique_ids(html: str, svg: str, key: str) -> str:
 
 
 def brand_parts(files: dict) -> dict:
-    """Partes do pacote de marca/estilo: imagem vira data URI, o resto entra como texto."""
-    return {k: raw_data_uri(p) if p.suffix.lower() in MIME else p.read_text() for k, p in files.items()}
+    """Partes do pacote de marca/estilo: imagem vira data URI, o resto entra como texto.
+    SVG entra inline (herda currentColor e CSS do deck); só *.img.svg vira data URI para <img>, o que
+    isola as cores de um selo de terceiro (ex.: "Powered by Wibx" num deck BoostZone) do D1."""
+    def image(p: Path) -> bool:
+        return p.suffix.lower() in MIME and (p.suffix.lower() != ".svg" or p.name.endswith(".img.svg"))
+    return {k: raw_data_uri(p) if image(p) else p.read_text() for k, p in files.items()}
 
 
 def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
@@ -91,11 +96,11 @@ def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png", ".jpg": "image/jpeg"}
+MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml"}
 
 
 def raw_data_uri(path: Path) -> str:
-    """Data URI com os BYTES originais do arquivo (WebP, GIF ou PNG, animado ou não). Sem Pillow.
+    """Data URI com os BYTES originais do arquivo (WebP, GIF, PNG, JPG ou SVG, animado ou não). Sem Pillow.
     Embutir os bytes sem reprocessar: PIL achata a animação (lição E11). Outra extensão: ValueError."""
     ext = path.suffix.lower()
     if ext not in MIME:
@@ -132,6 +137,8 @@ def main() -> int:
         "CONTROLLER_JS": (TEMPLATES / "controller.js").read_text(),
         "VIZ_CSS": (TEMPLATES / "viz" / "viz.css").read_text(),
         "VIZ_JS": (TEMPLATES / "viz" / "viz.js").read_text(),
+        "MOTION_CSS": (TEMPLATES / "motion" / "motion.css").read_text(),
+        "MOTION_JS": (TEMPLATES / "motion" / "motion.js").read_text(),
         **brand_parts(b["parts"]),
         **project_parts(root),
     }

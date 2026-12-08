@@ -1,0 +1,45 @@
+{
+  "name": "BoostZone",
+  "source": "Deck oficial BoostZone-Esportes.html do Wibx Creative (Matheus DOMM), lido em 2026-12-08; o Caio decidiu que esse deck é a fonte da identidade. Tokens do segundo :root (linhas 779-790), logos e grafismos SVG do próprio deck.",
+  "palette": [
+    "#4af82c",
+    "#2fc417",
+    "#b6ff9f",
+    "#020a17",
+    "#021129",
+    "#141d3f",
+    "#f4f6fa",
+    "#cccccc",
+    "#ffffff",
+    "#000000",
+    "#5797ff",
+    "#ffb600",
+    "#ff4d4d"
+  ],
+  "fonts": [
+    "Clash Display",
+    "Inter"
+  ],
+  "logo": {
+    "file": "assets/logo.svg",
+    "recolor": {},
+    "symbol_viewbox": "0 0 388 257"
+  },
+  "styles": [
+    "escuro"
+  ],
+  "parts": {
+    "BZ_PIXEL_CSS": "components/pixel.css",
+    "BZ_MELT": "components/melt.svg",
+    "BZ_LOGO_VERTICAL": "assets/logo-vertical.svg",
+    "BZ_WIBX_LOCKUP": "assets/wibx-lockup.img.svg",
+    "BZ_WIBX_LOCKUP_INK": "assets/wibx-lockup-ink.img.svg",
+    "BZ_PX_RAIO": "assets/px-raio.svg",
+    "BZ_PX_CORACAO": "assets/px-coracao.svg",
+    "BZ_PX_COROA": "assets/px-coroa.svg",
+    "BZ_PX_WOW": "assets/px-wow.svg",
+    "BZ_PX_PLAY": "assets/px-play.svg"
+  },
+  "starter": "deck.src.html",
+  "diagram_map": "diagram-map.json"
+}

@@ -13,6 +13,11 @@ Checa (ver references/licoes.md):
   A4  contrato de acessibilidade dos SVGs de diagrama (role=img)
   B5  colisão de classe CSS (mesma classe como regra solta em 2+ lugares)
   C3  elemento controlado por hook de animação que também tem data-r
+  E24 data-hook="x" no slide sem window.deckHooks.x definido no deck
+  E20 HTML salvo do navegador (saved from url, CSS de extensão stndz-)
+  E21 revelação longa: data-step x maior data-seq acima de 8 s
+  E23 role="button" sem nenhum manipulador de clique no deck (checagem do arquivo inteiro: não pega
+      o botão sem clique num deck que tem outro clique ligado)
   S1  dado interno no arquivo distribuído: UUID, URL de painel/API interna, SQL, token (report de perfil: só com --report)
 Sai com código 1 se houver falha.
 """
@@ -134,6 +139,28 @@ def check(src: str, palette: bool) -> list[str]:
                 title = re.search(r"<title[^>]*>(.*?)</title>", m.group(0), re.S)
                 fails.append(f"[A7] caminho com pacote parcial ({sum(flags)}/{len(flags)} conectores stroke={stroke}) no SVG \"{title.group(1).strip() if title else n_svg}\"")
 
+    # E20: HTML salvo do navegador não é fonte (reconstruir pelo deck.src.html + build.py)
+    if re.search(r"<!-- saved from url=", src) or re.search(r'id="stndz-', src):
+        fails.append("[E20] HTML salvo do navegador (saved from url / CSS de extensão stndz-): refaça pelo deck.src.html + build.py")
+
+    # E24: data-hook pedido sem window.deckHooks.<nome> definido (o slide entra sem a animação, sem erro visível)
+    defined = set(re.findall(r"deckHooks\.(\w+)\s*=", src))
+    for lit in re.finditer(r"deckHooks\s*=\s*(?:window\.deckHooks\s*\|\|\s*)?\{", src):   # objeto literal: { nome(slide) {...}, nome: ... }
+        defined |= set(re.findall(r"^\s*(\w+)\s*(?:\(|:)", src[lit.end():lit.end() + 200000], flags=re.M))
+    for name in sorted(set(re.findall(r'<section\b[^>]*\bdata-hook="(\w+)"', src)) - defined):
+        fails.append(f"[E24] data-hook=\"{name}\" sem window.deckHooks.{name}: inclua o JS do componente (ex.: %%MOTION_JS%%, %%VIZ_JS%%)")
+
+    # E21: revelação longa sem passo manual: data-step x maior data-seq acima de 8 s
+    for n_sec, sec in enumerate(re.findall(r"<section\b[^>]*class=\"slide[\s\"].*?</section>", src, flags=re.S), 1):
+        step = re.search(r'^<section\b[^>]*\bdata-step="([\d.]+)"', sec)
+        seqs = [float(v) for v in re.findall(r'\bdata-seq="([\d.]+)"', sec)]
+        if seqs and float(step.group(1) if step else 0.32) * max(seqs) > 8:
+            fails.append(f"[E21] slide {n_sec}: revelação leva {float(step.group(1) if step else 0.32) * max(seqs):.0f} s (data-step x maior data-seq > 8 s): divida o slide ou encurte o passo")
+
+    # E23: role="button" promete clique; sem nenhum manipulador no deck, nada acontece
+    if re.search(r'\brole="button"', src) and not re.search(r"addEventListener\(\s*['\"](click|pointerdown|keydown)|\bonclick\s*=", src):
+        fails.append("[E23] role=\"button\" sem manipulador de clique no deck: ligue o clique ou tire o role")
+
     return fails
 
 
@@ -172,7 +199,21 @@ def selftest() -> int:
         # D1 por marca: o verde Wibx passa sem meta e falha num deck Music Lovers
         ("D1 wibx", page(".a{color:#22ff7b}"), "[D1]", False),
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
+        ("D1 boostzone verde Wibx", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta BoostZone", True),
+        ("D1 boostzone verde", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#4af82c}"), "[D1]", False),
+        ("D1 uau-caixa laranja ML", '<meta name="apthtml-brand" content="uau-caixa">' + page(".a{color:#ff6e00}"), "[D1] cor fora da paleta Wibx × Uau Caixa", True),
+        ("D1 uau-caixa azul e verde Wibx", '<meta name="apthtml-brand" content="uau-caixa">' + page(".a{color:#0033ff}.b{color:#22ff7b}"), "[D1]", False),
         ("D1 orgânico", '<meta name="apthtml-brand" content="maestro">' + page(".a{color:#f3eee4}"), "[D1]", False),
+        # E20: HTML salvo do navegador; E24: hook pedido e não definido; E21: revelação longa; E23: botão sem clique
+        ("E20 saved", "<!-- saved from url=(0014)about:internet -->" + page(), "[E20]", True),
+        ("E20 extensão", page() + '<style id="stndz-cookie-banners-1"></style>', "[E20]", True),
+        ("E24 hook ausente", page(body='<section class="slide" data-hook="nada"></section>'), "[E24] data-hook=\"nada\"", True),
+        ("E24 hook ok", page(body='<section class="slide" data-hook="h"><div class="x"></div></section>', js=hook), "[E24]", False),
+        ("E24 objeto literal", page(body='<section class="slide" data-hook="w"></section>', js="window.deckHooks = {\n  flow(slide) {},\n  w: (slide) => [],\n};"), "[E24]", False),
+        ("E21 longa", page(body='<section class="slide" data-step="2"><i data-seq="1"></i><i data-seq="11"></i></section>'), "[E21]", True),
+        ("E21 curta", page(body='<section class="slide" data-step="0.4"><i data-seq="11"></i></section>'), "[E21]", False),
+        ("E23 sem clique", page(body='<div role="button" tabindex="0">x</div>'), "[E23]", True),
+        ("E23 com clique", page(body='<div role="button">x</div>', js="el.addEventListener('click', f)"), "[E23]", False),
     ]
     rep = '<script id="report-data" type="application/json">{"fonte": "%s"}</script>'
     for name, html, needle, want in [
