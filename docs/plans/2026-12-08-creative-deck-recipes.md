@@ -30,7 +30,7 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
       `references/receitas-comerciais.md` (deck e slide de origem em cada receita).
 - [x] 3. Componentes animados padronizados no motor (`templates/`), sem marca, com QA.
 - [x] 4. Pacote BoostZone (`brands/boostzone/`), origem anotada.
-- [ ] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
+- [x] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
       no repo. Decisão do Caio (2026-12-08): o CSS mantém o nome da família e embute uma fonte aberta
       parecida como substituta (venceu Futura local, que só existe no Mac, e esperar licença da Caixa).
 - [ ] 6. Merge seletivo do V5 (lista "Entra" abaixo).
@@ -157,3 +157,22 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
   diagramas foi gerada na marca sem HEX sobrando.
 - Achado fora do escopo: a galeria Music Lovers deixa `#3d4460` em 4 arquivos `high-level` claros (sem
   mapa no `light`), e o script não avisa. Não corrigido aqui.
+
+## Tarefa 5: o que saiu
+
+- `brands/uau-caixa/` como pacote co-branded ("Wibx × Uau Caixa"): o chrome é Wibx (logo, paleta do
+  manual, Clash) e a Uau entra como conteúdo, que é a regra observada nos decks (relatório B, seção 1.1).
+  `brand.json` com `palette_from` do Manual Wibx mais 6 HEX da Uau; logo Uau em `currentColor`
+  (branco ou azul pela cor do contêiner), sem os 241 KB de metadata do Illustrator; `uau.css` (barras
+  diagonais, slide de case, KPI, impacto, nota), `zigzag.svg`; starter de 5 slides (capa com lockup,
+  case azul, passo de jornada, diagrama verde x azul, fecho); `manual.md`.
+- Fonte: `'Caixa Display'`/`'Caixa Text'` primeiro, Fira Sans (OFL) de substituta. Escolhida por
+  comparação visual de 17 fontes abertas renderizadas ao lado das woff2 originais (Fira Sans a mais
+  próxima nas duas; depois Asap e Source Sans 3). As woff2 da Caixa não entram no repo nem no deck.
+- Diagramas: mapa Wibx; o nó Uau é pintado à mão.
+- Fica fora do repo (público): telas do app, fotos do case, textos e números das propostas.
+- `qa_static.py` selftest: laranja Music Lovers num deck Uau falha no D1; azul Uau e verde Wibx passam.
+- Verificado: starter passa `build.py`, `qa_static.py` e `qa_headless.mjs` (D4 com Fira Sans aceito).
+- Achado fora do escopo: o starter Wibx do `main` (`templates/deck.src.html`) falha no `qa_headless.mjs`
+  com 5 problemas de entrelinha (h1 0.91, `.num`, `.div`). No starter Uau o `h1` ganhou
+  `padding-bottom`. O do `main` não foi mexido aqui.

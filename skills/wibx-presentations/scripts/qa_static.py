@@ -201,6 +201,8 @@ def selftest() -> int:
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
         ("D1 boostzone verde Wibx", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta BoostZone", True),
         ("D1 boostzone verde", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#4af82c}"), "[D1]", False),
+        ("D1 uau-caixa laranja ML", '<meta name="apthtml-brand" content="uau-caixa">' + page(".a{color:#ff6e00}"), "[D1] cor fora da paleta Wibx × Uau Caixa", True),
+        ("D1 uau-caixa azul e verde Wibx", '<meta name="apthtml-brand" content="uau-caixa">' + page(".a{color:#0033ff}.b{color:#22ff7b}"), "[D1]", False),
         ("D1 orgânico", '<meta name="apthtml-brand" content="maestro">' + page(".a{color:#f3eee4}"), "[D1]", False),
         # E20: HTML salvo do navegador; E24: hook pedido e não definido; E21: revelação longa; E23: botão sem clique
         ("E20 saved", "<!-- saved from url=(0014)about:internet -->" + page(), "[E20]", True),
