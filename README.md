@@ -247,6 +247,10 @@ Material de conhecimento interno, fora do fluxo de skills. Abra o arquivo no nav
 2. Valide: `python scripts/quick_validate.py skills/<nova-skill>`.
 3. Empacote: `python scripts/package_skill.py skills/<nova-skill> packages`.
 4. Atualize este `README.md` e abra um Pull Request para revisão da equipe Wibx Labs.
+5. Título do PR em conventional commits (`feat(wibx-presentations): ...`, `fix(n8n): ...`, `docs: ...`). O release-please
+   (`.github/workflows/release.yml`) lê esses títulos, mantém um PR de versão aberto e, no merge dele, cria a tag
+   `vX.Y.Z`, a release, o `CHANGELOG.md` e atualiza `version` em `.claude-plugin/plugin.json`. Título em prosa não entra
+   no registro de versões.
 
 ---
 
