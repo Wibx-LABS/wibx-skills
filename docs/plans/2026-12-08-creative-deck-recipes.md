@@ -28,10 +28,11 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
 - [x] 1. Inventário V5 × `$SK` (esta seção abaixo).
 - [x] 2. Análise dos 26 decks: captura headless e catálogo de receitas em
       `references/receitas-comerciais.md` (deck e slide de origem em cada receita).
-- [ ] 3. Componentes animados padronizados no motor (`templates/`), sem marca, com QA.
+- [x] 3. Componentes animados padronizados no motor (`templates/`), sem marca, com QA.
 - [ ] 4. Pacote BoostZone (`brands/boostzone/`), origem anotada.
 - [ ] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
-      no repo; falta a decisão do Caio sobre a substituta.
+      no repo. Decisão do Caio (2026-12-08): o CSS mantém o nome da família e embute uma fonte aberta
+      parecida como substituta (venceu Futura local, que só existe no Mac, e esperar licença da Caixa).
 - [ ] 6. Merge seletivo do V5 (lista "Entra" abaixo).
 - [ ] 7. Deck de exemplo por marca nova, `build.py` + `qa_static.py` + `qa_headless.mjs`, testes
       negativos de D1, spec atualizado, PR.
@@ -99,7 +100,7 @@ nome `creativecode`.
     embutido). Movimento = controller + `@keyframes` ligados a `.slide.active` + canvas 2D.
   - `brands/bora/` não está no `main`; existe a branch aberta `bora-brand-package`. Fora deste plano.
   - Lições novas desta tarefa: D8, E19 a E22. As lições do V5 (tarefa 6) entram com IDs a partir de
-    E23 e D9, sem reaproveitar números.
+    E25 e D9, sem reaproveitar números (E23 e E24 viraram as checagens da tarefa 3).
 
 ## Tarefa 3: lista curta (de `receitas-comerciais.md`, seção 1)
 
@@ -107,3 +108,30 @@ Ordem: C1 tour, C2 toque guiado, C3 divisor, C4 tela que rola. C5 (canvas) e C6 
 final) logo depois. C7 rig e C8 números interativos ficam para um segundo PR: custo médio, e C8 pede
 contrato de dados no `viz`. Checagens novas no `qa_static.py`: hook sem seção, `role="button"` sem
 manipulador, `saved from url`/`stndz-`, `data-step` longo.
+
+## Tarefa 3: o que saiu
+
+- `templates/motion/` (`motion.css`, `motion.js`, `README.md`, `examples/motion-music-lovers.src.html`):
+  C1 tour (hook `tour`), C2 toque guiado, C3 divisor (`.mo-dv`, `.mo-dv-dark`), C4 tela que rola.
+  Prefixo `mo-` (B5), cor só por variável (`--mo-accent`, `--mo-ink`, `--mo-fg`), movimento só com
+  `.slide.active` e `prefers-reduced-motion: no-preference`.
+- `build.py`: partes `MOTION_CSS` e `MOTION_JS`. Deck sem esses placeholders sai igual: o deck do template
+  construído pelo `main` e por esta branch é byte a byte igual (`cmp`).
+- `qa_browser.js`: ignora `.mo-tap`, `.mo-dv-tick`, `.mo-scroll` e os celulares do tour fora do trio
+  visível (saem do lugar de propósito), como já fazia com `.tap`.
+- `qa_static.py`: E20 (HTML salvo do navegador), E21 (revelação acima de 8 s), E23 (`role="button"` sem
+  clique), E24 (`data-hook` sem hook). Os 9 casos novos do selftest falharam antes da implementação.
+  O E24 deu falso positivo no Elo (hooks em objeto literal): caso novo no selftest, falhou, corrigido.
+  Rodado nos 26 decks: E20 em 10, E21 em 2 (FSV2 13, 20, 24, igual ao relatório), E23 e E24 em 0.
+- Escolhas feitas sem o Caio:
+  - Tour por timeline GSAP devolvida ao controller, não `setTimeout` como no BZ: o controller já mata
+    os laços ao trocar de slide; o `setTimeout` do original continua rodando.
+  - Ícone da mão: `touch_app` do `google/material-design-icons` (Apache-2.0), conferido no repositório
+    oficial; o BZ usa o mesmo desenho sem dizer a origem.
+  - Exemplo na marca Music Lovers, porque é o único pacote com telas de app.
+  - Checagem de hook morto (definido e não usado) não entrou: os JS de componente definem hooks que o
+    deck pode não usar, então ela daria falso positivo em todo deck com `%%MOTION_JS%%`.
+- Verificado: exemplo passa `build.py`, `qa_static.py` (exit 0) e `qa_headless.mjs` (QA de navegador
+  OK). Tour testado no navegador: gira, clique no passo salta, reentrar no slide volta ao início. Com
+  reduced-motion, a mão fica no centro do alvo (770, 486 nos dois).
+- Fica para depois (segundo PR): C5 canvas, C6 contrato `--anim-total`, C7 rig, C8 números interativos.

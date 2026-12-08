@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="apthtml-brand" content="music-lovers">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componentes de movimento · exemplo | Music Lovers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+%%STAGE_CSS%%
+%%MOTION_CSS%%
+
+/* ===========================================
+   TOKENS: Music Lovers (brands/music-lovers/manual.md). Só HEX do brand.json; qa_static.py confere.
+   Título: Telgra (fonte do site, licença comercial paga) com Unbounded (OFL) no lugar; texto: Poppins.
+   =========================================== */
+:root {
+  --orange: #ff6e00; --orange-a: #ff4000; --orange-b: #ff9233;
+  --black: #000000; --card: #141414; --surface: #1f1f1f;
+  --white: #ffffff; --white-d: #e4e4e4; --muted: #bdbdbd;
+  --t-yellow: #f8eb80; --t-coral: #fb6c61; --t-blue: #2d18fa; --t-lilac: #c191e2;
+  --wave: linear-gradient(20deg, #ff4000 25%, #ff9233 100%); --packet: #ff9233;
+  --stage-bg: #000000; --slide-bg: var(--black);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --display: 'Telgra', 'Unbounded', sans-serif;
+}
+body { font-family: 'Poppins', sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: 'Poppins', sans-serif; }
+
+/* Tipografia: título largo em caixa alta, apertado; rótulo laranja (como "DO ARTISTA PARA O FÃ" do site) */
+.kicker { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.01em; text-transform: uppercase; color: var(--orange); }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; margin: 0; }
+h1 { font-size: 112px; line-height: 0.98; letter-spacing: -0.035em; }
+h2 { font-size: 72px; line-height: 1.0; letter-spacing: -0.03em; }
+.lead { font-size: 32px; line-height: 1.3; color: var(--white-d); margin: 0; max-width: 880px; }
+.accent { color: var(--orange); }
+
+/* Seta em círculo (o "↗" do site): traço branco, sem preenchimento */
+.arrow { width: 72px; height: 72px; border-radius: 999px; border: 2px solid var(--white); display: grid; place-items: center; }
+.arrow svg { width: 30px; height: 30px; }
+.pill { display: inline-flex; align-items: center; gap: 14px; height: 84px; padding: 0 40px; border-radius: 999px;
+  font: 600 30px 'Poppins', sans-serif; background: var(--white-d); color: var(--black); }
+.pill.hot { background: var(--orange); color: var(--white); font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+
+/* Moldura comum */
+.head { position: absolute; left: 128px; right: 128px; top: 104px; display: grid; gap: 28px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; display: flex; align-items: center; gap: 22px;
+  font-size: 18px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.foot .sym { width: 40px; height: 42px; }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--white); }
+
+/* Ondas: o símbolo M são três ondas sonoras. O equalizador repete essa forma em barras-cápsula que respiram. */
+.eq { display: flex; align-items: center; gap: 14px; pointer-events: none; }
+.eq i { display: block; width: 26px; border-radius: 999px; background: var(--wave); height: var(--h); transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .eq i { animation: eq-beat 1.1s var(--ease) infinite alternate; animation-delay: var(--d); }
+}
+@keyframes eq-beat { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+/* 01 Capa: cápsula (o palco em estádio do site) com arcos concêntricos laranja, como a tela do app */
+.cover .logo { position: absolute; left: 128px; top: 96px; width: 300px; }
+.cover .capsule { position: absolute; left: 880px; top: 230px; width: 920px; height: 620px; border-radius: 999px; overflow: hidden;
+  background: repeating-radial-gradient(circle at 50% 120%, #ff6e00 0 46px, #ff9233 46px 92px); }
+.cover .capsule::after { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 55%, rgba(0, 0, 0, 0.55)); }
+.cover .capsule .big { position: absolute; left: 50%; top: 50%; width: 340px; transform: translate(-50%, -50%); z-index: 1; }
+.cover .capsule .big path { fill: #ffffff; }
+.cover .title { position: absolute; left: 128px; top: 300px; width: 700px; display: grid; gap: 36px; }
+.cover .title h1 { font-size: 92px; }
+.cover .eq { position: absolute; left: 128px; bottom: 120px; height: 120px; }
+
+/* 02 Manifesto: faixa laranja cheia (a seção "CONEXÕES REAIS COM QUEM IMPORTA" do site) */
+.manifesto { background: var(--orange); }
+.manifesto h2 { position: absolute; left: 128px; right: 128px; top: 300px; text-align: center; font-size: 104px; line-height: 0.98; color: var(--white); }
+.manifesto .eq { position: absolute; left: 0; right: 0; bottom: 140px; justify-content: center; height: 150px; }
+.manifesto .eq i { background: var(--black); }
+.manifesto .foot, .manifesto .foot .pg { color: var(--black); }
+.manifesto .foot .sym path { fill: #000000; }
+
+/* 03 Cards escuros com brilho laranja no pé (os cards "Seus favoritos / Dê o play" do site) */
+.ml-cards { position: absolute; left: 128px; right: 128px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.ml-card { position: relative; height: 520px; border-radius: 36px; padding: 48px; overflow: hidden; display: grid; align-content: start; gap: 16px;
+  background: linear-gradient(180deg, #1f1f1f 0%, #141414 45%, rgba(255, 110, 0, 0.55) 130%); }
+.ml-card h3 { margin: 0; font: 600 40px 'Poppins', sans-serif; }
+.ml-card p { margin: 0; font-size: 26px; line-height: 1.35; color: var(--white-d); }
+.ml-card .arrow { position: absolute; right: 40px; bottom: 40px; }
+
+/* Ingressos: colagem inclinada; borda com o nome repetido (o "ENSAIO • ENSAIO" dos tickets do site) */
+.tickets { position: absolute; left: 1000px; top: 220px; width: 800px; height: 700px; }
+.tk { position: absolute; width: 400px; height: 270px; border-radius: 30px; padding: 30px; background: var(--c); transform: rotate(var(--r)); overflow: hidden; }
+.tk .in { width: 100%; height: 100%; border-radius: 16px; background: var(--card); display: grid; align-content: end; padding: 26px; gap: 6px; }
+.tk .in b { font: 800 30px var(--display); text-transform: uppercase; letter-spacing: -0.02em; }
+.tk .in span { font-size: 20px; color: var(--muted); }
+.tk .rim { position: absolute; left: 0; right: 0; top: 4px; overflow: hidden; white-space: nowrap; font: 700 15px var(--display);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); }
+.tk .rim.b { top: auto; bottom: 4px; }
+.tk .rim span { display: inline-block; }
+.tickets-copy { position: absolute; left: 128px; top: 330px; width: 800px; display: grid; gap: 32px; }
+.tickets-copy h2 { font-size: 62px; }
+
+/* 05 Números: card herói no degradê das ondas */
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: var(--card); border-radius: 36px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
+.card.hero { background: var(--wave); }
+.card > div { line-height: 1; }
+.card .stat { font: 800 104px var(--display); line-height: 1; letter-spacing: -0.05em; }
+.card .unit { font: 800 48px var(--display); }
+.card .desc { font-size: 24px; line-height: 1.3; color: var(--white-d); }
+.card.hero .desc { color: var(--white); }
+
+/* 06 Fechamento */
+.cta { position: absolute; left: 128px; top: 300px; width: 1300px; display: grid; gap: 48px; justify-items: start; }
+.close .eq { position: absolute; right: 128px; top: 300px; height: 420px; }
+.close h1 { font-size: 100px; }
+.close .eq i { width: 44px; }
+.powered { display: inline-flex; align-items: center; gap: 12px; }
+
+/* Onda (componente ml-wave): sinal de áudio com os três lóbulos do M, correndo atrás do título */
+.wave-slide .ml-wave { position: absolute; left: 0; top: 70px; width: 1920px; height: 1080px; }
+.ml-wave path { fill: none; stroke: url(#ml-wave-grad); stroke-linecap: round; }
+.ml-wave .w1 { stroke-width: 7; }
+.ml-wave .w2 { stroke-width: 4; opacity: 0.55; }
+.ml-wave .w3 { stroke-width: 3; opacity: 0.3; }
+.wave-slide .copy { position: absolute; left: 128px; right: 128px; top: 150px; display: grid; gap: 24px; justify-items: center; text-align: center; }
+.wave-slide h2 { font-size: 96px; max-width: 1500px; }
+.wave-slide .lead { position: absolute; left: 0; right: 0; bottom: 170px; margin: 0 auto; text-align: center; max-width: 1200px; }
+
+/* Cartão Gold Edition (componente gold-card, render 3D do Blender): WebP em laço; pose parada no PDF */
+.gold .copy { position: absolute; left: 128px; top: 300px; width: 820px; display: grid; gap: 32px; }
+.gold .stage3d { position: absolute; left: 1050px; top: 110px; width: 680px; height: 864px; }
+.gold .stage3d::before { content: ''; position: absolute; inset: 6% 0 4%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 110, 0, 0.45), rgba(255, 64, 0, 0.12) 60%, transparent); filter: blur(30px); }
+.gold .stage3d::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 0; height: 40px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), transparent); }
+.gold .stage3d img { position: relative; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+.gold .stage3d .still { display: none; }
+@media print { .gold .stage3d .anim { display: none; } .gold .stage3d .still { display: block; } }
+.gold ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 28px; color: var(--white-d); }
+.gold li::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 999px; background: var(--orange); margin-right: 18px; vertical-align: middle; }
+
+/* Componentes de dados (templates/viz): só cores da paleta Music Lovers */
+%%VIZ_CSS%%
+:root {
+  --viz-fg: #ffffff; --viz-muted: #bdbdbd; --viz-bg: #000000; --viz-card: #141414; --viz-surface: #1f1f1f;
+  --viz-line: rgba(255, 255, 255, 0.12); --viz-accent: #ff4000; --viz-accent-2: #ff9233;
+  --viz-up: #f8eb80; --viz-down: #fb6c61; --viz-display: 'Unbounded', sans-serif; --viz-body: 'Poppins', sans-serif; --viz-radius: 32px;
+}
+.mock { position: absolute; right: 128px; top: 52px; padding: 8px 18px; border-radius: 999px; border: 1px solid #fb6c61;
+  color: #fb6c61; font-size: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.area { position: absolute; left: 128px; right: 128px; }
+.phone-wrap { position: absolute; left: 1290px; top: 110px; }
+.phone-copy { position: absolute; left: 128px; top: 330px; width: 960px; display: grid; gap: 32px; }
+.phone-copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; font-size: 28px; color: #e4e4e4; }
+.phone-copy li b { color: #ff6e00; font-family: 'Unbounded', sans-serif; margin-right: 16px; }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--muted); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.6); color: var(--white); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--orange); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--orange); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--orange); color: var(--white); font: 500 14px 'Poppins', sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 110, 0, 0.6); outline-offset: 6px; }
+
+/* ===========================================
+   MOTION (templates/motion): só as variáveis e a posição; o resto vem do MOTION_CSS
+   =========================================== */
+.slide { --mo-accent: var(--orange); --mo-ink: var(--black); --mo-fg: var(--white); }
+.tour-l { position: absolute; left: 128px; top: 360px; width: 600px; font-size: 28px; line-height: 1.3; }
+.tour-r { position: absolute; left: 800px; right: 80px; top: 320px; height: 640px; --mo-ph-w: 270px; --mo-gap: 330px; }
+.dev { width: 100%; border-radius: 44px; padding: 10px; background: var(--card); box-shadow: 0 0 0 2px var(--surface); }
+.dev img { border-radius: 34px; }
+.tap-row { position: absolute; left: 128px; right: 128px; top: 290px; display: flex; gap: 120px; justify-content: center; align-items: flex-start; }
+.tap-row .cap { width: 260px; margin-top: 24px; font-size: 24px; line-height: 1.3; color: var(--white-d); text-align: center; }
+.tap-row > div { width: 260px; }
+.scr-dev .mo-scroll { height: 400px; border-radius: 34px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <section class="slide cover">
+    <div class="logo" data-r>%%LOGO%%</div>
+    <div class="title">
+      <div class="kicker" data-r>Componentes de movimento</div>
+      <h1 data-r>Tour, toque, <span class="accent">divisor</span></h1>
+      <p class="lead" data-r>Exemplo dos componentes de templates/motion com as telas do app.</p>
+    </div>
+  </section>
+
+  <section class="slide mo-dv">
+    <p class="mo-dv-kicker">Capítulo 01</p>
+    <h2 class="mo-dv-title">A jornada<br>no app</h2>
+    <p class="mo-dv-note">Divisor de capítulo: pausa entre blocos densos.</p>
+    <div class="mo-dv-tick" aria-hidden="true"><span>MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · </span></div>
+  </section>
+
+  <section class="slide" data-hook="tour">
+    <div class="head"><div class="kicker" data-r>Tour</div><h2 data-r>Cinco telas, um slide</h2></div>
+    <ol class="mo-steps tour-l">
+      <li><b>Início</b><span>experiências e grupos VIP</span><i class="mo-bar"></i></li>
+      <li><b>Interações</b><span>Indica+, Clique e Responda</span><i class="mo-bar"></i></li>
+      <li><b>Carteira</b><span>saldo e extrato</span><i class="mo-bar"></i></li>
+      <li><b>Galeria</b><span>conteúdo do artista</span><i class="mo-bar"></i></li>
+      <li><b>Perfil</b><span>conquistas do fã</span><i class="mo-bar"></i></li>
+    </ol>
+    <div class="mo-track tour-r">
+      <div class="mo-ph"><div class="dev"><img src="%%ML_APP_1%%" alt="Tela inicial do app"></div></div>
+      <div class="mo-ph"><div class="dev"><img src="%%ML_APP_2%%" alt="Tela de interações"></div></div>
+      <div class="mo-ph" data-hold="4200"><div class="dev"><img src="%%ML_APP_3%%" alt="Tela da carteira"></div></div>
+      <div class="mo-ph"><div class="dev"><img src="%%ML_APP_4%%" alt="Tela da galeria"></div></div>
+      <div class="mo-ph"><div class="dev"><img src="%%ML_APP_5%%" alt="Tela do perfil"></div></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Tour</span><span class="pg">00</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="head"><div class="kicker" data-r>Toque guiado e tela que rola</div><h2 data-r>O gesto antes do uso</h2></div>
+    <div class="tap-row">
+      <div>
+        <div class="dev mo-screen" style="--pd: 10px; --x: .06; --y: .30; --w: .88; --h: .12">
+          <img src="%%ML_APP_1%%" alt="Tela inicial com o botão em destaque">
+          <span class="mo-tgt"></span>
+          <span class="mo-tap"><i class="mo-rip"></i><i class="mo-hand"></i></span>
+        </div>
+        <p class="cap">Alvo, mão e onda no botão (fração da captura).</p>
+      </div>
+      <div class="scr-dev">
+        <div class="dev"><div class="mo-scroll" style="--sy: -22.8%; --dur: 9s">
+          <img class="mo-scroll-body" src="%%ML_APP_3%%" alt="Tela da carteira rolando">
+        </div></div>
+        <p class="cap">A tela rola dentro do aparelho e volta.</p>
+      </div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Toque</span><span class="pg">00</span></footer>
+  </section>
+
+  <section class="slide mo-dv mo-dv-dark">
+    <p class="mo-dv-kicker">Capítulo 02</p>
+    <h2 class="mo-dv-title">Polaridade<br>invertida</h2>
+    <p class="mo-dv-note">Mesmo divisor com .mo-dv-dark.</p>
+    <div class="mo-dv-tick" aria-hidden="true"><span>MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · MUSIC LOVERS · DO ARTISTA PARA O FÃ · </span></div>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 05</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%MOTION_JS%%
+</script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>

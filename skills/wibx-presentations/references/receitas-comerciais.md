@@ -34,6 +34,9 @@ trocando cor por variável CSS.
 
 ### C1. Tour de celulares
 
+No motor: `templates/motion/` (hook `tour`).
+
+
 - O que faz: N telas do app passam sozinhas (3,4 s cada); a ativa fica grande no centro, as vizinhas
   menores e dessaturadas, o resto escondido; a lista à esquerda acende o passo com barra de progresso;
   clicar num passo salta para ele. Sem JS, no PDF ou com movimento reduzido, os celulares aparecem
@@ -51,6 +54,9 @@ trocando cor por variável CSS.
 
 ### C2. Toque guiado
 
+No motor: `templates/motion/` (`.mo-screen`, `.mo-tgt`, `.mo-tap`).
+
+
 - O que faz: o alvo ganha contorno pulsante, a mão entra de baixo, "toca" (escala .84) e solta uma
   onda. O público aprende o gesto antes de usar.
 - Técnica: `.tgt` com contorno 3px e anel `0 0 0 6px` que pulsa até 14px (`tgtPulse 2.8s`); `.tap`
@@ -63,6 +69,9 @@ trocando cor por variável CSS.
   (F2); o QA ignora `.tap`, `.tap-hand` (F1).
 
 ### C3. Divisor de capítulo
+
+No motor: `templates/motion/` (`.mo-dv`, `.mo-dv-dark`).
+
 
 - O que faz: pausa entre blocos densos. Fundo chapado na cor da marca, título de 3 linhas em caixa
   alta (138px, entrelinha .96) com um glifo dentro da linha, nota curta, asset 3D sangrando pela
@@ -79,6 +88,9 @@ trocando cor por variável CSS.
   estouro (B1) precisa rodar no divisor.
 
 ### C4. Tela que rola dentro do celular
+
+No motor: `templates/motion/` (`.mo-scroll`).
+
 
 - Técnica: três camadas no aparelho (status fixo, corpo, abas fixas); o corpo anima
   `translateY` de 0 até `-(corpo - visível) / corpo` (BZ: 644 de 1332 pt = 48,35%), com pausas no
@@ -226,17 +238,16 @@ Um deck técnico (FSV2, Fiserv 14 slides) não segue esse arco: rotular como "De
 | ID | O que | Onde | Destino |
 |---|---|---|---|
 | A1 | Captura de quadro final sai vazia em slide com hook em laço ou CSS com atraso | V4 9, 36, 41; PV2 4; FSV2 21 | lição E19 |
-| A2 | Hook com código morto (seletor que não existe no corpo; hook sem `data-hook` que o use) | V4 `ciclo`, `sim`; FSV2 `zoom`; BZ `wbcs`; ONDA `duel` | checagem no `qa_static.py` |
-| A3 | HTML salvo do navegador tratado como fonte (`saved from url`, CSS de extensão `stndz-`, estilos do GSAP gravados no DOM) | V4, PV2, FSV2 | lição E20 e checagem |
+| A2 | Hook com código morto (seletor que não existe no corpo; hook sem `data-hook` que o use) | V4 `ciclo`, `sim`; FSV2 `zoom`; BZ `wbcs`; ONDA `duel` | regra de revisão; o `qa_static.py` só pega o inverso (E24: `data-hook` sem hook), porque os JS de componente (`%%MOTION_JS%%`, `%%VIZ_JS%%`, duelo) definem hooks que o deck pode não usar |
+| A3 | HTML salvo do navegador tratado como fonte (`saved from url`, CSS de extensão `stndz-`, estilos do GSAP gravados no DOM) | V4, PV2, FSV2 | lição E20 e checagem E20 |
 | A4 | Conteúdo e rodapé de outro cliente; paginação manual errada | DEFY 7 a 9 | lição E4 (já existe) |
-| A5 | Revelação de 22 a 24 s sem passo manual (`data-step` 2 com 11 passos) | FSV2 13, 20, 24 | lição E21 |
+| A5 | Revelação de 22 a 24 s sem passo manual (`data-step` 2 com 11 passos) | FSV2 13, 20, 24 | lição E21 e checagem E21 |
 | A6 | Cinco ou seis swimlanes seguidas sem pausa | V4 13 a 17, 29 a 34 | regra de ritmo (seção 2) |
 | A7 | 40% do deck no mesmo molde celular + mão + stepper | BORA 10 a 22 | C1 (tour) |
 | A8 | Gradiente numa marca chapada | BORA 2, 4 a 7, 20 a 23 (`.glow`) | já coberto: Bora sem degradê |
 | A9 | Cor literal em vez de variável (`rgba(34,255,123,...)` 111 vezes; canvas sem `getComputedStyle`) | V4 | lição D8 |
-| A10 | `role="button"` sem manipulador de clique | ELO 7 | checagem no `qa_static.py` |
+| A10 | `role="button"` sem manipulador de clique | ELO 7 | lição e checagem E23 (só pega deck sem nenhum clique; o ELO tem outros cliques e passa) |
 | A11 | Peso: retratos e telas em base64 cru, a mesma tela repetida 6 vezes | Leadership LinkedIn 18,8 MB; BZ 13,7% em cópias | lição E22 |
 | A12 | Fechamento sem dono, data ou contato | CBP 26, ONDA 13, ELO 18 | arco de proposta, item 11 |
 
-As lições E19 a E22 e D8 estão em `licoes.md`; as checagens entram no `qa_static.py` na tarefa 3 do
-plano `docs/plans/2026-12-08-creative-deck-recipes.md`.
+As lições E19 a E24 e D8 estão em `licoes.md`; as checagens E20, E21, E23 e E24 estão no `qa_static.py`.

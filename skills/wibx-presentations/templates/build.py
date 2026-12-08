@@ -8,6 +8,7 @@ Substitui no fonte:
   %%STAGE_CSS%%       templates/stage.css (palco 1920x1080, print, reduced-motion)
   %%CONTROLLER_JS%%   templates/controller.js (navegação, GSAP, modo edição)
   %%VIZ_CSS%%, %%VIZ_JS%%  templates/viz/ (componentes de dados: KPIs, gráfico, ranking, funil, roadmap, celular)
+  %%MOTION_CSS%%, %%MOTION_JS%%  templates/motion/ (tour de celulares, toque guiado, tela que rola, divisor)
   %%LOGO%%            logo da marca do deck (brands/<marca>/brand.json; Wibx: logo oficial "wibx COMPANY"
                       de wibx-brand/assets/manual/logo-light.svg, cores trocadas para #22ff7b / #070707)
   %%SYMBOL%%          mesmo SVG recortado só no símbolo (symbol_viewbox do brand.json)
@@ -132,6 +133,8 @@ def main() -> int:
         "CONTROLLER_JS": (TEMPLATES / "controller.js").read_text(),
         "VIZ_CSS": (TEMPLATES / "viz" / "viz.css").read_text(),
         "VIZ_JS": (TEMPLATES / "viz" / "viz.js").read_text(),
+        "MOTION_CSS": (TEMPLATES / "motion" / "motion.css").read_text(),
+        "MOTION_JS": (TEMPLATES / "motion" / "motion.js").read_text(),
         **brand_parts(b["parts"]),
         **project_parts(root),
     }

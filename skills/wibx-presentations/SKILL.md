@@ -20,7 +20,7 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `references/receitas-comerciais.md` | Componentes animados, receitas de slide, co-branding e arco de proposta tirados dos decks comerciais do Wibx Creative. **Leia na Fase 1 de deck comercial ou com parceiro.** |
 | `vendor/diagram-design/assets/` | Galeria oficial (61 modelos × variantes) |
 | `templates/` | `build.py`, `deck.src.html` (esqueleto na marca), `diagrams.py` (geometria paramétrica), `controller.js` (palco, navegação, GSAP, edição), `stage.css` |
-| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), dado interno em report distribuído (S1) |
+| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), hook pedido e não definido (E24), HTML salvo do navegador (E20), revelação longa (E21), `role="button"` sem clique (E23), dado interno em report distribuído (S1) |
 | `scripts/qa_browser.js` | QA no navegador: fora do palco, texto estourando, títulos longos, sobreposição, bloco passando do rodapé, estouro vertical, fonte fora do manual, rótulos x círculos |
 | `scripts/qa_headless.mjs` | Roda o `qa_browser.js` e as capturas do meio e do fim num Chromium local, quando o Claude in Chrome não está conectado |
 | `scripts/brand_gallery.py` | Gera a galeria inteira na marca Wibx |
@@ -28,6 +28,7 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `scripts/export_pdf.sh` | PDF pelo Chrome headless + conferência no Quartz, o motor do Preview do Mac (`pdfseparate` + `sips`, folhas de contato) |
 | `scripts/{blender,frames,video}_to_webp.py` | Objeto 3D girando em WebP animado com alfa, a partir do `.blend` (melhor), de quadros PNG/PSD ou de vídeo sobre fundo preto (último recurso) |
 | `scripts/setup_3d.sh` | Confere as ferramentas do 3D (venv, ffmpeg, Blender) e, com `--install blend\|frames\|video`, instala só o que aquele caminho precisa |
+| `templates/motion/` | Componentes animados sem marca: tour de celulares (hook `tour`), toque guiado, divisor de capítulo, tela que rola (`README.md`, exemplo em `examples/`) |
 | `templates/duel-*` | Padrão Confronto ("nós × concorrente"): `duel-slide.html` (o `<section>`), `duel.css`, `duel-hook.js` (hook `duel`) |
 | `templates/check_verbatim.py` | Copiado para o projeto: confere se todo texto visível do deck é literal de `<projeto>/source/proposta.txt` |
 | `references/report-perfil.md` | **Modo report de perfil ou white label** (não é deck): de onde vêm os números (pergunta antes, sem presumir Grafana), contrato do `data.json`, build, QA S1 |

@@ -248,6 +248,16 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Regra:** retratos a 480px em WebP; imagem usada em mais de um slide entra uma vez como parte do build (classe CSS ou `%%PARTE%%`), não como data URI repetido.
 - **Verificar:** somar os data URIs por hash; nenhum hash aparece duas vezes.
 
+### E23. Botão que não faz nada (Wibx Creative, dez/2026)
+- **Aconteceu:** no Elo Direto, o slide 2 promete "clique nos nós" e o slide 7 tem `role="button"` e estilo `.sel`, mas nenhum manipulador liga o clique dos nós. Na reunião, o apresentador clica e nada acontece.
+- **Regra:** `role="button"` só com manipulador de clique e de teclado (Enter, Espaço) ligado; texto que promete interação só com a interação pronta.
+- **Verificar:** `qa_static.py` acusa E23 quando há `role="button"` e o deck não tem manipulador nenhum. Limite: com outro clique ligado no deck, passa; testar o clique no navegador.
+
+### E24. Slide com `data-hook` sem o hook no deck (dez/2026)
+- **Aconteceu:** o deck pede `data-hook="tour"` (ou `viz`, `duel`) e o JS do componente não foi incluído. O slide entra sem animação e sem erro visível.
+- **Regra:** cada `data-hook` usado tem `window.deckHooks.<nome>` no arquivo final (`%%MOTION_JS%%`, `%%VIZ_JS%%`, `duel-hook.js` ou hook próprio).
+- **Verificar:** `qa_static.py` acusa E24 (aceita hook definido por atribuição e por objeto literal).
+
 ---
 
 ## F. Jornada do usuário / fluxo de app
