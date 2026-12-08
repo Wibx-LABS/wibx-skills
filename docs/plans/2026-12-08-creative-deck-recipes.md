@@ -237,4 +237,4 @@ Feito no branch `wibx-objects`, empilhado sobre o #71: commits `c53c31a` (botão
 Pendências:
 - ~~Merges~~ feitos: #71 `3a017b0`, #72 `04a7d29`, #70 `eba8561` (o deck do Bora já passa com o botão novo).
 - ~~`wireframe.py` com modelo real~~ feito: 5 modelos reais (GLB, OBJ, STL) leram certo; saiu `--simplify`, faces repetidas removidas e SVG 40 a 50% menor. Detalhes nas lições C6.
-- Checagens pedidas pelas lições do V5 e ainda não feitas: B9, E17, E27 e a ordem dos scripts na E24 (ver "Tarefa 7").
+- ~~Checagens do V5~~ fechado: E17 e E27 entraram no `qa_static.py` (E17 reproduzida no Quartz nos decks do Creative, acusa 13 dos 26 e os 2 reports; `.rp-hl` do report corrigido). B9 e a ordem dos scripts da E24 descartadas: a revisão visual pega texto pequeno e hook fora de ordem quebra à vista.

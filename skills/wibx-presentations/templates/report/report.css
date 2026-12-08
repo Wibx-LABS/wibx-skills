@@ -12,6 +12,7 @@ button { font: inherit; cursor: pointer; }
 .rp-kicker { color: var(--c-brand); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 18px; margin: 0 0 16px; }
 .rp-hero h1 { font-family: var(--viz-display); font-weight: var(--rp-h1-weight, 800); text-transform: var(--rp-case, uppercase); font-size: 104px; line-height: 0.92; letter-spacing: -0.04em; margin: 0; }
 .rp-hl { background: linear-gradient(20deg, var(--viz-accent) 25%, var(--viz-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media print { .rp-hl { background: none; color: var(--viz-accent); } }  /* lições E17: degradê em texto vira bloco no Preview do Mac */
 /* Equalizador do hero: seis barras-cápsula que respiram (a marca pode esconder com --rp-deco: none) */
 .rp-deco { display: var(--rp-deco, flex); gap: 10px; align-items: flex-end; height: 120px; }
 .rp-deco i { width: 22px; border-radius: 999px; background: linear-gradient(0deg, var(--viz-accent), var(--viz-accent-2)); transform-origin: bottom; animation: rp-eq 1.6s cubic-bezier(.23, 1, .32, 1) infinite alternate; }
