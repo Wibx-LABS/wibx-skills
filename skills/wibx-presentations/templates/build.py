@@ -9,6 +9,7 @@ Substitui no fonte:
   %%CONTROLLER_JS%%   templates/controller.js (navegação, GSAP, modo edição)
   %%VIZ_CSS%%, %%VIZ_JS%%  templates/viz/ (componentes de dados: KPIs, gráfico, ranking, funil, roadmap, celular)
   %%MOTION_CSS%%, %%MOTION_JS%%  templates/motion/ (tour de celulares, toque guiado, tela que rola, divisor)
+  %%WO_...%%          templates/wibx-objects/ (moeda 3D, moeda que cai, wireframes); ver o README da pasta
   %%LOGO%%            logo da marca do deck (brands/<marca>/brand.json; Wibx: logo oficial "wibx COMPANY"
                       de wibx-brand/assets/manual/logo-light.svg, cores trocadas para #22ff7b / #070707)
   %%SYMBOL%%          mesmo SVG recortado só no símbolo (symbol_viewbox do brand.json)
@@ -108,6 +109,27 @@ def raw_data_uri(path: Path) -> str:
     return f"data:{MIME[ext]};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+def wibx_objects(html: str) -> dict:
+    """Partes de templates/wibx-objects/, lidas só se o deck pede (%%WO_...%%): sem pedido, nada muda.
+
+    WO_CSS, WO_JS, WO_COIN, WO_COIN_STILL, WO_COIN_MINI, WO_COIN_WIRE (data URI) e, para cada
+    wire/<nome>.svg gerado pelo scripts/wireframe.py, WO_WIRE_<NOME> (SVG inline) e WO_WIRE_<NOME>_JSON.
+    """
+    if "%%WO_" not in html:
+        return {}
+    d = TEMPLATES / "wibx-objects"
+    out = {"WO_CSS": (d / "wibx-objects.css").read_text(), "WO_JS": (d / "wireframe.js").read_text()}
+    for key, name in (("WO_COIN", "coin-3d.webp"), ("WO_COIN_STILL", "coin-3d-still.webp"),
+                      ("WO_COIN_MINI", "coin-mini.webp"), ("WO_COIN_WIRE", "coin-wire.webp")):
+        if f"%%{key}%%" in html:
+            out[key] = raw_data_uri(d / "assets" / name)
+    for svg in sorted((d / "wire").glob("*.svg")):
+        k = "WO_WIRE_" + svg.stem.upper().replace("-", "_")
+        out[k] = svg.read_text()
+        out[k + "_JSON"] = svg.with_suffix(".json").read_text()
+    return out
+
+
 def project_parts(root: Path) -> dict:
     f = root / "parts.py"
     if not f.exists():
@@ -142,6 +164,7 @@ def main() -> int:
         **brand_parts(b["parts"]),
         **project_parts(root),
     }
+    parts.update(wibx_objects(html))
     for k, v in parts.items():
         html = html.replace(f"%%{k}%%", v)
 

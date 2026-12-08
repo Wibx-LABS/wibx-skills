@@ -164,6 +164,13 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 
 ---
 
+### C6. Wireframe de qualquer objeto na cor da marca (objetos Wibx, dez/2026)
+- **Origem:** a moeda wireframe verde dos decks comerciais (divisor de capítulo de 10 decks) é imagem renderizada: não troca de cor nem gira, então só serve em deck Wibx.
+- **Regra:** wireframe é traço de desenhista, não malha inteira: contorno, dobras acima de ~25° e silhueta, com as linhas de trás escondidas. `scripts/wireframe.py` faz isso só com stdlib (mesma ideia do linework, MIT): entra forma pronta (`coin`, `globe`, `phone`, `card`) ou modelo OBJ, STL ou GLB, e sai SVG com traço em `currentColor` e preenchimento `--wf-fill`, mais um JSON para `templates/wibx-objects/wireframe.js` girar no slide ativo.
+- **Ajuste:** `--angle` menor mostra mais dobras; `--wire` mostra toda aresta de polígono (grade de globo, aros da moeda). Modelo com milhares de faces pesa: prefira modelo low-poly (alvo < 2.000 faces, SVG < 100 KB). STL de CAD costuma vir com Z para cima: `--z-up`.
+- **Modelo de terceiro:** só CC0 ou licença registrada ao lado do arquivo, como o vendor. Logo ou produto de cliente vira wireframe só com o material do cliente.
+- **Verificar:** abrir o SVG em duas cores de marca (nada de HEX no traço), checar que nenhuma linha atravessa o sólido e que o objeto aparece visto de cima (`--pitch` positivo). No navegador: gira com o slide ativo, para ao sair e fica parado com reduced-motion.
+
 ## D. Marca
 
 ### D1. Cores fora da paleta (tons "clareados" para contraste)
@@ -363,6 +370,13 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Aconteceu:** o visualizador de arquivos do WhatsApp (Quick Look no iPhone) mostrou o aviso de girar (CSS), mas todos os slides pretos: ele NÃO roda JavaScript, e o deck depende de JS para marcar o slide ativo.
 - **Tentativa rejeitada:** uma versão para celular com os slides como imagens (sem JS). O usuário: "a graça do HTML é rodar as animações; imagem chapada prefiro o PDF".
 - **Regra:** HTML enviado como ARQUIVO no WhatsApp não anima. Avise isso logo. Para animação no celular, só por LINK aberto no navegador (publicar, com confirmação do usuário). Se ele não quiser link, entregue o desktop interativo + PDF e pare aí.
+
+---
+
+### E30. Botão de editar escondido não existe para quem usa (objetos Wibx, dez/2026)
+- **Aconteceu:** o modo edição já existia (tecla E e o botão que só aparecia passando o mouse no canto), mas o usuário pediu "um botão de editar", porque nunca o viu.
+- **Regra:** o controller põe o `#editToggle` na barra de navegação, com lápis e rótulo Editar/Salvar (`aria-pressed`). Canto e tecla E continuam como atalho. A cópia só apresentação (`strip_editor.py`) segue sem botão, e o PDF também.
+- **Verificar:** `test_edits.mjs` passa e a captura da barra mostra o botão nos dois estados.
 
 ---
 
