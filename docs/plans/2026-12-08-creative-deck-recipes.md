@@ -229,3 +229,13 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
   - verde Wibx num deck BoostZone: reprovado;
   - laranja Music Lovers num deck Uau: reprovado.
 - Spec atualizado: item do Wibx Creative feito e a exceção BoostZone e Uau registrada no antiobjetivo.
+
+## Continuação: PR #72 (objetos Wibx, wireframes, botão de editar)
+
+Feito no branch `wibx-objects`, empilhado sobre o #71: commits `c53c31a` (botão de editar visível) e `8726ed2` (objetos Wibx e `scripts/wireframe.py`). Contrato em `templates/wibx-objects/README.md`, receita nas lições C6 e E30.
+
+Pendências:
+- Merge do #71, depois do #72. Ao mergear o #71, trocar a base do #72 para `main` (`gh pr edit 72 --base main`).
+- PR #70 (Bora) é independente. Depois do merge, reconstruir o deck do Bora para ganhar o botão de editar e poder usar os objetos.
+- `wireframe.py` com modelo real: a leitura de OBJ, STL e GLB só foi testada com arquivos mínimos do selftest. No primeiro objeto novo, conferir com um modelo CC0 de verdade (orientação, `--z-up`, peso do SVG).
+- Checagens pedidas pelas lições do V5 e ainda não feitas: B9, E17, E27 e a ordem dos scripts na E24 (ver "Tarefa 7").
