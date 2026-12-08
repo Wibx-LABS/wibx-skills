@@ -2,6 +2,7 @@
 
 Origem: deck Cash Management / WiBX (2026-09-23), via pacote apthtml. Itens E5 a E7 do porte para esta skill (2026-09-24).
 A9, a 2ª ocorrência da B5, C3, D5 a D7, E8, E10 a E18 e as seções F a H vêm do pacote creativecode (Matheus DOMM, out/2026; decks de tokenização, cashback, proposta comercial e Melhor Dia 2K27), trazidas em 2026-10-20 com IDs que não colidem com os daqui. A frase da A4 do creativecode (o self-check do diagram-design reprova o deck inteiro) foi fundida na A4.
+A10 a A15, B9, B10, C4, C5, D9 a D13, E25 a E29 e F4 vêm do pacote creativecode V5 (decks Casas Bahia Pay, Elo Direto, Fiserv, BoostZone, Boletoback, Uau Caixa e Music Máquina, out a dez/2026), trazidas em 2026-12-08. O que já existia aqui foi fundido: a E15 do V5 na E17, a J3 na E24 e a nota do `textInShapes` na A9. O H3 continua livre (a lição do V5 com esse número virou a C5).
 Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fase 4.
 
 ---
@@ -27,7 +28,7 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 ### A4. Contrato de acessibilidade só nos SVGs de diagrama
 - **Por quê:** validar o deck inteiro como se fosse um diagrama conta logos, ícones e scripts. O self-check do diagram-design (`vendor/diagram-design/scripts/self_check.py`) espera um arquivo com UM diagrama e reprova o deck inteiro.
 - **Regra:** valide o contrato (role=img, `<title>` primeiro filho, ids prefixados, aria-labelledby title+desc) só nos SVGs de diagrama. `qa_static.py` faz isso.
-- **Por diagrama:** o `verify-geometry.py` do repositório do diagram-design continua valendo (máscara de rótulo sobre nó, regra 6 da §6 do `vendor/diagram-design/SKILL.md`). Ele só existe no checkout do repositório, não em `vendor/diagram-design/`.
+- **Por diagrama:** o `verify_geometry.py` do diagram-design continua valendo (máscara de rótulo sobre nó, regra 6 da §6 do `vendor/diagram-design/SKILL.md`). Desde o commit `0eeda75` ele vem no vendor: `python3 vendor/diagram-design/scripts/verify_geometry.py <diagrama>.html` (só stdlib).
 
 ### A5. Diagramas: remover slide antigo deixou restos
 - **Regra:** substitua seções inteiras com um único Edit (texto exato lido com Read); nunca comente blocos com `<!-- -->` (comentários internos quebram). Depois, `qa_static.py` acusa ids duplicados.
@@ -52,6 +53,39 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Aconteceu:** no Fluxograma 3 do deck de cashback, o subtítulo "sem saber da campanha" vazava pela curva da oval, e num nó de 124px de altura com título em 2 linhas a tag encostava no topo e o subtítulo saía por baixo.
 - **Regra:** altura do nó >= 18 (tag) + 10 + 38 × linhas do título + 26 (subtítulo) + 2 × 12 de folga. Em oval, o subtítulo fica perto da curva: no máximo ~60% da largura da parte reta + raio; encurte o texto antes de alargar a forma.
 - **Verificar:** `apthtmlQA.textInShapes('.fc-svg g.pop')` → `[]` (testa os 4 cantos de cada texto contra retângulo, oval e losango).
+- **Falso positivo:** `textInShapes` mede contra o ÚLTIMO `<rect>` do grupo. Em nó com tag-chip retangular ele mede contra a tag e acusa texto que está certo. Desenhe a tag antes da caixa no grupo ou filtre esses casos conscientemente (visto no V5).
+
+### A10. Arte de mapa precisa dizer UMA mensagem do slide (Wibx × Fiserv, nov/2026)
+- **Aconteceu:** no "mapa de luz" do slide de credenciais do cliente, só um país aceso e rotas dele até a Wibx. O usuário não entendeu a mensagem: o slide era sobre a grandeza e a capilaridade global do cliente, e a ponte com a Wibx parecia dinheiro dele indo para a Wibx.
+- **Regra:** antes de desenhar, escreva em uma frase o que a arte afirma e confira se cada elemento visual sustenta essa frase. Ênfase visual = ênfase da mensagem (se a mensagem é "no mundo todo", o mundo todo acende por igual). Linha entre pontos sempre sugere fluxo entre eles: só use quando o fluxo for verdade e for o assunto do slide. Assunto de outro slide fica no outro slide.
+- **Verificar:** descreva a captura final em uma frase sem olhar o título; se a frase não for a mensagem do slide, refaça.
+
+### A11. Fluxogramas feitos à mão em vez do diagram-design; deck textual demais (Wibx × Casas Bahia Pay, out/2026)
+- **Aconteceu:** os fluxos viraram um gerador próprio, com caixas iguais em linha em todos os slides, e as skills de design não foram lidas por inteiro. O usuário: "use melhor os fluxogramas da skill embutida" e "explore mais os recursos visuais do que o textual".
+- **Regra:** antes de desenhar, leia `vendor/diagram-design/SKILL.md` + `vendor/diagram-design/references/type-<tipo>.md` de CADA modelo escolhido, olhe os exemplos `-dark` da galeria da marca e varie o tipo por slide: sankey para verba que se divide, loop com hub, swimlane para quem faz o quê, journey com curva de sentimento e telas reais como touchpoint, flowchart com losango, junção e Sim/Não rotulados (catálogo em `diagramas.md`). Leia por inteiro `vendor/frontend-design`, `vendor/taste-skill/high-end-visual-design` e `vendor/taste-skill/design-taste-frontend`, não só um trecho.
+- **Visual > texto:** slide de abertura de parte = foto em tela cheia + número + título + 1 linha (se a foto for gerada, avise que é gerada). Parágrafo vira componente visual (barra de progresso, leque de envio, quiz, enquete, estrelas). No máximo 1 rótulo pequeno acima de título a cada 3 slides. Card sem texto de apoio quando o ícone e o título bastam.
+- **Verificar:** conte por slide os blocos de texto com mais de 12 palavras (meta: no máximo 1) e liste o tipo de diagrama de cada slide (nenhum tipo repetido sem motivo).
+
+### A12. Fluxo de pagamentos em rede é ilegível para leigo (Wibx × Elo, Elo Direto, out/2026)
+- **Aconteceu:** 10 participantes em grade com setas em todas as direções (architecture/it-state); depois, uma versão "passo a passo" com setas numeradas e painel lateral. O usuário achou as duas confusas: "pessoas leigas precisam olhar e ficar claro... de cima pra baixo e da esquerda pra direita".
+- **Regra:** fluxo de negócio para público executivo ou leigo = **trilhos de leitura**: uma linha por etapa (de cima para baixo, ex.: compra, dinheiro, recebíveis); dentro da linha, a corrente de participantes da esquerda para a direita (cartão = ícone + nome + o que faz em 3 a 5 palavras); setas simples entre cartões; frase-resumo embaixo da linha; número e tempo da etapa à esquerda. Antes × depois = mesma grade: a diferença aparece no comprimento das linhas e nos cartões "sai" (tracejado vermelho). Divisão simultânea = coluna de fichas pequenas. Animação: destaque que percorre a linha. Diagrama em rede só para público técnico.
+- **Desfecho:** os trilhos ficaram "simples demais". O meio-termo aprovado foi a **arquitetura em camadas** (tipo high-level): faixa de camadas numeradas no topo (esquerda → direita), barra de governança atravessando, contêiner central com módulos (o que sai = vermelho tracejado; o novo papel = verde), setas ortogonais numeradas e coloridas por tipo, legenda; mesma grade no antes e no depois.
+- **Verificar:** siga o fluxo com o dedo: só para baixo e para a direita, sem voltar.
+
+### A13. Ecossistema em anel radial achado fraco; tipo novo do diagram-design (BoostZone Esportes, out/2026)
+- **Aconteceu:** "Toda a indústria do esporte num só app" saiu como hub radial (app no centro, 6 caixas em volta, setas duplas). O usuário: "preciso de um gráfico bem melhor... busque a atualização dessa skill". No V5, a cópia instalada do diagram-design estava em 2.6.33 e o repositório em 2.6.110, com tipos novos (axonometric plan, exploded, service blueprint, architecture delta).
+- **Regra:** no início de cada deck, compare o commit de `vendor/SOURCES.md` com o HEAD do repositório do diagram-design; se houver tipo novo que o vendor ainda não tem, atualize o vendor (passos no próprio `vendor/SOURCES.md`) e leia o `type-*.md` dele antes de escolher. Ecossistema, indústria ou "tudo num lugar só" = **planta axonométrica** (cidade ou campus: o produto como prédio focal no cruzamento, os atores como prédios, as modalidades como marcas no chão, o público como pessoas pequenas nas ruas, faixas das ruas com pacotes). Geometria: projeção 2:1, prismas, ordenação topológica de profundidade, tags no telhado.
+- **Verificar:** tags sem sobreposição (`textInShapes` + olhar), nada fora da placa de base, pessoas fora das pegadas dos prédios e dos campos.
+
+### A14. Ondas de propagação: mostrar a multiplicação e o ganho de quem indicou (BoostZone Esportes, out/2026)
+- **Aconteceu:** o diagrama de ondas só nomeava as ondas. O usuário pediu a ordem dos círculos (do mais próximo ao mais distante), pessoas espalhadas em cada anel, cada vez mais, e o torcedor que enviou ganhando moedas a cada onda.
+- **Regra:** em diagrama de propagação, desenhe a quantidade (ícones de pessoa espalhados por anel, contagem crescente, total no fim) e a recompensa de quem iniciou (pilha de "+N moeda" que cresce a cada onda), em sequência temporal com `data-step` maior (0,6) para a progressão ser vista. A E21 continua valendo: `data-step` de 0,6 s só com menos de 6 passos.
+- **Verificar:** captura no meio da animação (E2): cada onda tem mais pessoas que a anterior e a pilha de moedas cresce junto.
+
+### A15. Mecânica de produto em fluxograma achada fraca; service blueprint aprovado (BoostZone Esportes, out/2026)
+- **Aconteceu:** a mecânica de indicação em fluxograma (caixas, losango, setas) foi trocada, a pedido do usuário, por "um diagrama melhor da skill atualizada". O service blueprint (etapas em colunas; usuário e app acima da linha de visibilidade; bastidor e suporte abaixo; 1 célula focal) explicou a proposta de valor (o que a marca não vê) sem setas.
+- **Regra:** mecânica de produto com "o que o usuário vê × o que roda por trás" = service blueprint (tipo `service-blueprint` do diagram-design; se o vendor não o tiver, ver A13). Logo em pixel numa planta isométrica: a projeção entorta a grade e o logo some; use a face frontal reta, extrudada.
+- **Detalhe técnico:** em SVG, o CSS de classe (ex.: `.nome { font-size: 14px }`) vence o atributo `font-size`. Para tamanho por célula use `style="font-size:..px"`. Confirme com `textInShapes`.
 
 ---
 
@@ -88,6 +122,16 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Aconteceu:** `qa_static.py` e `apthtmlQA.run()` deram OK com painel sobre o rodapé, árvore em fonte mono e rótulo cruzado por linha. Só a revisão das capturas achou.
 - **Regra:** revisar TODAS as capturas do fim (e as do meio nos slides com diagrama) antes de entregar, mesmo com QA verde. Cada erro achado no olho vira checagem no QA quando for mecânico (B8, B9 e D4 nasceram assim).
 
+### B9. Texto de card pequeno demais no palco (Boletoback, dez/2026)
+- **Aconteceu:** o usuário reclamou duas vezes: pergunta de card de Q&A a 19px cinza e lista de próximos passos a 21px. No palco 1920×1080 projetado, ou numa tela de notebook, isso some.
+- **Regra:** em card de leitura, pergunta ou título interno ≥ 34px (display), texto corrido ≥ 24px, lista numerada ≥ 26px. Só metadado (tag, rodapé, legenda) fica abaixo de 20px. O piso de 18px da B6 vale para texto de apoio, não para o conteúdo do card. Se sobra espaço no card, aumente a fonte antes de aceitar o vazio.
+- **Verificar:** no QA, liste `getComputedStyle(el).fontSize` de `p, li` dentro de cards; texto de conteúdo < 24px vira achado (conferência manual: o `qa_browser.js` ainda não faz isso).
+
+### B10. Slide de credenciais: leitura num olhar vence completude (Wibx × Fiserv, nov/2026)
+- **Aconteceu:** o slide de credenciais do cliente foi rejeitado 2 vezes por "muita informação, tudo pequeno": 4 números + 8 frentes em lista + glifos por número + 4 selos.
+- **Regra:** slide de credencial tem 1 número herói (~340px), no máximo 3 fatos (número ~116px + rótulo de 1 linha ~40px) e uma faixa de prova (selos; ver D10). Listas de detalhe saem do slide (vão para a fala ou um anexo). Glifo por número só se ele for a mensagem.
+- **Verificar:** menor texto do slide ≥ 40px fora do rodapé e da faixa de selos; conte os elementos de leitura (≤ 5 + faixa de prova).
+
 ---
 
 ## C. Imagens e animação de objetos
@@ -105,6 +149,18 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Por quê:** (1) o "zerar tudo" estava dentro da timeline, que tem `delay`; durante o atraso aparece o HTML estático, que é o quadro final (bom para PDF/sem JS, ruim na entrada). (2) A frase tinha `data-r`: o reveal padrão do deck a mostrava, sobrescrevendo o estado escondido do hook (dois donos).
 - **Regra:** todo hook aplica o estado inicial de forma SÍNCRONA ao entrar (`reset()` chamado antes de criar a timeline) e de novo a cada repetição. Elemento animado pelo hook não leva `data-r` (um só dono). O HTML continua com o quadro final para impressão/reduced-motion.
 - **Verificar:** entrar no slide pela seta a partir do anterior e medir no 1º quadro (`requestAnimationFrame`) e a 0,6 s: tudo vazio. `qa_static.py` acusa `[C3]` quando um elemento que o hook anima também tem `data-r`.
+
+### C4. Grade de fotos de equipe: "todo mundo com o mesmo enquadramento" (Wibx Leadership, 13/10/2026)
+- **Aconteceu:** recortes feitos no olho deixaram rostos de tamanhos e alturas diferentes; o usuário exigiu enquadramento idêntico.
+- **Regra:** detecte o rosto (OpenCV Haar, `opencv-python-headless<5`; a 5.x tirou o `CascadeClassifier`) e recorte todos com a MESMA razão rosto/largura e o MESMO centro do rosto em altura. Foto de origem já recortada rente à cabeça: complete a borda com o próprio fundo (borda repetida + desfoque forte) e deixe o rosto sair até 8% do centro na horizontal antes de inventar fundo. Peso do arquivo: retratos a 480px em WebP (E22).
+- **Falta de fundo grande (>15%):** outpaint por gerador de imagem, só com autorização do usuário e avisando que a foto é gerada. Na foto expandida aparecem rostos novos ao fundo: ache a foto original dentro dela com `matchTemplate` em várias escalas (1 a 6x) e use o rosto detectado no original. Rosto rente ao topo após a 1ª expansão: expanda de novo o resultado.
+- **Verificar:** folha de contato com uma linha guia na altura dos olhos; foto ampliada mais de 3x (rosto pequeno na origem) = avisar e pedir foto melhor.
+
+### C5. Ícones da marca animados: o que o usuário aprovou e o que rejeitou (deck de cashback, cliente B, out/2026)
+- **Aprovado:** pupila do olho anda e dilata (o anel da íris fica parado); sapo olha para os lados, para cima e pisca (piscada dupla); globo gira (grade recriada por cima, mesma posição e espessura) e balança; cadeira inteira balança para trás apoiada no pé de trás; setas em disco giram e PARAM apontando para o objeto principal; carimbo "PAGO" bate na entrada; holofote passa.
+- **Rejeitado:** pulo da cadeira; cadeira dobrando redesenhada de perfil e em 3D ("tem que ser a cadeira do ângulo original"); anéis pulsando ("hipnose"); seta em moldura girando 90° no lugar da cadeira; moeda chapada girando em `rotateY` ("está 2D"; ver E11 e H10).
+- **Regra:** anime só o que o vetor já separa; nunca redesenhe o ícone. "Não pode afetar o ícone" = a silhueta original inteira se move e a moldura fica parada. Ofereça um cardápio de movimentos, aplique um por vez e retire logo o que não agradar. Meça o curso do movimento (ex.: pupila dentro do furo) para não encostar no contorno.
+- **Verificar:** captura no meio da animação (E2) e o ícone parado idêntico ao original (sobreponha os dois).
 
 ---
 
@@ -143,6 +199,30 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Aconteceu:** o deck V4 do Wibx Creative usa `var(--green)` 203 vezes, mas também 35 `#22ff7b` e 111 `rgba(34,255,123,...)` fixos, e os canvases não leem variável nenhuma. Levar uma peça dele para outra marca exige busca e troca em massa.
 - **Regra:** transparência da cor de destaque por `color-mix(in srgb, var(--accent) 30%, transparent)`; canvas lê as cores do slide com `getComputedStyle(slide).getPropertyValue('--accent')` no início do hook.
 - **Verificar:** `grep -c 'rgba(34,255,123' deck.html` dá 0 nos componentes novos.
+
+### D9. Fonte escolhida pelo usuário sem acento e com licença só pessoal (Music Máquina, out/2026)
+- **Aconteceu:** duas fontes de demonstração (Mortend e Archimoto) chegaram sem nenhum acento ("MÁQUINA" virou "M QUINA") e a segunda sem quase toda a pontuação. As duas eram "personal use only". Só deu para ver depois de baixar e montar o logo.
+- **Regra:** antes de propor ou aceitar uma fonte, rode `scripts/check_glyphs.py fonte.ttf --extra "texto do deck"` (lê a tabela cmap de TTF, OTF e WOFF só com a stdlib; WOFF2 não é suportado: use a TTF/OTF da família) e leia o Readme e a licença. Faltou acento: avise na hora, diga onde comprar a família completa (com o preço listado), peça para testar o texto real na prévia da loja e siga só para uso interno. No logo, desenhe o acento à parte ou ofereça o logo sem acento. Texto corrido acentuado vai numa fonte completa até a licença chegar.
+- **Verificar:** a saída "serve para português" para cada fonte usada em texto; "NÃO serve" = parar e avisar.
+
+### D10. Selos e logos de terceiros num slide escuro: faixa monocromática, nunca caixas misturadas (Wibx × Fiserv, nov/2026)
+- **Aconteceu:** os 4 selos de premiação do slide ficaram cada um num estilo (caixa branca, disco colorido, branco chapado), recortados de print e saindo da caixa. O usuário achou "muito feio".
+- **Regra:** baixe os arquivos oficiais (site da empresa premiada, versão arquivada no web.archive.org, CDN, SVG quando houver) e passe todos para branco monocromático sobre transparente (como o logo do concorrente na D5). Faixa única alinhada à grade do slide, divisórias finas, sem caixas; altura fixa por logo e equilíbrio ótico (logo largo menor, logo alto maior).
+- **Verificar:** meça no navegador se cada logo cabe na célula (`getBoundingClientRect`) e olhe a faixa com zoom: nenhum selo deve "gritar" mais que os outros.
+
+### D11. Logos inline da mesma marca com classes repetidas (`.cls-1`, `.cls-2`) (Elo Direto, out/2026)
+- **Aconteceu:** as versões clara e escura do logo Wibx no mesmo HTML: o `<style>` da escura pintou o texto da clara de verde (o usuário queria "símbolo verde, escrito branco").
+- **Regra:** ao embutir mais de um SVG exportado do Illustrator, prefixe as classes por arquivo (`cls-` → `<variante>-cls-`). O `scripts/extract_svg.py` prefixa só os ids, não as classes: o prefixo de classe é à mão.
+- **Verificar:** no navegador, a cor computada (`getComputedStyle`) do texto de cada versão do logo.
+
+### D12. Identidade híbrida (cliente × parceiro) (Elo Direto, out/2026)
+- **Aconteceu:** o primeiro fundo usado foi o da marca do parceiro; o usuário quis o fundo na identidade de quem apresenta (Wibx preto + brilho verde), com o colorido do parceiro misturado.
+- **Regra:** em co-branding, pergunte qual marca é a base antes do `:root`. Padrão: fundo e logo na marca de quem apresenta; marca do parceiro em destaques, gráficos e na assinatura (parceiro à direita do traço). Os três modos de co-branding estão em `receitas-comerciais.md` (seção "Co-branding").
+
+### D13. Capa de capítulo com ícones de outra marca (Bora × MRV, out/2026)
+- **Aconteceu:** nas capas pôster ficaram as setas circulares e as molduras olho/seta/sapo do kit Wibx. O usuário: remover o que não é da identidade da marca do deck e deixar só a moeda 3D à direita.
+- **Regra:** ao reaproveitar a capa pôster (divisor C3 de `receitas-comerciais.md`) em outra marca, troque TODOS os ícones pelos da marca do deck, ou tire. O número do capítulo pode abrir o título num selo com contorno. A moeda 3D da Wibx (endosso) pode ficar.
+- **Verificar:** passe os olhos em cada capa listando os ícones: todos da marca do deck.
 
 ---
 
@@ -212,11 +292,12 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Regra:** todo deck sai com `<html lang="pt-BR" translate="no" class="notranslate">` + `<meta name="google" content="notranslate">`. Componentes com rótulos curtos em grade usam `minmax(0, 1fr)` e texto que quebra linha (nunca `nowrap`), para aguentar texto maior sem empurrar a grade.
 - **Verificar:** trocar os rótulos por versões longas via JS no navegador e medir sobreposição (0).
 
-### E17. PDF com retângulo escuro no Preview do Mac
+### E17. PDF com retângulo escuro ou bloco sólido no Preview do Mac
 - **Aconteceu:** o PDF do Chrome (`--print-to-pdf`) abria certo no poppler, mas no Preview do Mac os slides com celular ganhavam um retângulo escuro em volta do aparelho.
 - **Por quê:** `backdrop-filter`, `box-shadow` com blur e `filter: drop-shadow` viram grupos de transparência que o Quartz compõe errado.
 - **Regra:** no `@media print`, desligar `backdrop-filter`, `filter` de sombra e `box-shadow` com blur (trocar por cor sólida da paleta); `@page { size: 1920px 1080px; margin: 0 }` e `print-color-adjust: exact`. Exportar com `--force-prefers-reduced-motion --virtual-time-budget=15000` e caminho ABSOLUTO em `--print-to-pdf=` (relativo falha em silêncio).
 - **Verificar:** renderizar cada página com o motor do Mac (`pdfseparate` + `sips -s format png`) e olhar a folha de contato; ler o pixel do fundo ao lado dos aparelhos.
+- **Título com gradiente (Wibx Leadership, 13/10/2026):** `background-clip: text` com `linear-gradient` saiu como um bloco verde sólido cobrindo metade do texto no Preview (Quartz); no Chrome e no poppler estava certo. No `@media print`, todo texto com `background-clip: text` volta para cor sólida da paleta (`background: none; color: <primária>`). Confira na folha de contato do `scripts/export_pdf.sh` (motor do Preview), não só no screenshot do Chrome.
 
 ### E18. Trocar a fonte de um deck pronto (larguras diferentes)
 - **Aconteceu:** usuário trocou Bebas Neue/Roboto por LTC Octic Gothic (títulos, ~1,9x mais larga) e Menlo (texto, mono, ~1,3x mais larga) com o deck já diagramado.
@@ -253,10 +334,35 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Regra:** `role="button"` só com manipulador de clique e de teclado (Enter, Espaço) ligado; texto que promete interação só com a interação pronta.
 - **Verificar:** `qa_static.py` acusa E23 quando há `role="button"` e o deck não tem manipulador nenhum. Limite: com outro clique ligado no deck, passa; testar o clique no navegador.
 
-### E24. Slide com `data-hook` sem o hook no deck (dez/2026)
+### E24. Slide com `data-hook` sem o hook no deck, ou com o hook depois do controller (dez/2026)
 - **Aconteceu:** o deck pede `data-hook="tour"` (ou `viz`, `duel`) e o JS do componente não foi incluído. O slide entra sem animação e sem erro visível.
 - **Regra:** cada `data-hook` usado tem `window.deckHooks.<nome>` no arquivo final (`%%MOTION_JS%%`, `%%VIZ_JS%%`, `duel-hook.js` ou hook próprio).
 - **Verificar:** `qa_static.py` acusa E24 (aceita hook definido por atribuição e por objeto literal).
+- **Ordem (Elo Direto, out/2026):** o controller lê `window.deckHooks` ao ativar cada slide. Hook registrado em script carregado DEPOIS do controller não roda no slide inicial (o aberto por `#N` fica sem animação). Os scripts dos componentes (`%%MOTION_JS%%`, `%%VIZ_JS%%`, hook próprio) vão num `<script>` ANTES do `%%CONTROLLER_JS%%`, como dizem os READMEs de `templates/motion/` e `templates/viz/`. O `qa_static.py` ainda não confere a ordem: abra `deck.html#N` do slide com hook e veja a animação rodar.
+
+### E25. Textos de outros slides aparecendo no lugar errado (modo edição) (Elo Direto, out/2026)
+- **Aconteceu:** depois de refazer a tela de riscos, o usuário viu textos de outros slides dentro dos cartões, que estouraram até o rodapé.
+- **Por quê:** o modo edição salvava TODOS os textos no `localStorage` por índice, inclusive a cada `input` do slider da calculadora. Ao mudar a estrutura do deck, os índices deslocaram e os textos velhos foram reaplicados.
+- **Regra (já no `templates/controller.js`):** a chave é `apthtml-edits-<slug>-<hash do texto original do build>` e guarda `{n, t}` (n = quantidade de elementos editáveis, t = textos); só é aplicada se a quantidade de elementos bate com `n`. A chave antiga `apthtml-edits-<slug>-v1` é lida uma vez, migrada para a chave nova e marcada com `-v1-migrated`; nunca é apagada. O `input` só salva com o modo edição ligado e em elemento `contentEditable`.
+- **Verificar:** `scripts/test_edits.mjs <deck.html>` (puppeteer-core instalado na pasta atual, como no `qa_headless.mjs`): confere a migração da chave antiga, que edição velha não cai em deck mudado, que edição nova salva e volta, e que a cópia sem edição navega. À mão: gravar lixo numa chave antiga, recarregar e ver que não aparece; mexer no slider e ver que nada foi salvo.
+
+### E26. Cópia "só apresentação" ainda mostrava as ferramentas de edição (BoostZone, 17/11/2026)
+- **Aconteceu:** o HTML do deck salvo pelo Chrome ("Salvar como") chegou ao cliente com o botão Editar e lixo de extensões do navegador (estilos `stndz-*`, volume booster). O usuário pediu "somente a apresentação, sem essas ferramentas".
+- **Regra:** para enviar a cliente, gere a cópia com `scripts/strip_editor.py <deck>.html [saida.html]`: remove `#editToggle`, `#editHotzone` e o lixo de extensão, mantém palco, navegação e animações. Sem `saida.html`, grava `<deck> (apresentacao).html` ao lado. Recusa sobrescrever o original e falha se ainda sobrar ferramenta de edição. O `controller.js` pula o modo edição quando o botão não existe (por isso a cópia navega normalmente). Arquivo salvo do navegador continua só como referência visual (E20): a cópia sai do HTML gerado pelo build.
+- **Verificar:** abra a cópia e passe os slides com as setas; `scripts/test_edits.mjs <deck.html>` já cobre a navegação da cópia sem edição.
+
+### E27. `mask` de SVG some no Preview do Mac (Wibx × Fiserv, 25/10/2026)
+- **Aconteceu:** num painel com campo de pontos, um `<mask>` com degradê esmaecia os pontos atrás do texto. No Chrome ficou certo, mas no PDF aberto no Preview (Quartz) a máscara foi ignorada e os pontos apareceram por baixo do número. No mesmo slide, uma bolinha com `box-shadow` desfocado virou um quadrado verde.
+- **Regra:** para esconder decoração atrás de texto, use uma camada HTML com degradê opaco da cor de fundo (atrás do texto, acima do SVG), não `mask`/`clipPath` com degradê. No `@media print`, tire o `box-shadow` com desfoque de elementos pequenos (a E17 já cobre).
+- **Verificar:** folha de contato do `scripts/export_pdf.sh` na página do slide.
+
+### E28. Links clicáveis no PDF
+- **Regra:** `<a href target="_blank">` reais (não `onclick`) sobrevivem ao `--print-to-pdf` como anotações /URI. Conferir com `re.findall(rb'/URI \((https?://[^)]+)\)', pdf_bytes)` no PDF gerado pelo `scripts/export_pdf.sh`.
+
+### E29. HTML enviado por WhatsApp abre preto no celular (Elo Direto, out/2026)
+- **Aconteceu:** o visualizador de arquivos do WhatsApp (Quick Look no iPhone) mostrou o aviso de girar (CSS), mas todos os slides pretos: ele NÃO roda JavaScript, e o deck depende de JS para marcar o slide ativo.
+- **Tentativa rejeitada:** uma versão para celular com os slides como imagens (sem JS). O usuário: "a graça do HTML é rodar as animações; imagem chapada prefiro o PDF".
+- **Regra:** HTML enviado como ARQUIVO no WhatsApp não anima. Avise isso logo. Para animação no celular, só por LINK aberto no navegador (publicar, com confirmação do usuário). Se ele não quiser link, entregue o desktop interativo + PDF e pare aí.
 
 ---
 
@@ -278,6 +384,11 @@ Origem: deck de cashback (cliente B × parceiro, set/2026).
 - **Aconteceu:** as 15 marcas eram UMA imagem de 700px; a 1ª coluna caía sobre o passo 1, mas a última parava antes do passo 9. O usuário pediu que a grade fosse até "Benefícios".
 - **Regra:** blocos empilhados na mesma coluna compartilham a mesma grade. Logos de parceiros viram arquivos individuais (fatiar a arte) em CSS grid; centros das colunas calculados sobre os centros dos elementos de referência (ex.: 5 colunas sobre os passos 1, 3, 5, 7, 9). Tamanho: UMA escala única para todas as logos (mantém a proporção da arte original do cliente); quem ocupa a largura é o espaçamento da grade, não o tamanho das logos. Nunca normalizar por área nem aumentar logos para "preencher" (o usuário rejeitou: marcas ficaram desiguais e grandes demais).
 - **Verificar:** medir no navegador o centro de cada coluna e de cada bolinha (`getBoundingClientRect`); diferença 0 px.
+
+### F4. Mockup de iPhone: barra de status redesenhada, não a do Figma (Wibx × Uau Caixa, nov/2026)
+- **Aconteceu:** telas do Figma (status bar de 22 pt, hora colada no canto) dentro de um celular com ilha: a hora ficou cortada pelo canto arredondado e abaixo da ilha, e a borda de baixo ficou mais grossa que as laterais. O usuário: "olha que acabamento ruim".
+- **Regra:** cubra a faixa de status original com a cor amostrada do fundo da tela e desenhe a barra de status do iPhone (fonte do sistema, E8): hora centrada na orelha esquerda; sinal, wi-fi e bateria na direita; todos na altura do centro da ilha. Ilha dentro da tela (88×26 px numa tela de 282). Tela com a proporção exata do print (282×627 para 1080×2400) e moldura = tela + o mesmo aro nos quatro lados. Gravação real de tela (vídeo) também ganha a barra nova, para todas as telas ficarem iguais. O `.vz-shots` do `templates/viz` confia na barra do print e esconde a ilha: com print do Figma, esta lição vale.
+- **Verificar:** amplie o celular 2x a 3x no navegador (transform só para depurar) e confira hora, ilha e ícones alinhados, e o aro igual em cima, embaixo e dos lados.
 
 ---
 
