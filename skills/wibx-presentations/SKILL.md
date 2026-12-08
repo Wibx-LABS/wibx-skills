@@ -23,6 +23,9 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), hook pedido e não definido (E24), HTML salvo do navegador (E20), revelação longa (E21), `role="button"` sem clique (E23), dado interno em report distribuído (S1) |
 | `scripts/qa_browser.js` | QA no navegador: fora do palco, texto estourando, títulos longos, sobreposição, bloco passando do rodapé, estouro vertical, fonte fora do manual, rótulos x círculos |
 | `scripts/qa_headless.mjs` | Roda o `qa_browser.js` e as capturas do meio e do fim num Chromium local, quando o Claude in Chrome não está conectado |
+| `scripts/test_edits.mjs` | Testa o modo edição de um deck pronto: migração da chave antiga, edição velha não cai em deck mudado, cópia sem edição navega (lições E25, E26) |
+| `scripts/strip_editor.py` | Cópia "só apresentação" sem o botão de edição e sem lixo de extensão, para mandar a cliente (lições E26) |
+| `scripts/check_glyphs.py` | Confere acento e pontuação do português numa fonte (TTF, OTF, WOFF) antes de propô-la (lições D9) |
 | `scripts/brand_gallery.py` | Gera a galeria inteira na marca Wibx |
 | `scripts/extract_svg.py` | Tira o SVG de um modelo com ids prefixados (e marcação de animação) |
 | `scripts/export_pdf.sh` | PDF pelo Chrome headless + conferência no Quartz, o motor do Preview do Mac (`pdfseparate` + `sips`, folhas de contato) |

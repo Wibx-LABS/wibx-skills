@@ -176,3 +176,19 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
 - Achado fora do escopo: o starter Wibx do `main` (`templates/deck.src.html`) falha no `qa_headless.mjs`
   com 5 problemas de entrelinha (h1 0.91, `.num`, `.div`). No starter Uau o `h1` ganhou
   `padding-bottom`. O do `main` não foi mexido aqui.
+
+## Tarefa 6: o que saiu (parte 1, scripts)
+
+- J6 no `controller.js`: a chave das edições leva a assinatura do texto original do build
+  (`apthtml-edits-<slug>-<hash>`) e guarda `{n, t}`; só aplica se o número de elementos bate. A chave
+  `-v1` de outubro é lida uma vez, migrada e marcada com `-v1-migrated`, sem ser apagada. O `input`
+  só salva no modo edição. Sem botão e sem canto (cópia só apresentação), o modo edição não liga.
+- `scripts/strip_editor.py` (L5 do V5): tira botão, canto e lixo de extensão; recusa sobrescrever o
+  original e recusa gravar se sobrar ferramenta de edição.
+- `scripts/check_glyphs.py` reescrito sem Pillow: lê a `cmap` (formatos 4 e 12) de TTF, OTF e WOFF com
+  a stdlib; WOFF2 dá erro claro (Brotli não é stdlib). Selftest monta TTFs mínimas.
+- `scripts/test_edits.mjs`: 9 casos no navegador. No `main` falha "cópia sem edição: sem erro de
+  página" (`Cannot set properties of null`) e, com a chave v1, a edição velha cai no deck mudado. No
+  branch passa tudo.
+- `kit.py` e `icon-anim` ficam fora: as tarefas 4 e 5 não trouxeram kit de ícones (o do BoostZone tem
+  licença não verificada; a Uau não tem).
