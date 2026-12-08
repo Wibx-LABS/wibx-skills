@@ -38,7 +38,8 @@ def refont(html: str, fonts: dict) -> str:
     html = re.sub(r"'Geist'(?! Mono)", sans, html)
     html = re.sub(r'"Geist"(?! Mono)', sans.replace("'", '"'), html)
     html = html.replace("'Instrument Serif'", serif).replace('"Instrument Serif"', serif.replace("'", '"'))
-    link = f'<link rel="stylesheet" href="{fonts["css_url"]}">'
+    urls = fonts["css_url"] if isinstance(fonts["css_url"], list) else [fonts["css_url"]]  # lista: fontes de CDNs diferentes
+    link = "\n".join(f'<link rel="stylesheet" href="{u}">' for u in urls)
     extra = f"text[font-family*=\"{sans.strip(chr(39))}\"]{{letter-spacing:{fonts.get('letter_spacing_svg', '0')}}}"
     return html.replace("</head>", f"{link}\n<style>{extra}</style>\n</head>", 1)
 

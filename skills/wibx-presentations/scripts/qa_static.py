@@ -199,6 +199,8 @@ def selftest() -> int:
         # D1 por marca: o verde Wibx passa sem meta e falha num deck Music Lovers
         ("D1 wibx", page(".a{color:#22ff7b}"), "[D1]", False),
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
+        ("D1 boostzone verde Wibx", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta BoostZone", True),
+        ("D1 boostzone verde", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#4af82c}"), "[D1]", False),
         ("D1 orgânico", '<meta name="apthtml-brand" content="maestro">' + page(".a{color:#f3eee4}"), "[D1]", False),
         # E20: HTML salvo do navegador; E24: hook pedido e não definido; E21: revelação longa; E23: botão sem clique
         ("E20 saved", "<!-- saved from url=(0014)about:internet -->" + page(), "[E20]", True),

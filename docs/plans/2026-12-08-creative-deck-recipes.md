@@ -29,7 +29,7 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
 - [x] 2. Análise dos 26 decks: captura headless e catálogo de receitas em
       `references/receitas-comerciais.md` (deck e slide de origem em cada receita).
 - [x] 3. Componentes animados padronizados no motor (`templates/`), sem marca, com QA.
-- [ ] 4. Pacote BoostZone (`brands/boostzone/`), origem anotada.
+- [x] 4. Pacote BoostZone (`brands/boostzone/`), origem anotada.
 - [ ] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
       no repo. Decisão do Caio (2026-12-08): o CSS mantém o nome da família e embute uma fonte aberta
       parecida como substituta (venceu Futura local, que só existe no Mac, e esperar licença da Caixa).
@@ -135,3 +135,25 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
   OK). Tour testado no navegador: gira, clique no passo salta, reentrar no slide volta ao início. Com
   reduced-motion, a mão fica no centro do alvo (770, 486 nos dois).
 - Fica para depois (segundo PR): C5 canvas, C6 contrato `--anim-total`, C7 rig, C8 números interativos.
+
+## Tarefa 4: o que saiu
+
+- `brands/boostzone/`: `brand.json`, `manual.md`, `diagram-map.json`, `deck.src.html` (6 slides: capa em
+  duas metades com melt, capítulo verde, cartões chanfrados, número, diagrama, fecho),
+  `components/pixel.css` e `melt.svg`, `assets/` (logo horizontal e vertical, 5 grafismos 8-bit e o selo
+  Wibx em duas versões). Tudo extraído do deck oficial, sem redesenho.
+- Paleta: 13 HEX do núcleo e dos acentos de diagrama. Ficam de fora o `#ed2b2b` (vermelho repetido), as
+  cores de outras comunidades e o verde e o preto da Wibx.
+- `build.py`: `.svg` em `MIME`; parte `*.img.svg` vira data URI (para `<img>`), e o resto do SVG continua
+  inline. Só assim o selo "Powered by Wibx" entra sem pôr `#22ff7b` na paleta BoostZone. Nenhuma parte
+  `.svg` existia antes, então nada muda para as outras marcas.
+- `brand_gallery.py`: `css_url` aceita lista (Clash vem do Fontshare, Inter do Google).
+- `qa_static.py` selftest: `#22ff7b` num deck BoostZone falha no D1, e `#4af82c` passa.
+- Escolha feita sem o Caio: o repositório é público (`gh repo view`: PUBLIC). Ficam fora as telas do
+  app, os retratos, a moeda 3D e os textos da proposta, que são material só de sócios. Logo, cores e
+  grafismos são a identidade pública do app (BoostZone está na Play Store e no Instagram).
+- Verificado: starter passa `build.py`, `qa_static.py` e `qa_headless.mjs` (QA de navegador OK depois de 3
+  correções: ticker com `data-qa-ignore`, melt fora da faixa, entrelinha do número). A galeria de 61
+  diagramas foi gerada na marca sem HEX sobrando.
+- Achado fora do escopo: a galeria Music Lovers deixa `#3d4460` em 4 arquivos `high-level` claros (sem
+  mapa no `light`), e o script não avisa. Não corrigido aqui.
