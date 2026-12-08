@@ -34,7 +34,7 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
       no repo. Decisão do Caio (2026-12-08): o CSS mantém o nome da família e embute uma fonte aberta
       parecida como substituta (venceu Futura local, que só existe no Mac, e esperar licença da Caixa).
 - [x] 6. Merge seletivo do V5 (lista "Entra" abaixo).
-- [ ] 7. Deck de exemplo por marca nova, `build.py` + `qa_static.py` + `qa_headless.mjs`, testes
+- [x] 7. Deck de exemplo por marca nova, `build.py` + `qa_static.py` + `qa_headless.mjs`, testes
       negativos de D1, spec atualizado, PR.
 
 ## Tarefa 1: inventário V5 × `$SK`
@@ -219,3 +219,13 @@ manipulador, `saved from url`/`stndz-`, `data-step` longo.
   - Os mapas foram estendidos pelo mesmo papel da cor antiga, e o `#3d4460` do modo claro foi fechado.
   - Conferido: as galerias de wibx, maestro, music-lovers, boostzone e uau-caixa (240 arquivos cada) saem com 0 HEX fora da paleta.
   - Sobram 5 tuplas `rgba()` antigas no modo claro (radar, dp-integration, it-state, high-level-vertical), que o script não verifica. Também ficam como trabalho futuro.
+
+## Tarefa 7: verificação final
+
+- Rodados de novo depois de todas as mudanças: `build.py`, `qa_static.py`, `qa_headless.mjs` e `test_edits.mjs` nos 4 decks de exemplo (BoostZone, Uau Caixa, Music Lovers e o exemplo de movimento). Os 4 passam nos quatro.
+- `test_edits.mjs` no `main`: 3 falhas, como esperado.
+- Correção do próprio teste: ele gravava a edição no índice 0, que no exemplo de movimento é o `.kicker`, e depois conferia o `h1`. Agora ele grava no índice do `h1`.
+- Testes negativos no selftest do `qa_static.py`, que já cobre E20, E21, E23 e E24:
+  - verde Wibx num deck BoostZone: reprovado;
+  - laranja Music Lovers num deck Uau: reprovado.
+- Spec atualizado: item do Wibx Creative feito e a exceção BoostZone e Uau registrada no antiobjetivo.

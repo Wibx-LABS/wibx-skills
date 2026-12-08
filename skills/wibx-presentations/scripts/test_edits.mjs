@@ -52,12 +52,16 @@ let ok = true;
 const check = (name, cond, extra = '') => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}${extra ? ' · ' + extra : ''}`); ok &&= !!cond; };
 
 await open(A);
-const { slug, n } = await page.evaluate(() => ({
+const { slug, n, i } = await page.evaluate(() => ({
   slug: (document.title || 'deck').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-  n: document.getElementById('deckStage').querySelectorAll('h1,h2,h3,p,.h4,.tag,.kicker,.stat,.stat-l,.unit,.desc,.feat span,.chip .k,.chip .d,.tlabel,.l').length,
+  ...(() => {
+    const els = [...document.getElementById('deckStage').querySelectorAll('h1,h2,h3,p,.h4,.tag,.kicker,.stat,.stat-l,.unit,.desc,.feat span,.chip .k,.chip .d,.tlabel,.l')];
+    return { n: els.length, i: els.indexOf(document.querySelector('.slide h1')) };  // índice do h1 conferido
+  })(),
 }));
 const V1 = `apthtml-edits-${slug}-v1`;
-await page.evaluate((V1, n) => { localStorage.clear(); const a = Array(n).fill(null); a[0] = 'EDITADO V1'; localStorage.setItem(V1, JSON.stringify(a)); }, V1, n);
+if (i < 0) { console.error('h1 fora da lista de editáveis'); process.exit(2); }
+await page.evaluate((V1, n, i) => { localStorage.clear(); const a = Array(n).fill(null); a[i] = 'EDITADO V1'; localStorage.setItem(V1, JSON.stringify(a)); }, V1, n, i);
 await open(A);
 check('chave -v1 aplicada', (await h1()) === 'EDITADO V1', await h1());
 let k = await keys();
