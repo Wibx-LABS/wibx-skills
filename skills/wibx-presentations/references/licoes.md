@@ -139,6 +139,11 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Regra:** pesquise os números atuais do concorrente com fonte e data (WebSearch/WebFetch em fonte primária: Etherscan, Chainspect, docs oficiais) antes de desenhar. Compare média real com média real e deixe claro quando é teto/recorde. Nunca use "infinitamente"; mostre o multiplicador calculado e onde a vantagem é esmagadora (ex.: finalidade 12m48s × 7 s ≈ 110x). Avise o usuário quando a premissa dele estiver exagerada, antes de montar.
 - **Visual:** métricas com unidades diferentes = uma linha por métrica, cada uma com escala própria começando em zero; indique "maior é melhor"/"menor é melhor"; linha de fontes no slide. Para a peça principal do comparativo, ver D5.
 
+### D8. Cor da marca escrita como literal (Wibx Creative, dez/2026)
+- **Aconteceu:** o deck V4 do Wibx Creative usa `var(--green)` 203 vezes, mas também 35 `#22ff7b` e 111 `rgba(34,255,123,...)` fixos, e os canvases não leem variável nenhuma. Levar uma peça dele para outra marca exige busca e troca em massa.
+- **Regra:** transparência da cor de destaque por `color-mix(in srgb, var(--accent) 30%, transparent)`; canvas lê as cores do slide com `getComputedStyle(slide).getPropertyValue('--accent')` no início do hook.
+- **Verificar:** `grep -c 'rgba(34,255,123' deck.html` dá 0 nos componentes novos.
+
 ---
 
 ## E. Processo e verificação
@@ -221,6 +226,27 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Verificar:** `apthtmlQA.run()` (estouros e linhas de título) + folha de contato; títulos que quebram em palavra solta: alargar a caixa ou reduzir só aquele título.
 - **Desfecho:** o usuário voltou os títulos para Bebas Neue e manteve só a Menlo no texto. Ao reverter uma fonte de título, desfazer junto os ajustes feitos por causa dela (entrelinha, tamanhos por slide), mas manter os que serviram ao texto.
 - **Usuário pediu letras maiores** depois do size-adjust 60%: subiu para Octic 70% / Menlo 88% e ajustou largura das colunas slide a slide (o size-adjust não muda ao vivo pela API FontFace; testar via rebuild).
+
+### E19. Captura de quadro final vazia em slide com laço ou CSS atrasado (Wibx Creative, dez/2026)
+- **Aconteceu:** ao capturar os decks do Wibx Creative, slides com hook em laço (duelo, contador em canvas) e com CSS animado por atraso (`calc(4.45s + var(--i) * .4s)`) saíram zerados ou pela metade: duelo em `00:00`, contador `+0,0`, painel inferior ainda invisível (V4 9, 36, 41; PV2 4). O slide parecia ter espaço morto que não existe.
+- **Por quê:** `tl.progress(1)` só termina as timelines do controller; animação CSS e laço de `requestAnimationFrame` correm por fora.
+- **Regra:** todo hook em laço e todo bloco com CSS atrasado tem pose final: o canvas desenha um instante fixo quando o slide não está ativo ou com movimento reduzido; o CSS fica dentro de `@media (prefers-reduced-motion: no-preference)` com o HTML parado já no estado final; a duração total vai em `--anim-total` no `<section>`.
+- **Verificar:** capturar com `--force-prefers-reduced-motion` e, de novo, depois de `--anim-total` + 1 s; as duas capturas mostram o mesmo conteúdo.
+
+### E20. HTML salvo do navegador tratado como fonte (Wibx Creative, dez/2026)
+- **Aconteceu:** cinco decks do Wibx Creative começam com `<!-- saved from url=... -->`, carregam 17 blocos `<style id="stndz-cookie-banners-N">` de uma extensão (cerca de 1,2 MB) e estilos inline do GSAP gravados no DOM. Editar esse arquivo deriva do fonte real.
+- **Regra:** a fonte é o `deck.src.html` + `build.py` (E3). Arquivo salvo do navegador serve só como referência visual; para retomar um deck assim, reconstruir o fonte.
+- **Verificar:** `qa_static.py` reprova `saved from url`, `stndz-` e `style="...transform: translate(` gravado pelo GSAP no HTML entregue.
+
+### E21. Revelação longa sem passo manual (Wibx Creative, dez/2026)
+- **Aconteceu:** FSV2 13, 20 e 24 usam `data-step="2"` com 11 a 12 passos: 22 a 24 s até o quadro completo, sem tecla para adiantar.
+- **Regra:** `data-step` acima de 0,6 s só com menos de 6 passos. Se a intenção é narrar passo a passo, dividir em slides (o mesmo quadro, só o miolo muda; ver `receitas-comerciais.md`).
+- **Verificar:** `data-step` × maior `data-seq` do slide fica abaixo de 8 s.
+
+### E22. Peso do arquivo por imagem repetida ou crua (Wibx Creative, dez/2026)
+- **Aconteceu:** a versão LinkedIn do Leadership pesa 18,8 MB contra 1,1 MB da outra versão com o mesmo conteúdo (retratos em base64 cru); no BoostZone, 13,7% do arquivo é a mesma tela repetida (uma aparece 6 vezes).
+- **Regra:** retratos a 480px em WebP; imagem usada em mais de um slide entra uma vez como parte do build (classe CSS ou `%%PARTE%%`), não como data URI repetido.
+- **Verificar:** somar os data URIs por hash; nenhum hash aparece duas vezes.
 
 ---
 

@@ -26,11 +26,12 @@ Branch `creative-deck-recipes`, worktree `.worktrees/creative-deck-recipes`, um 
 ## Tarefas
 
 - [x] 1. Inventário V5 × `$SK` (esta seção abaixo).
-- [ ] 2. Análise dos 26 decks: captura headless e catálogo de receitas em
+- [x] 2. Análise dos 26 decks: captura headless e catálogo de receitas em
       `references/receitas-comerciais.md` (deck e slide de origem em cada receita).
 - [ ] 3. Componentes animados padronizados no motor (`templates/`), sem marca, com QA.
 - [ ] 4. Pacote BoostZone (`brands/boostzone/`), origem anotada.
-- [ ] 5. Pacote Uau Caixa (`brands/uau-caixa/`), depois de checar a licença de Caixa Display/Text.
+- [ ] 5. Pacote Uau Caixa (`brands/uau-caixa/`). Licença checada (ver tarefa 2): as fontes não entram
+      no repo; falta a decisão do Caio sobre a substituta.
 - [ ] 6. Merge seletivo do V5 (lista "Entra" abaixo).
 - [ ] 7. Deck de exemplo por marca nova, `build.py` + `qa_static.py` + `qa_headless.mjs`, testes
       negativos de D1, spec atualizado, PR.
@@ -74,3 +75,35 @@ nome `creativecode`.
 - Manutenção do bundle: `verify_bundle.py`, `playwright-cli.sh`, `upstreams.md`, `novidades.md`, `diagram-map.example.json` (o nosso `brand_gallery.py --brand` lê o `brand.json`).
 - Skills do bundle que não servem a deck ou exigem decisão à parte: tasteskill, classics, react-bits, lenis, threejs-r3f, hairline, playwright-cli, web-design-guidelines. `higgsfield` gera mídia paga: fora sem decisão explícita do Caio. `algorithmic-art` (fundo generativo) fica como candidato da tarefa 3 se a análise dos decks mostrar uso.
 - `frontend-slides/scripts/deploy.sh`: fora de propósito desde outubro (`vendor/SOURCES.md`).
+
+## Tarefa 2: o que saiu
+
+- Capturas: `puppeteer-core` 26.0.0 (fixado, só em scratch) com o Brave, 1920x1080, pose depois de
+  2,6 s por slide. 26 de 26 decks, número de slides igual ao da API em todos. Ficam em
+  `~/LABS/_wibx-creative-decks/_shots/` (fora do repo).
+- Análise em 4 frentes paralelas (BoostZone, Uau Caixa, decks grandes da Wibx, decks de parceiros), um
+  relatório cada em `~/LABS/_wibx-creative-decks/_analysis/` (fora do repo: citam conteúdo de cliente).
+  Consolidado em `references/receitas-comerciais.md`, só técnica e estrutura.
+- Conferido à parte, por outro caminho, antes de usar:
+  - `tour`, `tapHand`, `tgtPulse`, `shScroll` e `dv-spin` existem nos decks (BZ, V4, DEFY) e não
+    existem na skill (`/usr/bin/grep` na skill: 0).
+  - Licença das fontes Caixa: tabela `name` lida com `zlib.brotliDecompressSync` do node, mesmo
+    resultado do relatório: nameID 0 `Copyright © 2026 by CAIXA ECONOMICA FEDERAL. All rights reserved.`,
+    nameID 13 `Under exclusive license to CAIXA ECONOMICA FEDERAL.`, fabricante Borogodó Design Ltda.
+    Consequência: o woff2 não entra no repo. O próprio deck JOR já não embute "por licença" e usa
+    Futura local (que também é fonte do sistema da Apple, não redistribuível).
+- Achados que mudam tarefas seguintes:
+  - Captura de quadro final engana em slide com laço ou CSS atrasado (lição E19). A captura de 2,6 s
+    desta tarefa tem esse limite; as frentes refizeram as capturas tardias onde importava.
+  - ScrollTrigger e d3 não são usados nos decks (o scan inicial contou a string dentro do GSAP
+    embutido). Movimento = controller + `@keyframes` ligados a `.slide.active` + canvas 2D.
+  - `brands/bora/` não está no `main`; existe a branch aberta `bora-brand-package`. Fora deste plano.
+  - Lições novas desta tarefa: D8, E19 a E22. As lições do V5 (tarefa 6) entram com IDs a partir de
+    E23 e D9, sem reaproveitar números.
+
+## Tarefa 3: lista curta (de `receitas-comerciais.md`, seção 1)
+
+Ordem: C1 tour, C2 toque guiado, C3 divisor, C4 tela que rola. C5 (canvas) e C6 (contrato de pose
+final) logo depois. C7 rig e C8 números interativos ficam para um segundo PR: custo médio, e C8 pede
+contrato de dados no `viz`. Checagens novas no `qa_static.py`: hook sem seção, `role="button"` sem
+manipulador, `saved from url`/`stndz-`, `data-step` longo.

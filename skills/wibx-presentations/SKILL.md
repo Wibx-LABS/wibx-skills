@@ -17,6 +17,7 @@ Caminhos abaixo são relativos à pasta desta skill.
 |---|---|
 | `references/licoes.md` | Erros reais já cometidos e corrigidos. **Leia antes da Fase 4.** |
 | `references/diagramas.md` | Catálogo dos 61 modelos do diagram-design: quando usar, tipo, receita de animação |
+| `references/receitas-comerciais.md` | Componentes animados, receitas de slide, co-branding e arco de proposta tirados dos decks comerciais do Wibx Creative. **Leia na Fase 1 de deck comercial ou com parceiro.** |
 | `vendor/diagram-design/assets/` | Galeria oficial (61 modelos × variantes) |
 | `templates/` | `build.py`, `deck.src.html` (esqueleto na marca), `diagrams.py` (geometria paramétrica), `controller.js` (palco, navegação, GSAP, edição), `stage.css` |
 | `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), dado interno em report distribuído (S1) |
