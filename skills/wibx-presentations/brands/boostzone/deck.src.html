@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apthtml-brand" content="boostzone">
+<title>Título do deck | BoostZone</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<style>
+%%STAGE_CSS%%
+
+/* ===========================================
+   TOKENS BoostZone (brands/boostzone/manual.md). Só HEX do brand.json; qa_static.py confere.
+   =========================================== */
+:root {
+  --green: #4af82c; --green-d: #2fc417; --green-l: #b6ff9f;
+  --ink: #020a17; --navy: #021129; --outline: #141d3f; --black-px: #000000;
+  --white: #ffffff; --white-l: #f4f6fa; --white-d: #cccccc;
+  --muted: rgba(244, 246, 250, 0.72); --soft: rgba(244, 246, 250, 0.5);
+  --hair: rgba(255, 255, 255, 0.1); --hair-2: rgba(255, 255, 255, 0.18);
+  --blue: #5797ff; --yellow: #ffb600; --red: #ff4d4d;
+  --stage-bg: #000000; --slide-bg: var(--ink);
+  --pad-x: 104px; --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { font-family: 'Inter', sans-serif; color: var(--white-l); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: 'Inter', sans-serif; }
+h1, h2, .ttl, .num, .foot, .dv-l { font-family: 'Clash Display', sans-serif; }
+
+%%BZ_PIXEL_CSS%%
+
+/* Tipografia: "tudo 600", hierarquia por tamanho, cor e caixa alta */
+.ttl { font-weight: 600; font-size: 64px; line-height: 0.98; letter-spacing: -0.03em; color: var(--white); margin: 0; }
+.g { color: var(--green); }
+.grad { background: linear-gradient(90deg, var(--green) 10%, var(--green-l) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media print { .grad { background: none; color: var(--green); } }
+.lead { font-weight: 400; font-size: 28px; line-height: 1.32; color: var(--muted); letter-spacing: -0.005em; margin: 0; }
+
+/* Moldura: cabeçalho com BoostZone + Powered by Wibx, rodapé em grade */
+.top { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 64px; height: 56px; display: flex; align-items: center; gap: 26px; }
+.top .logo { height: 46px; } .top .logo svg { height: 100%; width: auto; display: block; }
+.top .bar { width: 1.5px; height: 44px; background: var(--hair-2); }
+.pw { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
+.pw img { height: 34px; width: auto; display: block; }
+.foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 40px; height: 40px; display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 520px 60px; align-items: center; font-size: 17px; font-weight: 500; color: var(--white-l); }
+.foot .sym svg { height: 30px; width: auto; display: block; }
+.foot .sec { letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
+.foot .sig { text-align: right; color: var(--soft); }
+.foot .pg { text-align: right; color: var(--green); }
+.head { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 200px; display: grid; gap: 26px; max-width: 1300px; }
+
+/* 01 Capa em duas metades: navy em cima, verde embaixo, borda melt entre elas */
+.cv-logo { position: absolute; left: var(--pad-x); top: 190px; width: 1060px; }
+.cv-logo svg { width: 100%; height: auto; display: block; }
+.cv-kick { position: absolute; left: var(--pad-x); top: 120px; display: flex; align-items: center; gap: 14px;
+  font: 600 17px 'Inter', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); }
+.cv-kick::before { content: ''; width: 12px; height: 12px; background: var(--green); }
+.cv-band { position: absolute; left: 0; right: 0; top: 610px; bottom: 0; color: var(--ink); }
+.cv-band .bz-melt { top: 0; }
+.cv-band .fill { position: absolute; left: 0; right: 0; top: 74px; bottom: 0; background: var(--green); }
+.cv-h { position: absolute; left: var(--pad-x); top: 170px; margin: 0; font-size: 92px; line-height: 0.94; letter-spacing: -0.035em; font-weight: 600; max-width: 1400px; }
+.cv-sub { position: absolute; left: var(--pad-x); top: 370px; margin: 0; font-size: 25px; line-height: 1.35; color: var(--ink); max-width: 900px; }
+.cv-px { position: absolute; right: var(--pad-x); bottom: 64px; display: flex; align-items: flex-end; gap: 30px; }
+.cv-px > span { display: block; }
+.cv-px > span:nth-child(1) { height: 96px; } .cv-px > span:nth-child(2) { height: 92px; }
+.cv-px > span:nth-child(3) { height: 78px; } .cv-px > span:nth-child(4) { height: 66px; }
+
+/* 02 Capítulo em pôster verde: faixa escura no topo, título empilhado, grafismo dentro da linha */
+.slide.dv { background: var(--green); color: var(--ink); --slide-bg: var(--green); }
+.dv-band { position: absolute; left: 0; right: 0; top: 0; height: 190px; background: var(--ink); }
+.dv-melt .bz-melt { top: 150px; color: var(--ink); transform: scaleY(-1); }
+.dv-type { position: absolute; left: var(--pad-x); top: 300px; }
+.dv-num { font: 600 22px 'Inter', sans-serif; letter-spacing: 0.16em; display: inline-block; border: 2px solid var(--ink); padding: 6px 12px; margin-bottom: 30px; }
+.dv-l { margin: 0; font-weight: 600; font-size: 138px; line-height: 0.96; letter-spacing: -0.012em; text-transform: uppercase; padding-bottom: 0.06em; }
+.dv-l .ic { display: inline-block; height: 0.66em; vertical-align: -0.02em; margin-left: 0.12em; }
+.dv-note { position: absolute; right: var(--pad-x); top: 330px; width: 470px; margin: 0; font-size: 25px; line-height: 1.35; }
+.bz-tick { position: absolute; left: 0; right: 0; bottom: 120px; overflow: hidden; white-space: nowrap; font: 600 22px 'Inter', sans-serif;
+  letter-spacing: 0.14em; color: rgba(0, 0, 0, 0.36); }
+.bz-tick span { display: inline-block; width: max-content; }
+.slide.dv .foot, .slide.dv .foot .sec, .slide.dv .foot .sig, .slide.dv .foot .pg { color: var(--ink); }
+.slide.dv .foot .sym path { fill: var(--ink); }
+
+/* 03 Cartões chanfrados */
+.cards { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards .pxc { --st: 14px; padding: 44px 40px; min-height: 330px; display: grid; gap: 18px; align-content: start; }
+.cards b { font: 600 34px 'Clash Display', sans-serif; letter-spacing: -0.015em; color: var(--white); }
+.cards p { margin: 0; font-size: 22px; line-height: 1.38; color: var(--muted); }
+
+/* 04 Número gigante */
+.big { position: absolute; left: var(--pad-x); top: 380px; display: grid; gap: 12px; }
+.big .num { font-size: 300px; font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; }
+.big .num small { font-size: 120px; }
+.big p { margin: 0; font-size: 28px; color: var(--muted); max-width: 720px; }
+.side { position: absolute; right: var(--pad-x); top: 440px; width: 620px; display: grid; gap: 20px; }
+.side .pxc { padding: 30px 34px; display: flex; gap: 24px; align-items: center; }
+.side .pxc p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--white-l); }
+
+/* 05 Diagrama */
+.dg { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 470px; height: 420px; width: auto; }
+.dg text { font-family: 'Clash Display', sans-serif; fill: var(--white); }
+.dg .t-node { font-size: 30px; font-weight: 600; letter-spacing: -0.015em; }
+.dg .t-sub { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; fill: var(--white-d); }
+
+/* 06 Fecho */
+.end-h { position: absolute; left: var(--pad-x); top: 300px; margin: 0; font-size: 196px; font-weight: 600; line-height: 0.92; letter-spacing: -0.04em; padding-bottom: 0.08em; }
+.end-sub { position: absolute; left: var(--pad-x); top: 560px; margin: 0; font-size: 28px; color: var(--muted); max-width: 760px; }
+.end-logo { position: absolute; right: var(--pad-x); top: 180px; width: 420px; display: grid; gap: 28px; justify-items: center; }
+.end-logo svg { width: 100%; height: auto; display: block; }
+.end-band { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; }
+.end-band .bz-melt { top: 0; transform: scaleY(-1); }
+.end-band .fill { position: absolute; left: 0; right: 0; top: 74px; bottom: 0; background: var(--green); }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--white-d); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--hair-2);
+  background: rgba(2, 10, 23, 0.6); color: var(--white); cursor: pointer; transition: border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--green); }
+.deck-controls button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--green); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--green); color: var(--ink); font: 600 14px 'Inter', sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(74, 248, 44, 0.6); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa em duas metades (R1) -->
+  <section class="slide">
+    <div class="cv-kick" data-r>BoostZone · Mês 2026</div>
+    <div class="cv-logo logo" data-r>%%LOGO%%</div>
+    <div class="cv-band on-green">
+      %%BZ_MELT%%
+      <div class="fill"></div>
+      <h1 class="cv-h" data-r>Uma frase que prende a sala</h1>
+      <p class="cv-sub" data-r>Subtítulo curto com o que o deck propõe.</p>
+      <div class="cv-px" data-r>
+        <span class="flt">%%BZ_PX_RAIO%%</span><span class="flt">%%BZ_PX_CORACAO%%</span><span class="flt">%%BZ_PX_COROA%%</span><span class="flt">%%BZ_PX_WOW%%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Capítulo em pôster verde (R2) -->
+  <section class="slide dv on-green">
+    <div class="dv-band"></div><div class="dv-melt">%%BZ_MELT%%</div>
+    <div class="dv-type">
+      <div class="dv-num" data-r>01</div>
+      <h2 class="dv-l" data-r>Nome do<br>capítulo<span class="ic flt">%%BZ_PX_PLAY%%</span></h2>
+    </div>
+    <p class="dv-note" data-r>Uma frase que diz o que este bloco do deck vai provar.</p>
+    <div class="bz-tick" aria-hidden="true" data-qa-ignore><span>BOOSTZONE · POWERED BY WIBX · BOOSTZONE · POWERED BY WIBX · BOOSTZONE · POWERED BY WIBX · BOOSTZONE · POWERED BY WIBX · BOOSTZONE · POWERED BY WIBX · BOOSTZONE · POWERED BY WIBX · </span></div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Capítulo</span><span class="sig">BoostZone · Powered by Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Três cartões chanfrados -->
+  <section class="slide glow grid">
+    <header class="top"><span class="logo">%%LOGO%%</span><span class="bar"></span><span class="pw">Powered by <img src="%%BZ_WIBX_LOCKUP%%" alt="Wibx"></span></header>
+    <div class="head">
+      <span class="tag" data-r>Mecânicas</span>
+      <h2 class="ttl" data-r>Três jeitos de <span class="g">engajar</span> a torcida</h2>
+    </div>
+    <div class="cards">
+      <div class="pxc" data-r><span class="pix">1</span><b>Missão</b><p>Descrição curta da primeira mecânica.</p></div>
+      <div class="pxc on" data-r><span class="pix on">2</span><b>Recompensa</b><p>Descrição curta da segunda mecânica, a que a marca quer destacar.</p></div>
+      <div class="pxc" data-r><span class="pix">3</span><b>Comunidade</b><p>Descrição curta da terceira mecânica.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Mecânicas</span><span class="sig">BoostZone · Powered by Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Número gigante com dois apoios -->
+  <section class="slide glow glow-tl">
+    <header class="top"><span class="logo">%%LOGO%%</span><span class="bar"></span><span class="pw">Powered by <img src="%%BZ_WIBX_LOCKUP%%" alt="Wibx"></span></header>
+    <div class="head"><span class="tag" data-r>Resultado</span></div>
+    <div class="big">
+      <div class="num grad" data-r><span data-count="92">92</span><small>%</small></div>
+      <p data-r>Descrição do número principal, com a fonte no rodapé.</p>
+    </div>
+    <div class="side">
+      <div class="pxc" data-r><span class="pix">A</span><p>Primeiro apoio do número.</p></div>
+      <div class="pxc" data-r><span class="pix">B</span><p>Segundo apoio do número.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultado</span><span class="sig">BoostZone · Powered by Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 05 Diagrama: nó navy, foco verde, acentos azul e âmbar só aqui -->
+  <section class="slide grid" data-step="0.4">
+    <header class="top"><span class="logo">%%LOGO%%</span><span class="bar"></span><span class="pw">Powered by <img src="%%BZ_WIBX_LOCKUP%%" alt="Wibx"></span></header>
+    <div class="head">
+      <span class="tag" data-r>Como funciona</span>
+      <h2 class="ttl" data-r>A verba vira <span class="g">ação</span></h2>
+    </div>
+    <svg class="dg" viewBox="0 0 1712 420" role="img" aria-labelledby="bzf-title bzf-desc">
+      <title id="bzf-title">Fluxo da verba em três etapas</title>
+      <desc id="bzf-desc">A marca investe, a torcida cumpre a missão e o resultado aparece, destacado em verde.</desc>
+      <defs>
+        <marker id="bzf-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cccccc"/></marker>
+        <marker id="bzf-ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4af82c"/></marker>
+      </defs>
+      <g class="pop" data-seq="0"><rect x="0" y="130" width="440" height="160" fill="#021129" stroke="#ffb600" stroke-width="1.6"/>
+        <text x="220" y="206" text-anchor="middle" class="t-node">Marca</text><text x="220" y="244" text-anchor="middle" class="t-sub" style="fill:#ffb600">VERBA</text></g>
+      <path class="draw" data-seq="1" data-packet d="M 448 210 L 628 210" stroke="#cccccc" stroke-width="2.4" fill="none" marker-end="url(#bzf-ar)"/>
+      <g class="pop" data-seq="1"><rect x="636" y="130" width="440" height="160" fill="#021129" stroke="#5797ff" stroke-width="1.6"/>
+        <text x="856" y="206" text-anchor="middle" class="t-node">Torcida</text><text x="856" y="244" text-anchor="middle" class="t-sub" style="fill:#5797ff">MISSÃO</text></g>
+      <path class="draw" data-seq="2" data-packet d="M 1084 210 L 1264 210" stroke="#cccccc" stroke-width="2.4" fill="none" marker-end="url(#bzf-ar-g)"/>
+      <g class="pop" data-seq="2"><rect x="1272" y="130" width="440" height="160" fill="rgba(74,248,44,0.12)" stroke="#4af82c" stroke-width="2"/>
+        <text x="1492" y="206" text-anchor="middle" class="t-node" style="fill:#4af82c">Resultado</text><text x="1492" y="244" text-anchor="middle" class="t-sub">FOCO</text></g>
+    </svg>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Como funciona</span><span class="sig">BoostZone · Powered by Wibx</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 06 Fecho -->
+  <section class="slide glow glow-tr">
+    <h2 class="end-h grad" data-r>Obrigado.</h2>
+    <p class="end-sub" data-r>Próximo passo, dono e data em uma linha.</p>
+    <div class="end-logo" data-r>%%BZ_LOGO_VERTICAL%%<span class="pw">Powered by <img src="%%BZ_WIBX_LOCKUP%%" alt="Wibx"></span></div>
+    <div class="end-band">%%BZ_MELT%%<div class="fill"></div></div>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 06</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>

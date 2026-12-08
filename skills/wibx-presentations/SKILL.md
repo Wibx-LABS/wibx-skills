@@ -1,6 +1,6 @@
 ---
 name: wibx-presentations
-description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 61 diagramas, marcas da casa (Wibx escuro, Wibx Maestro orgânico, Music Lovers, Bora provisório) e QA automático por marca.
+description: APTHTML (Apresentação HTML) da Wibx. Orquestra o stack de apresentações HTML premium com animação. Use SEMPRE que o usuário pedir apresentação, deck, slides, pitch, keynote, palestra, retrospectiva ou storytelling visual em HTML (ou converter PPT/PPTX para web), especialmente com animações, diagramas ou identidade de marca. Também o report de perfil ou white label (números de um artista do Music Lovers ou de um parceiro, página única com troca de visualização, para o CS distribuir), como "report do perfil X" ou "números do white label Y". Lê frontend-slides, frontend-design, design-taste-frontend, high-end-visual-design, diagram-design e gsap-skills (cópias em vendor/) na ordem certa, com catálogo dos 90 diagramas, marcas da casa (Wibx escuro, Wibx Maestro orgânico, Music Lovers, BoostZone, Wibx × Uau Caixa, Bora provisório) e QA automático por marca.
 compatibility: "python3 (stdlib; Pillow no alpha_circle_webp e na folha de conferência Quartz do export_pdf.sh). Navegador Chromium para o QA visual. CDN em runtime do deck (Fontshare, Google Fonts, jsDelivr/GSAP). Depende da skill wibx-brand instalada ao lado. Opcional: Google Chrome + poppler (`pdfseparate`) para PDF no macOS; ffmpeg, Blender e, no venv `~/.venvs/apthtml`, Pillow, numpy e psd-tools (scripts 3D)."
 ---
 
@@ -16,17 +16,23 @@ Caminhos abaixo são relativos à pasta desta skill.
 | Caminho | Para quê |
 |---|---|
 | `references/licoes.md` | Erros reais já cometidos e corrigidos. **Leia antes da Fase 4.** |
-| `references/diagramas.md` | Catálogo dos 61 modelos do diagram-design: quando usar, tipo, receita de animação |
-| `vendor/diagram-design/assets/` | Galeria oficial (61 modelos × variantes) |
+| `references/diagramas.md` | Catálogo dos 90 modelos do diagram-design: quando usar, tipo, receita de animação |
+| `references/receitas-comerciais.md` | Componentes animados, receitas de slide, co-branding e arco de proposta tirados dos decks comerciais do Wibx Creative. **Leia na Fase 1 de deck comercial ou com parceiro.** |
+| `vendor/diagram-design/assets/` | Galeria oficial (90 modelos × variantes) |
 | `templates/` | `build.py`, `deck.src.html` (esqueleto na marca), `diagrams.py` (geometria paramétrica), `controller.js` (palco, navegação, GSAP, edição), `stage.css` |
-| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), dado interno em report distribuído (S1) |
+| `scripts/qa_static.py` | QA do HTML final: travessões, placeholders, ids duplicados, paleta, a11y dos SVGs, colisão de classe (B5), `data-r` em elemento de hook (C3), hook pedido e não definido (E24), HTML salvo do navegador (E20), revelação longa (E21), `role="button"` sem clique (E23), dado interno em report distribuído (S1) |
 | `scripts/qa_browser.js` | QA no navegador: fora do palco, texto estourando, títulos longos, sobreposição, bloco passando do rodapé, estouro vertical, fonte fora do manual, rótulos x círculos |
 | `scripts/qa_headless.mjs` | Roda o `qa_browser.js` e as capturas do meio e do fim num Chromium local, quando o Claude in Chrome não está conectado |
+| `scripts/test_edits.mjs` | Testa o modo edição de um deck pronto: migração da chave antiga, edição velha não cai em deck mudado, cópia sem edição navega (lições E25, E26) |
+| `scripts/strip_editor.py` | Cópia "só apresentação" sem o botão de edição e sem lixo de extensão, para mandar a cliente (lições E26) |
+| `scripts/check_glyphs.py` | Confere acento e pontuação do português numa fonte (TTF, OTF, WOFF) antes de propô-la (lições D9) |
 | `scripts/brand_gallery.py` | Gera a galeria inteira na marca Wibx |
 | `scripts/extract_svg.py` | Tira o SVG de um modelo com ids prefixados (e marcação de animação) |
 | `scripts/export_pdf.sh` | PDF pelo Chrome headless + conferência no Quartz, o motor do Preview do Mac (`pdfseparate` + `sips`, folhas de contato) |
 | `scripts/{blender,frames,video}_to_webp.py` | Objeto 3D girando em WebP animado com alfa, a partir do `.blend` (melhor), de quadros PNG/PSD ou de vídeo sobre fundo preto (último recurso) |
 | `scripts/setup_3d.sh` | Confere as ferramentas do 3D (venv, ffmpeg, Blender) e, com `--install blend\|frames\|video`, instala só o que aquele caminho precisa |
+| `templates/wibx-objects/` | Objetos Wibx para qualquer marca: moeda 3D, moeda que cai na carteira, moeda wireframe e wireframes gerados por `scripts/wireframe.py` (`README.md`, exemplo em `examples/`) |
+| `templates/motion/` | Componentes animados sem marca: tour de celulares (hook `tour`), toque guiado, divisor de capítulo, tela que rola (`README.md`, exemplo em `examples/`) |
 | `templates/duel-*` | Padrão Confronto ("nós × concorrente"): `duel-slide.html` (o `<section>`), `duel.css`, `duel-hook.js` (hook `duel`) |
 | `templates/check_verbatim.py` | Copiado para o projeto: confere se todo texto visível do deck é literal de `<projeto>/source/proposta.txt` |
 | `references/report-perfil.md` | **Modo report de perfil ou white label** (não é deck): de onde vêm os números (pergunta antes, sem presumir Grafana), contrato do `data.json`, build, QA S1 |
@@ -43,7 +49,7 @@ Exemplo de referência completo e aprovado: deck Cash Management (WiBX, 14 slide
 | Direção estética | `vendor/frontend-design/SKILL.md` | Tese visual, tipografia, risco estético justificado |
 | Anti-slop / dials | `vendor/taste-skill/design-taste-frontend/SKILL.md` | Dials `DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY` e pre-flight |
 | Acabamento premium | `vendor/taste-skill/high-end-visual-design/SKILL.md` | Espaçamento, double-bezel, física de mola |
-| Diagramas | `vendor/diagram-design/SKILL.md` | Tudo dentro de cada diagrama (61 modelos; ver catálogo) |
+| Diagramas | `vendor/diagram-design/SKILL.md` | Tudo dentro de cada diagrama (90 modelos em 52 tipos; ver catálogo) |
 | Animação | `vendor/gsap-skills/gsap-core/SKILL.md`, `vendor/gsap-skills/gsap-timeline/SKILL.md` (+ `gsap-plugins`, `gsap-performance`) | Coreografia por slide |
 | Deck existente | `vendor/taste-skill/redesign-existing-projects/SKILL.md` | Só quando o usuário traz um HTML/deck pronto |
 | Site de referência | `vendor/ai-website-cloner/clone-website/SKILL.md` | Como observar e medir um site citado como referência |
@@ -74,6 +80,8 @@ A skill faz decks de várias marcas da casa. Escolha marca e estilo no briefing;
 | `maestro` (lockup "Wibx Maestro") | só `organico` | `brands/_styles/organico/deck.src.html` (`content="maestro"`) | manual Wibx + `brands/_styles/organico/README.md` |
 | `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` (com componentes animados: `brands/music-lovers/components/README.md`) | `brands/music-lovers/manual.md` |
 | `bora` (provisório) | `escuro` | `brands/bora/deck.src.html` (componentes animados e selo 3D: `brands/bora/manual.md`) | `brands/bora/manual.md` |
+| `uau-caixa` (deck Wibx falando do parceiro) | `escuro` | `brands/uau-caixa/deck.src.html` (chrome Wibx; logo, case azul e barras da Uau) | manual Wibx + `brands/uau-caixa/manual.md` |
+| `boostzone` | `escuro` | `brands/boostzone/deck.src.html` (pixel 8-bit: melt, capítulo verde, cartão chanfrado, grafismos) | `brands/boostzone/manual.md` |
 
 Bora é provisório: medido do site e do app, não da identidade oficial (plataforma do Dom, em manutenção). Avise no briefing; quando a oficial chegar, ela vence o pacote. Marca nova: mesmo formato (`templates/brands.py` documenta o `brand.json`). Marca ou estilo sem pacote: o build para com erro, nunca cai em outra marca.
 
@@ -97,7 +105,7 @@ Bora é provisório: medido do site e do app, não da identidade oficial (plataf
 2. Leia `vendor/taste-skill/design-taste-frontend/SKILL.md` como filtro (sem Inter, sem roxo genérico, sem 3 cards iguais, zero travessões).
 3. Com o Manual da Marca: declare a direção em uma linha e siga (previews do frontend-slides só se houver liberdade real).
 
-## Fase 2: Diagramas (61 modelos disponíveis)
+## Fase 2: Diagramas (90 modelos disponíveis)
 
 1. Leia `vendor/diagram-design/SKILL.md` e `references/diagramas.md`. O onboarding de estilo do diagram-design não se aplica: a marca já vem do `brand_gallery.py`.
 2. Para cada slide que explica sistema, processo, tempo, hierarquia, comparação ou números, escolha o modelo pela tabela "O slide precisa mostrar...". Prefira diagrama a bullet quando ele ensina mais que o parágrafo. Varie os modelos ao longo do deck (não repita a mesma família em slides seguidos).
@@ -115,6 +123,8 @@ Bora é provisório: medido do site e do app, não da identidade oficial (plataf
   - Animação sob medida por slide: `data-hook="nome"` no `<section>` + `window.deckHooks.nome(slide, gsap)`, que devolve as timelines em loop (o controller as mata ao trocar de slide). O `<script>` do hook vai ANTES do `<script>` do `%%CONTROLLER_JS%%`. O hook aplica o estado inicial de forma síncrona e elemento animado por ele não leva `data-r` (lições C3; `qa_static.py` acusa).
   - Padrão pronto **Confronto** para "nós × concorrente" (lições C3, D5): copie o `<section>` de `templates/duel-slide.html` para o fonte, `templates/duel.css` para o `<style>` e `templates/duel-hook.js` para o `<script>` do hook (`data-hook="duel"`); o logo do concorrente entra como `%%ETH_LOGO%%` no `parts.py` do projeto. Números do concorrente com fonte e data (lições D7). Barras nunca como peça principal de um comparativo.
   - **Componentes de dados** (report, pitch, dados, documentação): KPIs, gráfico (barras, equalizador, linha, meta, notas), ranking por período, funil, roadmap e celular com telas do app. Os números ficam num bloco JSON dentro do componente e as cores em variáveis `--viz-*` da marca; `%%VIZ_CSS%%` no `<style>`, `%%VIZ_JS%%` num `<script>` antes do controller e `data-hook="viz"` no slide. No PDF sai o quadro final. Contrato, campos e exemplos (Music Lovers e Wibx, dados fictícios): `templates/viz/README.md`. Número com fonte e data no rodapé do componente (campo `source`, lições D7).
+  - **Objetos Wibx** (dar a cara da Wibx a deck de qualquer marca): moeda 3D girando com quadro parado, moedinha que cai na carteira com selo de ganho, moeda wireframe e wireframe de qualquer objeto na cor da marca. Partes `%%WO_...%%`, lidas só quando o fonte as pede. Para um objeto novo, `scripts/wireframe.py` (forma pronta ou modelo OBJ/STL/GLB CC0). Contrato: `templates/wibx-objects/README.md`; receita: lições C6.
+  - **Componentes de movimento** (deck comercial, app, jornada): tour de celulares (`data-hook="tour"`), toque guiado, divisor de capítulo e tela que rola, sem marca (cor por `--mo-*`). `%%MOTION_CSS%%` no `<style>`, `%%MOTION_JS%%` num `<script>` antes do controller. Contrato e exemplo: `templates/motion/README.md`.
   - Pacotes de dados: marque o conector com `data-packet`; o controller faz a bolinha percorrer o caminho real (cotovelos inclusive). Todos os conectores do mesmo caminho recebem `data-packet`. Nunca círculo avulso com `translateX` (lições A7).
   - Receita por família em `references/diagramas.md` (R-FLUXO, R-SEQ, R-BARRA...).
 - Objeto animado + sua moldura/brilho no MESMO wrapper; translação no wrapper, rotação só no objeto (lições C1). Objeto recortável vira asset com alfa no build (C2).

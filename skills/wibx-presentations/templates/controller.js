@@ -169,14 +169,37 @@ const deck = new SlidePresentation();
   const toggle = document.getElementById('editToggle');
   const hot = document.getElementById('editHotzone');
   const SLUG = (document.title || 'deck').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const KEY = `apthtml-edits-${SLUG}-v1`;
   const editable = () => deck.stage.querySelectorAll('h1,h2,h3,p,.h4,.tag,.kicker,.stat,.stat-l,.unit,.desc,.feat span,.chip .k,.chip .d,.tlabel,.l');
+  if (!toggle || !hot) return;  // cópia só apresentação (scripts/strip_editor.py, lições E26): sem modo edição
+  /* Botão visível (lições E30): vai para a barra de navegação, com lápis; o canto e a tecla E continuam */
+  const nav = document.querySelector('.deck-controls');
+  const PEN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+  const label = v => `${PEN}<span>${v ? 'Salvar' : 'Editar'}</span>`;
+  if (nav) { nav.appendChild(toggle); toggle.classList.add('in-nav'); toggle.title = 'Editar textos (E)'; toggle.innerHTML = label(false); }
+  /* Chave = assinatura do texto ORIGINAL do build: se o deck mudar, edições antigas não são reaplicadas
+     (a ordem dos elementos muda e os textos cairiam no lugar errado; lições E25). Nada é apagado:
+     a chave -v1 (formato até dez/2026, sem assinatura) é lida uma vez, migrada para a chave nova e
+     marcada com -v1-migrated, para não cair num deck que mudou depois. */
+  const sig = (() => { let h = 0; for (const el of editable()) for (const c of el.innerHTML) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); })();
+  const KEY = `apthtml-edits-${SLUG}-${sig}`;
+  const V1 = `apthtml-edits-${SLUG}-v1`;
   let on = false, hide = null;
-  try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) editable().forEach((el, i) => { if (saved[i] != null) el.innerHTML = saved[i]; }); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...editable()].map(el => el.innerHTML))); } catch (e) {} };
+  try {
+    const els = editable();
+    let saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!saved && !localStorage.getItem(`${V1}-migrated`)) {
+      const old = JSON.parse(localStorage.getItem(V1) || 'null');
+      if (Array.isArray(old) && old.length === els.length) { saved = { n: els.length, t: old }; localStorage.setItem(KEY, JSON.stringify(saved)); }
+      if (old) localStorage.setItem(`${V1}-migrated`, KEY);
+    }
+    if (saved && saved.n === els.length) els.forEach((el, i) => { if (saved.t[i] != null) el.innerHTML = saved.t[i]; });
+  } catch (e) {}
+  const save = () => { try { const els = [...editable()]; localStorage.setItem(KEY, JSON.stringify({ n: els.length, t: els.map(el => el.innerHTML) })); } catch (e) {} };
   const set = v => {
     on = v; document.body.classList.toggle('editing', v);
-    toggle.classList.toggle('active', v); toggle.textContent = v ? 'Editando (E para sair)' : 'Editar texto';
+    toggle.classList.toggle('active', v);
+    if (toggle.classList.contains('in-nav')) toggle.innerHTML = label(v); else toggle.textContent = v ? 'Editando (E para sair)' : 'Editar texto';
+    toggle.setAttribute('aria-pressed', v);
     editable().forEach(el => { el.contentEditable = v ? 'true' : 'false'; });
     if (!v) { save(); toggle.classList.remove('show'); }
   };
@@ -185,7 +208,7 @@ const deck = new SlidePresentation();
   const show = () => { clearTimeout(hide); toggle.classList.add('show'); };
   const later = () => { hide = setTimeout(() => { if (!on) toggle.classList.remove('show'); }, 400); };
   hot.onmouseenter = show; hot.onmouseleave = later; toggle.onmouseenter = show; toggle.onmouseleave = later;
-  document.addEventListener('input', save);
+  document.addEventListener('input', e => { if (on && e.target.isContentEditable) save(); });
   document.addEventListener('keydown', e => {
     if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable && !e.metaKey && !e.ctrlKey) set(!on);
     if ((e.metaKey || e.ctrlKey) && e.key === 's') {

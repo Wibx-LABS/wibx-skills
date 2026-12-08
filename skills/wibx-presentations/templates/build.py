@@ -8,6 +8,8 @@ Substitui no fonte:
   %%STAGE_CSS%%       templates/stage.css (palco 1920x1080, print, reduced-motion)
   %%CONTROLLER_JS%%   templates/controller.js (navegação, GSAP, modo edição)
   %%VIZ_CSS%%, %%VIZ_JS%%  templates/viz/ (componentes de dados: KPIs, gráfico, ranking, funil, roadmap, celular)
+  %%MOTION_CSS%%, %%MOTION_JS%%  templates/motion/ (tour de celulares, toque guiado, tela que rola, divisor)
+  %%WO_...%%          templates/wibx-objects/ (moeda 3D, moeda que cai, wireframes); ver o README da pasta
   %%LOGO%%            logo da marca do deck (brands/<marca>/brand.json; Wibx: logo oficial "wibx COMPANY"
                       de wibx-brand/assets/manual/logo-light.svg, cores trocadas para #22ff7b / #070707)
   %%SYMBOL%%          mesmo SVG recortado só no símbolo (symbol_viewbox do brand.json)
@@ -64,8 +66,12 @@ def unique_ids(html: str, svg: str, key: str) -> str:
 
 
 def brand_parts(files: dict) -> dict:
-    """Partes do pacote de marca/estilo: imagem vira data URI, o resto entra como texto."""
-    return {k: raw_data_uri(p) if p.suffix.lower() in MIME else p.read_text() for k, p in files.items()}
+    """Partes do pacote de marca/estilo: imagem vira data URI, o resto entra como texto.
+    SVG entra inline (herda currentColor e CSS do deck); só *.img.svg vira data URI para <img>, o que
+    isola as cores de um selo de terceiro (ex.: "Powered by Wibx" num deck BoostZone) do D1."""
+    def image(p: Path) -> bool:
+        return p.suffix.lower() in MIME and (p.suffix.lower() != ".svg" or p.name.endswith(".img.svg"))
+    return {k: raw_data_uri(p) if image(p) else p.read_text() for k, p in files.items()}
 
 
 def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
@@ -91,16 +97,37 @@ def alpha_circle_webp(path: Path, threshold: int = 14) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png", ".jpg": "image/jpeg"}
+MIME = {".webp": "image/webp", ".gif": "image/gif", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml"}
 
 
 def raw_data_uri(path: Path) -> str:
-    """Data URI com os BYTES originais do arquivo (WebP, GIF ou PNG, animado ou não). Sem Pillow.
+    """Data URI com os BYTES originais do arquivo (WebP, GIF, PNG, JPG ou SVG, animado ou não). Sem Pillow.
     Embutir os bytes sem reprocessar: PIL achata a animação (lição E11). Outra extensão: ValueError."""
     ext = path.suffix.lower()
     if ext not in MIME:
         raise ValueError(f"raw_data_uri: extensão não suportada: {ext or '(sem extensão)'}")
     return f"data:{MIME[ext]};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def wibx_objects(html: str) -> dict:
+    """Partes de templates/wibx-objects/, lidas só se o deck pede (%%WO_...%%): sem pedido, nada muda.
+
+    WO_CSS, WO_JS, WO_COIN, WO_COIN_STILL, WO_COIN_MINI, WO_COIN_WIRE (data URI) e, para cada
+    wire/<nome>.svg gerado pelo scripts/wireframe.py, WO_WIRE_<NOME> (SVG inline) e WO_WIRE_<NOME>_JSON.
+    """
+    if "%%WO_" not in html:
+        return {}
+    d = TEMPLATES / "wibx-objects"
+    out = {"WO_CSS": (d / "wibx-objects.css").read_text(), "WO_JS": (d / "wireframe.js").read_text()}
+    for key, name in (("WO_COIN", "coin-3d.webp"), ("WO_COIN_STILL", "coin-3d-still.webp"),
+                      ("WO_COIN_MINI", "coin-mini.webp"), ("WO_COIN_WIRE", "coin-wire.webp")):
+        if f"%%{key}%%" in html:
+            out[key] = raw_data_uri(d / "assets" / name)
+    for svg in sorted((d / "wire").glob("*.svg")):
+        k = "WO_WIRE_" + svg.stem.upper().replace("-", "_")
+        out[k] = svg.read_text()
+        out[k + "_JSON"] = svg.with_suffix(".json").read_text()
+    return out
 
 
 def project_parts(root: Path) -> dict:
@@ -132,9 +159,12 @@ def main() -> int:
         "CONTROLLER_JS": (TEMPLATES / "controller.js").read_text(),
         "VIZ_CSS": (TEMPLATES / "viz" / "viz.css").read_text(),
         "VIZ_JS": (TEMPLATES / "viz" / "viz.js").read_text(),
+        "MOTION_CSS": (TEMPLATES / "motion" / "motion.css").read_text(),
+        "MOTION_JS": (TEMPLATES / "motion" / "motion.js").read_text(),
         **brand_parts(b["parts"]),
         **project_parts(root),
     }
+    parts.update(wibx_objects(html))
     for k, v in parts.items():
         html = html.replace(f"%%{k}%%", v)
 

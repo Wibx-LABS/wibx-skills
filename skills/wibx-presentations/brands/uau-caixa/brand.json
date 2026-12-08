@@ -1,0 +1,37 @@
+{
+  "name": "Wibx × Uau Caixa",
+  "source": "Decks WibxCo do Wibx Creative (PUB 15, JOR, ECO 8 a 28) lidos em 2026-12-08: CSS dos decks e SVG do logo Uau (sem o bloco de metadata do Illustrator). Chrome Wibx, Uau como conteúdo. Falta o guia de marca da Caixa.",
+  "palette_from": "../../../wibx-brand/references/manual.md",
+  "palette": [
+    "#0033ff",
+    "#001364",
+    "#251eec",
+    "#f95858",
+    "#35e0fc",
+    "#bacad8"
+  ],
+  "fonts": [
+    "Clash Display",
+    "Caixa Display",
+    "Caixa Text",
+    "Fira Sans"
+  ],
+  "logo": {
+    "file": "../../../wibx-brand/assets/manual/logo-light.svg",
+    "recolor": {
+      "#00ff70": "#22ff7b",
+      "#141414": "#070707"
+    },
+    "symbol_viewbox": "0 0 221.49 221.49"
+  },
+  "styles": [
+    "escuro"
+  ],
+  "parts": {
+    "UAU_CSS": "components/uau.css",
+    "UAU_ZIGZAG": "components/zigzag.svg",
+    "UAU_LOGO": "assets/uau-logo.svg"
+  },
+  "starter": "deck.src.html",
+  "diagram_map": "../../assets/diagram-map.json"
+}

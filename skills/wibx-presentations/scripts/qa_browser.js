@@ -15,7 +15,9 @@ window.apthtmlQA = (() => {
 
   // Decoração proposital que vaza ou se sobrepõe (mãozinha que toca, holofote, logo sangrando):
   // marque com data-qa-ignore (o próprio elemento e tudo dentro dele fica fora do QA).
-  const IGNORE = '[data-qa-ignore], .tap, .tap-hand, .grain';
+  // templates/motion: mão do toque, ticker do divisor (sangra de propósito), corpo da tela que rola
+  // (passa da janela de propósito) e celulares do tour fora do trio visível (opacidade 0, além da borda)
+  const IGNORE = '[data-qa-ignore], .tap, .tap-hand, .grain, .mo-tap, .mo-dv-tick, .mo-scroll, .mo-tour-on .mo-ph[data-pos="2"], .mo-tour-on .mo-ph[data-pos="-2"]';
   const ignored = el => !!el.closest(IGNORE);
 
   function checkSlide(s, n) {

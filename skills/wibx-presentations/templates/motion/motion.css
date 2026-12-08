@@ -1,0 +1,152 @@
+/* Componentes animados sem marca (motion). Entra pela parte MOTION_CSS (build.py).
+   Origem: decks comerciais do Wibx Creative, references/receitas-comerciais.md (C1 a C4).
+   Nos exemplos de marcação, {NOME} = imagem do projeto (troque pela parte do build com o nome entre sinais de porcentagem duplos).
+   Cores só por variável (nada de HEX aqui: o D1 do qa_static.py vale para a marca do deck):
+     --mo-accent  destaque (alvo, barra do passo, divisor)   padrão: --viz-accent, senão currentColor
+     --mo-ink     texto sobre o destaque (divisor)           padrão: --slide-bg
+     --mo-fg      texto normal                                padrão: currentColor
+     --mo-muted   texto apagado                               padrão: 55% do --mo-fg
+   Regra de todos: o HTML parado (PDF, reduced-motion, sem GSAP) já é o quadro final; o movimento só
+   liga dentro de @media (prefers-reduced-motion: no-preference) e com .slide.active (lição E19). */
+.slide {
+  --mo-accent: var(--viz-accent, currentColor);
+  --mo-ink: var(--slide-bg, #000000);
+  --mo-fg: currentColor;
+  --mo-muted: color-mix(in srgb, var(--mo-fg) 55%, transparent);
+}
+
+/* ---------- C2. Toque guiado: alvo pulsante + mão + onda ----------
+   <div class="mo-screen" style="--pd: 10px; --x: .72; --y: .912; --w: .225; --h: .062">
+     <img src="{TELA}" alt="...">
+     <span class="mo-tgt"></span>
+     <span class="mo-tap"><i class="mo-rip"></i><i class="mo-hand"></i></span>
+   </div>
+   --pd: espessura da moldura em volta da captura. --x --y --w --h: retângulo do botão em fração da
+   captura (medido no print). Alvo e mão leem os mesmos valores do pai: a mão fica no centro do botão. */
+.mo-screen { position: relative; --pd: 0px; }
+.mo-screen > img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
+.mo-tgt, .mo-tap { position: absolute; pointer-events: none; z-index: 3; }
+.mo-tgt {
+  left: calc(var(--pd) + (100% - 2 * var(--pd)) * var(--x));
+  top: calc(var(--pd) + (100% - 2 * var(--pd)) * var(--y));
+  width: calc((100% - 2 * var(--pd)) * var(--w));
+  height: calc((100% - 2 * var(--pd)) * var(--h));
+  border: 3px solid var(--mo-accent); border-radius: var(--mo-tgt-r, 18px);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--mo-accent) 16%, transparent);
+}
+.mo-tap {
+  left: calc(var(--pd) + (100% - 2 * var(--pd)) * (var(--x) + var(--w) / 2));
+  top: calc(var(--pd) + (100% - 2 * var(--pd)) * (var(--y) + var(--h) / 2));
+  width: 0; height: 0; max-width: none; max-height: none;   /* reset do palco zera filho de pai 0x0 (lição F2) */
+}
+.mo-rip {
+  position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%;
+  border: 2px solid var(--mo-accent); transform: translate(-50%, -50%) scale(.2); opacity: 0;
+}
+/* ícone touch_app de google/material-design-icons (src/action/touch_app/materialicons/24px.svg, Apache-2.0),
+   como máscara: a cor vem de --mo-hand */
+.mo-hand {
+  position: absolute; left: -36px; top: -14px; width: 84px; height: 84px; transform-origin: 36px 14px;
+  background: var(--mo-hand, #ffffff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9,11.24V7.5C9,6.12,10.12,5,11.5,5S14,6.12,14,7.5v3.74c1.21-0.81,2-2.18,2-3.74C16,5.01,13.99,3,11.5,3S7,5.01,7,7.5 C7,9.06,7.79,10.43,9,11.24z M18.84,15.87l-4.54-2.26c-0.17-0.07-0.35-0.11-0.54-0.11H13v-6C13,6.67,12.33,6,11.5,6 S10,6.67,10,7.5v10.74c-3.6-0.76-3.54-0.75-3.67-0.75c-0.31,0-0.59,0.13-0.79,0.33l-0.79,0.8l4.94,4.94 C9.96,23.83,10.34,24,10.75,24h6.79c0.75,0,1.33-0.55,1.44-1.28l0.75-5.27c0.01-0.07,0.02-0.14,0.02-0.2 C19.75,16.63,19.37,16.09,18.84,15.87z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9,11.24V7.5C9,6.12,10.12,5,11.5,5S14,6.12,14,7.5v3.74c1.21-0.81,2-2.18,2-3.74C16,5.01,13.99,3,11.5,3S7,5.01,7,7.5 C7,9.06,7.79,10.43,9,11.24z M18.84,15.87l-4.54-2.26c-0.17-0.07-0.35-0.11-0.54-0.11H13v-6C13,6.67,12.33,6,11.5,6 S10,6.67,10,7.5v10.74c-3.6-0.76-3.54-0.75-3.67-0.75c-0.31,0-0.59,0.13-0.79,0.33l-0.79,0.8l4.94,4.94 C9.96,23.83,10.34,24,10.75,24h6.79c0.75,0,1.33-0.55,1.44-1.28l0.75-5.27c0.01-0.07,0.02-0.14,0.02-0.2 C19.75,16.63,19.37,16.09,18.84,15.87z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, #000000 55%, transparent));
+}
+@keyframes mo-tgt-pulse { 0%, 100% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--mo-accent) 16%, transparent); } 45% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--mo-accent) 8%, transparent); } }
+@keyframes mo-hand-tap { 0% { transform: translate(80px, 110px); opacity: 0; } 20% { opacity: 1; } 45% { transform: translate(0, 0) scale(1); } 55% { transform: translate(0, 0) scale(.84); } 65%, 100% { transform: translate(0, 0) scale(1); opacity: 1; } }
+@keyframes mo-rip { 0%, 52% { transform: translate(-50%, -50%) scale(.2); opacity: 0; } 56% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .mo-tgt { animation: mo-tgt-pulse 2.8s ease-in-out infinite; }
+  .slide.active .mo-hand { animation: mo-hand-tap 1.8s cubic-bezier(.32, .72, 0, 1) .6s infinite; }
+  .slide.active .mo-rip { animation: mo-rip 1.8s ease-out .6s infinite; }
+}
+
+/* ---------- C4. Tela que rola dentro do celular ----------
+   <div class="mo-scroll" style="--sy: -48.35%; --dur: 11s">     --sy = -(corpo - visível) / corpo
+     <img class="mo-scroll-body" src="{PRINT_LONGO}" alt="...">  print inteiro da tela, de cima a baixo
+     <img class="mo-scroll-top" src="{STATUS}" alt="">           opcional: barra de status fixa
+     <img class="mo-scroll-bottom" src="{ABAS}" alt="">          opcional: barra de abas fixa
+   </div>
+   Altura do .mo-scroll = altura visível da tela. Parado: o topo da tela. */
+.mo-scroll { position: relative; overflow: hidden; }
+.mo-scroll > img { display: block; width: 100%; max-width: none; max-height: none; }
+.mo-scroll-top, .mo-scroll-bottom { position: absolute; left: 0; z-index: 2; }
+.mo-scroll-top { top: 0; }
+.mo-scroll-bottom { bottom: 0; }
+@keyframes mo-scroll { 0%, 14% { transform: translateY(0); } 44%, 56% { transform: translateY(var(--sy, -50%)); } 78%, 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .mo-scroll-body { animation: mo-scroll var(--dur, 11s) cubic-bezier(.45, 0, .25, 1) var(--d, .8s) infinite; }
+}
+
+/* ---------- C1. Tour de celulares (hook "tour" em motion.js) ----------
+   <section class="slide" data-hook="tour">
+     <ol class="mo-steps"><li><b>Abre o app</b><span>texto curto</span><i class="mo-bar"></i></li> ...</ol>
+     <div class="mo-track"><div class="mo-ph" data-hold="3400">(celular: .vz-phone, .mo-screen ou img)</div> ...</div>
+   </section>
+   Parado (PDF, reduced-motion, sem GSAP): celulares lado a lado e numerados, todos os passos visíveis.
+   Ligado (.mo-tour-on, posto pelo hook): o ativo grande no centro, vizinhos menores e apagados. */
+.mo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: mo-step; }
+.mo-steps li { position: relative; padding: 0 0 14px 64px; counter-increment: mo-step; color: var(--mo-fg); }
+.mo-steps li::before {
+  content: counter(mo-step, decimal-leading-zero); position: absolute; left: 0; top: 2px;
+  font-weight: 600; color: var(--mo-accent);
+}
+.mo-steps li b { display: block; font-weight: 600; }
+.mo-steps li span { display: block; color: var(--mo-muted); }
+.mo-bar { position: absolute; left: 64px; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--mo-fg) 12%, transparent); overflow: hidden; display: none; }
+.mo-bar::after { content: ''; position: absolute; inset: 0; background: var(--mo-accent); transform-origin: 0 50%; transform: scaleX(0); }
+.mo-track { position: relative; display: flex; gap: 28px; justify-content: center; align-items: center; counter-reset: mo-ph; }
+/* parado: os N celulares dividem a largura da faixa (cabem no PDF); ligado: cada um com --mo-ph-w */
+.mo-ph { position: relative; flex: 1 1 0; min-width: 0; max-width: var(--mo-ph-w, 300px); padding-bottom: 48px; counter-increment: mo-ph; }
+.mo-ph::after {
+  content: counter(mo-ph); position: absolute; left: 50%; bottom: 0; translate: -50% 0;
+  font-weight: 600; color: var(--mo-accent);
+}
+.mo-tour-on .mo-steps li { opacity: .45; transition: opacity .5s; cursor: pointer; }
+.mo-tour-on .mo-steps li.on { opacity: 1; }
+.mo-tour-on .mo-steps li.on .mo-bar { display: block; }
+.mo-tour-on .mo-steps li.on .mo-bar::after { animation: mo-bar var(--hold, 3400ms) linear forwards; }
+@keyframes mo-bar { to { transform: scaleX(1); } }
+.mo-tour-on .mo-track { display: block; overflow: hidden; }
+.mo-tour-on .mo-ph {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--mo-ph-w, 300px); max-width: none; padding-bottom: 0;
+  transition: transform .9s cubic-bezier(.32, .72, 0, 1), opacity .9s, filter .9s;
+  transform: scale(.6); opacity: 0; pointer-events: none;
+}
+.mo-tour-on .mo-ph::after { display: none; }
+.mo-tour-on .mo-ph[data-pos="0"] { transform: none; opacity: 1; z-index: 5; }
+.mo-tour-on .mo-ph[data-pos="-1"] { transform: translateX(calc(-1 * var(--mo-gap, 340px))) scale(.74); opacity: .42; z-index: 3; filter: saturate(.5); }
+.mo-tour-on .mo-ph[data-pos="1"] { transform: translateX(var(--mo-gap, 340px)) scale(.74); opacity: .42; z-index: 3; filter: saturate(.5); }
+.mo-tour-on .mo-ph[data-pos="-2"] { transform: translateX(calc(-1.65 * var(--mo-gap, 340px))) scale(.6); }
+.mo-tour-on .mo-ph[data-pos="2"] { transform: translateX(calc(1.65 * var(--mo-gap, 340px))) scale(.6); }
+/* o toque só anima no celular ativo do tour */
+.mo-tour-on .mo-ph:not([data-pos="0"]) .mo-hand, .mo-tour-on .mo-ph:not([data-pos="0"]) .mo-rip { animation: none; opacity: 0; }
+
+/* ---------- C3. Divisor de capítulo ----------
+   <section class="slide mo-dv">                   fundo = --mo-accent, texto = --mo-ink
+     <p class="mo-dv-kicker">Capítulo 02</p>
+     <h2 class="mo-dv-title">Como<br>funciona<br>na prática</h2>   até ~13 caracteres por linha a 138px
+     <p class="mo-dv-note">uma frase curta</p>
+     <img class="mo-dv-art" src="{ARTE}" alt="">   opcional: asset com alfa sangrando pela borda
+     <div class="mo-dv-tick" aria-hidden="true"><span>FRASE · FRASE · FRASE · FRASE · </span></div>
+   </section>
+   .mo-dv.mo-dv-dark: polaridade invertida (fundo do slide, título no destaque). */
+.slide.mo-dv { --slide-bg: var(--mo-accent); background: var(--mo-accent); color: var(--mo-ink); }
+.slide.mo-dv.mo-dv-dark { --slide-bg: var(--mo-ink); background: var(--mo-ink); color: var(--mo-accent); }
+.mo-dv-kicker { position: absolute; left: 120px; top: 150px; margin: 0; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.mo-dv-title { position: absolute; left: 120px; top: 230px; margin: 0; font-size: 138px; line-height: .96; padding-bottom: .14em; letter-spacing: -.03em; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+.mo-dv-note { position: absolute; left: 120px; top: 760px; margin: 0; max-width: 760px; font-size: 32px; line-height: 1.3; opacity: .8; }
+.mo-dv-art { position: absolute; right: -80px; top: 50%; translate: 0 -50%; width: 760px; max-width: none; max-height: none; }
+.mo-dv-tick { position: absolute; left: 0; right: 0; bottom: 60px; overflow: hidden; white-space: nowrap; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; opacity: .32; }
+.mo-dv-tick span { display: inline-block; width: max-content; }
+@keyframes mo-dv-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-16px) rotate(2.5deg); } }
+@keyframes mo-dv-tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .mo-dv-art { animation: mo-dv-float 9s ease-in-out infinite; }
+  .slide.active .mo-dv-tick span { animation: mo-dv-tick 40s linear infinite; }
+}
+
+@media print {
+  .mo-hand { filter: none; }
+  .mo-tgt { box-shadow: none; }
+}

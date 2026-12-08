@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apthtml-brand" content="uau-caixa">
+<title>Título do deck | Wibx × Uau Caixa</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap">
+<style>
+%%STAGE_CSS%%
+
+/* ===========================================
+   TOKENS: Manual da Marca (wibx-brand/references/manual.md). Só HEX do manual; qa_static.py confere.
+   =========================================== */
+:root {
+  --green: #22ff7b; --green-l: #9fffc6; --green-d: #0ec95a;
+  --black: #070707; --black-l: #141414;
+  --white: #ffffff; --white-l: #f4f4f4; --white-d: #cccccc;
+  --stage-bg: #000000; --slide-bg: var(--black);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Uau Caixa (brands/uau-caixa/manual.md): só no que é da Uau (logo, case, barras, nó do parceiro) */
+  --uau: #0033ff; --uau-d: #001364; --uau-app: #251eec; --uau-coral: #f95858; --uau-cyan: #35e0fc; --uau-mute: #bacad8;
+}
+body { font-family: 'Clash Display', sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+/* pre/code/kbd/samp herdam monospace do navegador: o manual tem família única (lições D4) */
+pre, code, kbd, samp { font-family: 'Clash Display', sans-serif; }
+
+%%UAU_CSS%%
+
+/* Atmosfera do manual: brilho verde difuso vindo de um canto */
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(1100px 760px at 100% 100%, rgba(14, 201, 90, 0.22), transparent 70%); }
+.slide.glow-tl::before { background: radial-gradient(1100px 760px at 0% 0%, rgba(14, 201, 90, 0.22), transparent 70%); }
+
+/* Tipografia (escala do manual no palco 1920) */
+.eyebrow { font-weight: 500; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green);
+  display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ''; width: 4px; height: 26px; background: var(--green); border-radius: 2px; }
+h1 { font-weight: 600; font-size: 156px; line-height: 0.91; letter-spacing: -0.03em; margin: 0; }
+h2 { font-weight: 600; font-size: 88px; line-height: 0.95; letter-spacing: -0.025em; margin: 0; }
+.lead { font-weight: 400; font-size: 34px; line-height: 1.25; color: var(--white-d); margin: 0; max-width: 1000px; }
+.accent { color: var(--green); }
+
+/* Moldura comum do slide */
+.head { position: absolute; left: 128px; right: 128px; top: 112px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; align-items: center; gap: 24px;
+  font-size: 18px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-d); }
+.foot .sym { width: 30px; height: 30px; }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--white); }
+
+/* Capa */
+.cover .logo { position: absolute; left: 128px; top: 112px; width: 360px; }
+.cover .title { position: absolute; left: 128px; bottom: 190px; max-width: 1500px; display: grid; gap: 36px; }
+
+/* Abertura de seção: número gigante + título no canto inferior esquerdo, apoio no quadrante superior direito */
+.section .num { position: absolute; left: 128px; bottom: 170px; font-size: 360px; font-weight: 600; line-height: 0.8;
+  letter-spacing: -0.05em; color: var(--green); }
+.section .title { position: absolute; left: 128px; bottom: 150px; transform: translateY(-330px); }
+.section .aside { position: absolute; right: 128px; top: 150px; width: 640px; }
+
+/* Bento de números: cards de raio grande, sem borda, sem sombra (manual) */
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: var(--black-l); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 380px; }
+.card.hero { background: linear-gradient(90deg, #22ff7b 10%, #9fffc6 90%); color: var(--black); }
+.card .stat { font-size: 132px; font-weight: 600; line-height: 0.9; letter-spacing: -0.04em; }
+.card .unit { font-size: 48px; font-weight: 500; }
+.card .desc { font-size: 24px; line-height: 1.3; color: var(--white-d); }
+.card.hero .desc { color: var(--black); }
+
+/* Diagrama */
+.dg { position: absolute; left: 128px; right: 128px; top: 330px; height: 560px; width: auto; }
+.dg text { font-family: 'Clash Display', sans-serif; fill: var(--white); }
+.dg .t-node { font-size: 26px; font-weight: 500; }
+.dg .t-sub { font-size: 16px; font-weight: 500; letter-spacing: 0.14em; fill: var(--white-d); }
+
+/* CTA / fechamento: link com sublinhado verde + seta (manual) */
+.cta { position: absolute; left: 128px; bottom: 190px; display: grid; gap: 40px; }
+.link { font-size: 35px; font-weight: 500; color: var(--white); text-decoration: underline; text-decoration-color: var(--green);
+  text-underline-offset: 10px; text-decoration-thickness: 3px; }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 0.14em; color: var(--white-d); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(7, 7, 7, 0.6); color: var(--white); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--green); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--green); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--green); color: var(--black); font: 500 14px 'Clash Display', sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(34, 255, 123, 0.6); outline-offset: 6px; }
+
+/* Wibx x Uau Caixa: posições do starter */
+h1 { padding-bottom: 0.08em; }  /* entrelinha 0.91 corta a descendente no QA de navegador */
+.top { position: absolute; left: 128px; right: 128px; top: 72px; display: flex; align-items: center; justify-content: space-between; }
+.top .sec { font-size: 16px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--white-d); }
+.cover .uau-lockup { position: absolute; left: 128px; top: 112px; }
+.cover .uau-bar:nth-child(1) { right: 120px; top: -60px; } .cover .uau-bar:nth-child(2) { right: -110px; top: 150px; }
+.kv-logo { position: absolute; left: 128px; top: 200px; width: 420px; color: var(--white); }
+.kv-logo svg { width: 100%; height: auto; display: block; }
+.kv-zig { position: absolute; right: 60px; top: 130px; width: 760px; height: 840px; }
+.kv-text { position: absolute; left: 128px; top: 400px; width: 900px; display: grid; gap: 30px; }
+.kv-text h2 { font-size: 84px; line-height: 0.98; letter-spacing: -0.01em; }
+.kv-kpis { position: absolute; left: 128px; bottom: 150px; display: grid; grid-template-columns: repeat(3, 300px); gap: 24px; }
+.kv-src { position: absolute; left: 128px; bottom: 112px; }
+.uau-kv .foot { color: var(--white); }
+.passo .uau-bar:nth-child(1) { right: 40px; top: 120px; } .passo .uau-bar:nth-child(2) { right: -190px; top: 330px; }
+.dg-uau { position: absolute; left: 128px; right: 128px; top: 360px; height: 520px; width: auto; }
+.dg-uau text { font-family: 'Clash Display', sans-serif; fill: var(--white); }
+.dg-uau .t-node { font-size: 28px; font-weight: 500; }
+.dg-uau .t-sub { font-size: 15px; font-weight: 500; letter-spacing: 0.14em; fill: var(--white-d); }
+.dg-uau .t-uau { font-family: 'Caixa Text', 'Fira Sans', sans-serif; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa co-branded: chrome Wibx, lockup Wibx x Uau, barras diagonais da Uau -->
+  <section class="slide cover glow-tl">
+    <div class="uau-bars" aria-hidden="true" data-qa-ignore><i class="uau-bar"></i><i class="uau-bar b2"></i></div>
+    <div class="uau-lockup"><span class="w">%%LOGO%%</span><span class="x">×</span><span class="u">%%UAU_LOGO%%</span></div>
+    <div class="title">
+      <div class="eyebrow" data-r>Wibx × Uau Caixa</div>
+      <h1 data-r>Uma frase que <span class="accent">prende</span> a sala</h1>
+      <p class="lead" data-r>Subtítulo curto com o que a parceria entrega.</p>
+    </div>
+  </section>
+
+  <!-- 02 Slide da Uau (case): fundo azul da Uau, topo e rodapé Wibx -->
+  <section class="slide uau-kv">
+    <div class="top"><span class="w" style="width:160px">%%LOGO%%</span><span class="sec">Case</span></div>
+    <div class="kv-zig">%%UAU_ZIGZAG%%</div>
+    <div class="kv-logo" data-r>%%UAU_LOGO%%</div>
+    <div class="kv-text">
+      <h2 class="uau-d" data-r>Título do case em uma linha forte</h2>
+      <p class="uau-impact" data-r>Frase de impacto com o <strong>número que importa</strong>.</p>
+    </div>
+    <div class="kv-kpis">
+      <div class="uau-kpi" data-r><b data-count="12">12</b><span>Métrica de apoio</span></div>
+      <div class="uau-kpi" data-r><b data-count="340">340</b><span>Métrica de apoio</span></div>
+      <div class="uau-kpi" data-r><b data-count="98">98</b><span>Métrica de apoio</span></div>
+    </div>
+    <p class="uau-note kv-src" data-r>Valores meramente ilustrativos. Fonte e período do dado aqui.</p>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Case</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Passo de jornada: chrome Wibx, lockup, barras da Uau -->
+  <section class="slide passo">
+    <div class="uau-bars" aria-hidden="true" data-qa-ignore><i class="uau-bar"></i><i class="uau-bar b2"></i></div>
+    <div class="top"><div class="uau-lockup"><span class="w">%%LOGO%%</span><span class="x">×</span><span class="u">%%UAU_LOGO%%</span></div><span class="sec">Jornada</span></div>
+    <div class="head" style="top:300px; right:900px">
+      <div class="eyebrow" data-r>Passo 1 · Home</div>
+      <h2 data-r style="margin-top:28px">O que o usuário <span class="accent">vê primeiro</span></h2>
+      <p class="lead" data-r style="margin-top:36px">Uma frase sobre a tela; a tela do app entra pelo parts.py do projeto.</p>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Jornada</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Diagrama: verde = Wibx, azul = Uau; nunca as duas cores no mesmo nó -->
+  <section class="slide" data-step="0.4">
+    <div class="top"><div class="uau-lockup"><span class="w">%%LOGO%%</span><span class="x">×</span><span class="u">%%UAU_LOGO%%</span></div><span class="sec">Integração</span></div>
+    <div class="head" style="top:180px">
+      <div class="eyebrow" data-r>Como funciona</div>
+    </div>
+    <svg class="dg-uau" viewBox="0 0 1664 520" role="img" aria-labelledby="ux-title ux-desc">
+      <title id="ux-title">Integração entre Wibx e Uau Caixa</title>
+      <desc id="ux-desc">O suporte Wibx, em verde, e o suporte do programa Uau, em azul, se ligam por uma integração Wibx.</desc>
+      <defs>
+        <marker id="ux-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cccccc"/></marker>
+      </defs>
+      <g class="pop" data-seq="0"><rect x="0" y="180" width="440" height="160" rx="24" fill="rgba(34,255,123,0.12)" stroke="#22ff7b" stroke-width="2"/>
+        <text x="220" y="256" text-anchor="middle" class="t-node" style="fill:#22ff7b">Suporte Wibx</text><text x="220" y="292" text-anchor="middle" class="t-sub">WIBX</text></g>
+      <path class="draw" data-seq="1" data-packet d="M 448 260 L 604 260" stroke="#cccccc" stroke-width="2" fill="none" marker-end="url(#ux-ar)"/>
+      <g class="pop" data-seq="1"><rect x="612" y="180" width="440" height="160" rx="24" fill="#141414" stroke="#22ff7b" stroke-width="1.5"/>
+        <text x="832" y="256" text-anchor="middle" class="t-node">Integração</text><text x="832" y="292" text-anchor="middle" class="t-sub">WIBX</text></g>
+      <path class="draw" data-seq="2" data-packet d="M 1060 260 L 1216 260" stroke="#cccccc" stroke-width="2" fill="none" marker-end="url(#ux-ar)"/>
+      <g class="pop" data-seq="2"><rect x="1224" y="180" width="440" height="160" rx="24" fill="#001364" stroke="#0033ff" stroke-width="2"/>
+        <text x="1444" y="256" text-anchor="middle" class="t-node t-uau">Suporte do programa</text><text x="1444" y="292" text-anchor="middle" class="t-sub">UAU CAIXA</text></g>
+    </svg>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Integração</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 05 Fechamento -->
+  <section class="slide">
+    <div class="cta">
+      <div class="eyebrow" data-r>Próximo passo</div>
+      <h1 data-r>Uma decisão, <span class="accent">um dono</span>, uma data</h1>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Wibx × Uau Caixa</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 05</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>

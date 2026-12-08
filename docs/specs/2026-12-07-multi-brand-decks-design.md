@@ -28,6 +28,9 @@ Reverte a decisão "Multi-marca fica fora" do plano
 - Quatro cópias do controller ou do QA.
 - Deck de uma marca com cor ou fonte de outra passar no QA.
 - Copiar cor, fonte, texto ou logo do Wibx Creative. Dele vêm só layout, ritmo e movimento.
+  Exceção (decisão do Caio, 2026-12-08): BoostZone e Uau Caixa, cujos decks no Wibx Creative são a
+  fonte da identidade. Mesmo assim, telas, fotos, textos e números das propostas não entram (repo público),
+  nem as fontes proprietárias da Caixa.
 
 ## Abordagens
 
@@ -57,8 +60,10 @@ skills/wibx-presentations/brands/
   saber a paleta (D1), e o `qa_browser.js` lê a meta para saber a fonte (D4).
 - O estilo `organico` só vale para `wibx` e `maestro`. Fora disso, o build falha com uma mensagem clara.
 - O `brand_gallery.py` ganha `--brand`, e o mapa de cor dos diagramas sai do `brand.json`.
-- Wibx Creative: as receitas entram em `references/receitas-comerciais.md` e como slides de exemplo,
-  só depois que a conta do Caio for liberada (hoje está com 0 decks). Até lá, esta parte fica pendente.
+- Wibx Creative: feito em 2026-12-08, com 26 decks analisados (plano: `docs/plans/2026-12-08-creative-deck-recipes.md`).
+  As receitas estão em `references/receitas-comerciais.md` e os componentes de movimento em
+  `templates/motion/` (exemplo em `examples/`). Saíram também os pacotes `brands/boostzone/` e
+  `brands/uau-caixa/`, o merge seletivo do creativecode V5 (só a parte de deck) e o diagram-design `0eeda75`.
 
 ## Verificação
 
