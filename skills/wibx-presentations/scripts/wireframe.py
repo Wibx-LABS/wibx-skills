@@ -5,7 +5,7 @@ Uso:
   python3 wireframe.py --shape coin|globe|phone|card  -o objeto.svg [--json objeto.json]
   python3 wireframe.py modelo.obj|.stl|.glb           -o objeto.svg [--json objeto.json]
   opções: --yaw 28 --pitch 22 (graus) · --angle 25 (dobra mínima) · --wire (todas as arestas de polígono)
-          --size 800 · --stroke 1.4 · --title "Moeda Wibx"
+          --size 800 · --stroke 1.4 · --title "Moeda Wibx" · --simplify 150 (modelo pesado)
   python3 wireframe.py --selftest
 
 O desenho é o de um desenhista: contorno, dobras acima de --angle e silhueta; face de trás não aparece
@@ -21,6 +21,7 @@ import argparse
 import base64
 import json
 import math
+import re
 import struct
 import sys
 from pathlib import Path
@@ -226,15 +227,19 @@ def orient(vs, faces):
     return faces
 
 
-def prepare(vs, fs, angle, wire, swap_yz=False):
-    """Solda, centra, normaliza e marca as arestas fixas (borda e dobra)."""
+def prepare(vs, fs, angle, wire, swap_yz=False, simplify=0):
+    """Solda, centra, normaliza e marca as arestas fixas (borda e dobra).
+
+    simplify=N junta os vértices numa grade de N células por eixo (agrupamento de vértices):
+    modelo pesado cai para poucas mil faces, ao custo de detalhe menor que 1/N do objeto.
+    """
     if swap_yz:
         vs = [(x, z, -y) for x, y, z in vs]
     lo = [min(v[i] for v in vs) for i in range(3)]
     hi = [max(v[i] for v in vs) for i in range(3)]
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]
     s = max(hi[i] - lo[i] for i in range(3)) or 1
-    grid = 1e-4
+    grid = 1.0 / simplify if simplify else 1e-4
     key, out, remap = {}, [], []
     for v in vs:
         p = tuple((v[i] - c[i]) / s for i in range(3))
@@ -242,12 +247,13 @@ def prepare(vs, fs, angle, wire, swap_yz=False):
         if k not in key:
             key[k] = len(out); out.append((p[0], -p[1], p[2]))  # y para baixo (tela)
         remap.append(key[k])
-    faces = []
+    faces, seen = [], set()
     for f in fs:
         g = [remap[i] for i in f]
         g = [v for n, v in enumerate(g) if v != g[n - 1]] if len(g) > 1 else g
-        if len(set(g)) >= 3:
-            faces.append(g)
+        k = frozenset(g)
+        if len(k) >= 3 and len(k) == len(g) and k not in seen:  # sem degenerada nem repetida (a grade cria as duas)
+            seen.add(k); faces.append(g)
     faces = orient(out, faces)
     norms = [normal([out[i] for i in f]) for f in faces]
     owner = {}
@@ -294,16 +300,20 @@ def render_svg(m, yaw, pitch, size, stroke, title, desc=None):
                 if fi >= 0:
                     per_face.setdefault(fi, []).append((a, b))
     order = sorted(range(len(m["f"])), key=lambda i: sum(R[j][2] for j in m["f"][i]) / len(m["f"][i]))
-    fmt = lambda p: f"{p[0]:.1f} {p[1]:.1f}"
-    body = []
+    fmt = lambda p: f"{p[0]:.0f} {p[1]:.0f}"
+    body, run = [], []  # faces seguidas sem aresta viram um só preenchimento (mesma cor, ordem não importa)
     for i in order:
         if m["closed"] and not front[i]:
             continue
-        d = "M" + "L".join(fmt(P[j]) for j in m["f"][i]) + "Z"
-        e = "".join(f"M{fmt(P[a])}L{fmt(P[b])}" for a, b in per_face.get(i, []))
-        body.append(f'<path class="wf-f" d="{d}"/>' + (f'<path class="wf-e" d="{e}"/>' if e else ""))
-    import re as _re, unicodedata as _ud
-    slug = _re.sub(r"[^a-z0-9]+", "-", _ud.normalize("NFD", title.lower()).encode("ascii", "ignore").decode()).strip("-") or "obj"
+        run.append("M" + "L".join(fmt(P[j]) for j in m["f"][i]) + "Z")
+        e = per_face.get(i)
+        if e:
+            body.append(f'<path class="wf-f" d="{"".join(run)}"/><path class="wf-e" d="' + "".join(f"M{fmt(P[a])}L{fmt(P[b])}" for a, b in e) + '"/>')
+            run = []
+    if run:
+        body.append(f'<path class="wf-f" d="{"".join(run)}"/>')
+    import unicodedata as _ud
+    slug = re.sub(r"[^a-z0-9]+", "-", _ud.normalize("NFD", title.lower()).encode("ascii", "ignore").decode()).strip("-") or "obj"
     desc = desc or f"Wireframe de {title.lower()}, em traço da cor da marca."
     return (f'<svg class="wf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" role="img" '
             f'aria-labelledby="wf-{slug}-t wf-{slug}-d"><title id="wf-{slug}-t">{title}</title><desc id="wf-{slug}-d">{desc}</desc>'
@@ -337,7 +347,7 @@ def selftest():
     if not m["closed"]:
         fails.append("cubo devia ser fechado")
     svg = render_svg(m, 30, 20, 400, 1.4, "cubo")
-    vis = svg.count('class="wf-f"')
+    vis = sum(d.count("Z") for d in re.findall(r'class="wf-f" d="([^"]*)"', svg))
     if vis != 6:  # 3 faces de quadrado visíveis, 2 triângulos cada
         fails.append(f"cubo visto de quina: esperado 6 triângulos visíveis, veio {vis}")
     for name in ("coin", "globe", "phone", "card"):
@@ -347,6 +357,10 @@ def selftest():
             fails.append(f"{name}: malha aberta")
         if "wf-e" not in render_svg(mm, 28, 22, 400, 1.4, name):
             fails.append(f"{name}: sem aresta")
+    (gv0, gf0), _ = shape("globe")
+    full, simp = prepare(gv0, gf0, 25, True), prepare(gv0, gf0, 25, True, simplify=8)
+    if not len(simp["f"]) < len(full["f"]):
+        fails.append(f"--simplify 8 no globo: esperado menos faces, veio {len(simp['f'])} de {len(full['f'])}")
     obj = "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
     mo = prepare(*read_obj(obj), 25, False)
     if mo["closed"] or len(mo["e"]) != 3:
@@ -382,6 +396,7 @@ def main():
     ap.add_argument("--stroke", type=float, default=1.4)
     ap.add_argument("--title")
     ap.add_argument("--desc", help="descrição para leitor de tela (A4)")
+    ap.add_argument("--simplify", type=int, default=0, metavar="N", help="junta vértices numa grade N×N×N (modelo pesado: 100 a 200)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -389,7 +404,9 @@ def main():
     if not (a.model or a.shape) or not (a.out or a.json):
         ap.error("informe um modelo ou --shape, e -o e/ou --json")
     vs, fs, wire, name = load(a)
-    m = prepare(vs, fs, a.angle, wire, a.z_up)
+    m = prepare(vs, fs, a.angle, wire, a.z_up, a.simplify)
+    if len(m['f']) > 20000:
+        print(f"aviso: {len(m['f'])} faces; o SVG fica pesado. Use --simplify 150 (ou menor) ou um modelo low-poly.", file=sys.stderr)
     if a.out:
         svg = render_svg(m, a.yaw, a.pitch, a.size, a.stroke, a.title or name, a.desc)
         Path(a.out).write_text(svg)
