@@ -199,6 +199,8 @@ def selftest() -> int:
         # D1 por marca: o verde Wibx passa sem meta e falha num deck Music Lovers
         ("D1 wibx", page(".a{color:#22ff7b}"), "[D1]", False),
         ("D1 music-lovers", '<meta name="apthtml-brand" content="music-lovers">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta Music Lovers", True),
+        ("D1 bora", '<meta name="apthtml-brand" content="bora">' + page(".a{color:#22ff7b}"), "[D1]", True),
+        ("D1 bora lima", '<meta name="apthtml-brand" content="bora">' + page(".a{color:#d7ff1f}"), "[D1]", False),
         ("D1 boostzone verde Wibx", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#22ff7b}"), "[D1] cor fora da paleta BoostZone", True),
         ("D1 boostzone verde", '<meta name="apthtml-brand" content="boostzone">' + page(".a{color:#4af82c}"), "[D1]", False),
         ("D1 uau-caixa laranja ML", '<meta name="apthtml-brand" content="uau-caixa">' + page(".a{color:#ff6e00}"), "[D1] cor fora da paleta Wibx × Uau Caixa", True),
