@@ -63,7 +63,7 @@ python3 scripts/wireframe.py --shape phone --title "Celular" -o templates/wibx-o
 python3 scripts/wireframe.py modelo.glb --title "Tênis" -o tenis.svg --json tenis.json   # também OBJ e STL (--z-up para STL de CAD)
 ```
 
-Formas prontas: `coin`, `globe`, `phone`, `card`. Para outro objeto, use um modelo CC0 (Poly Haven, Kenney, Quaternius) e registre a fonte e a licença ao lado do arquivo. Receita completa e regras: lições C6. Arquivo gerado no projeto vira parte do projeto (`parts.py`); na pasta `wire/` daqui, vira `%%WO_WIRE_<NOME>%%` para todos os decks.
+Modelo pesado: `--simplify 150` (o script avisa acima de 20 mil faces). Formas prontas: `coin`, `globe`, `phone`, `card`. Para outro objeto, use um modelo CC0 (Poly Haven, Kenney, Quaternius) e registre a fonte e a licença ao lado do arquivo. Receita completa e regras: lições C6. Arquivo gerado no projeto vira parte do projeto (`parts.py`); na pasta `wire/` daqui, vira `%%WO_WIRE_<NOME>%%` para todos os decks.
 
 ## Exemplo
 
