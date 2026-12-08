@@ -306,7 +306,7 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Por quê:** `backdrop-filter`, `box-shadow` com blur e `filter: drop-shadow` viram grupos de transparência que o Quartz compõe errado.
 - **Regra:** no `@media print`, desligar `backdrop-filter`, `filter` de sombra e `box-shadow` com blur (trocar por cor sólida da paleta); `@page { size: 1920px 1080px; margin: 0 }` e `print-color-adjust: exact`. Exportar com `--force-prefers-reduced-motion --virtual-time-budget=15000` e caminho ABSOLUTO em `--print-to-pdf=` (relativo falha em silêncio).
 - **Verificar:** renderizar cada página com o motor do Mac (`pdfseparate` + `sips -s format png`) e olhar a folha de contato; ler o pixel do fundo ao lado dos aparelhos.
-- **Título com gradiente (Wibx Leadership, 13/10/2026):** `background-clip: text` com `linear-gradient` saiu como um bloco verde sólido cobrindo metade do texto no Preview (Quartz); no Chrome e no poppler estava certo. No `@media print`, todo texto com `background-clip: text` volta para cor sólida da paleta (`background: none; color: <primária>`). Confira na folha de contato do `scripts/export_pdf.sh` (motor do Preview), não só no screenshot do Chrome.
+- **Título com gradiente (Wibx Leadership, 13/10/2026):** `background-clip: text` com `linear-gradient` saiu como um bloco verde sólido cobrindo metade do texto no Preview (Quartz); no Chrome e no poppler estava certo. No `@media print`, todo texto com `background-clip: text` volta para cor sólida da paleta (`background: none; color: <primária>`). Confira na folha de contato do `scripts/export_pdf.sh` (motor do Preview), não só no screenshot do Chrome. Reproduzido de novo em dez/2026: o "Obrigado." de 200px dos decks do Wibx Creative vira bloco verde no Quartz (`sips`) e sai certo no poppler; o título de 104px do report saiu certo nos dois. Depende do caso, então a regra vale para todo texto com degradê. `qa_static.py` acusa E17 quando o seletor com `background-clip: text` não aparece num `@media print`.
 
 ### E18. Trocar a fonte de um deck pronto (larguras diferentes)
 - **Aconteceu:** usuário trocou Bebas Neue/Roboto por LTC Octic Gothic (títulos, ~1,9x mais larga) e Menlo (texto, mono, ~1,3x mais larga) com o deck já diagramado.
@@ -347,7 +347,7 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 - **Aconteceu:** o deck pede `data-hook="tour"` (ou `viz`, `duel`) e o JS do componente não foi incluído. O slide entra sem animação e sem erro visível.
 - **Regra:** cada `data-hook` usado tem `window.deckHooks.<nome>` no arquivo final (`%%MOTION_JS%%`, `%%VIZ_JS%%`, `duel-hook.js` ou hook próprio).
 - **Verificar:** `qa_static.py` acusa E24 (aceita hook definido por atribuição e por objeto literal).
-- **Ordem (Elo Direto, out/2026):** o controller lê `window.deckHooks` ao ativar cada slide. Hook registrado em script carregado DEPOIS do controller não roda no slide inicial (o aberto por `#N` fica sem animação). Os scripts dos componentes (`%%MOTION_JS%%`, `%%VIZ_JS%%`, hook próprio) vão num `<script>` ANTES do `%%CONTROLLER_JS%%`, como dizem os READMEs de `templates/motion/` e `templates/viz/`. O `qa_static.py` ainda não confere a ordem: abra `deck.html#N` do slide com hook e veja a animação rodar.
+- **Ordem (Elo Direto, out/2026):** o controller lê `window.deckHooks` ao ativar cada slide. Hook registrado em script carregado DEPOIS do controller não roda no slide inicial (o aberto por `#N` fica sem animação). Os scripts dos componentes (`%%MOTION_JS%%`, `%%VIZ_JS%%`, hook próprio) vão num `<script>` ANTES do `%%CONTROLLER_JS%%`, como dizem os READMEs de `templates/motion/` e `templates/viz/`. O `qa_static.py` não confere a ordem (decidido em dez/2026: o erro aparece na hora, ao abrir o slide): abra `deck.html#N` do slide com hook e veja a animação rodar.
 
 ### E25. Textos de outros slides aparecendo no lugar errado (modo edição) (Elo Direto, out/2026)
 - **Aconteceu:** depois de refazer a tela de riscos, o usuário viu textos de outros slides dentro dos cartões, que estouraram até o rodapé.
@@ -363,7 +363,7 @@ Cada item: o que aconteceu, por que, a regra, e como verificar. Leia antes da Fa
 ### E27. `mask` de SVG some no Preview do Mac (Wibx × Fiserv, 25/10/2026)
 - **Aconteceu:** num painel com campo de pontos, um `<mask>` com degradê esmaecia os pontos atrás do texto. No Chrome ficou certo, mas no PDF aberto no Preview (Quartz) a máscara foi ignorada e os pontos apareceram por baixo do número. No mesmo slide, uma bolinha com `box-shadow` desfocado virou um quadrado verde.
 - **Regra:** para esconder decoração atrás de texto, use uma camada HTML com degradê opaco da cor de fundo (atrás do texto, acima do SVG), não `mask`/`clipPath` com degradê. No `@media print`, tire o `box-shadow` com desfoque de elementos pequenos (a E17 já cobre).
-- **Verificar:** folha de contato do `scripts/export_pdf.sh` na página do slide.
+- **Verificar:** `qa_static.py` acusa E27 quando um `<mask>` tem degradê (`Gradient` ou `url(#`). Depois, folha de contato do `scripts/export_pdf.sh` na página do slide.
 
 ### E28. Links clicáveis no PDF
 - **Regra:** `<a href target="_blank">` reais (não `onclick`) sobrevivem ao `--print-to-pdf` como anotações /URI. Conferir com `re.findall(rb'/URI \((https?://[^)]+)\)', pdf_bytes)` no PDF gerado pelo `scripts/export_pdf.sh`.

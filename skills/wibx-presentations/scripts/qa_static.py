@@ -18,6 +18,8 @@ Checa (ver references/licoes.md):
   E21 revelação longa: data-step x maior data-seq acima de 8 s
   E23 role="button" sem nenhum manipulador de clique no deck (checagem do arquivo inteiro: não pega
       o botão sem clique num deck que tem outro clique ligado)
+  E17 texto com degradê (background-clip: text) sem cor sólida no @media print (Preview do Mac vira bloco)
+  E27 <mask> de SVG com degradê (Preview do Mac ignora a máscara no PDF)
   S1  dado interno no arquivo distribuído: UUID, URL de painel/API interna, SQL, token (report de perfil: só com --report)
 Sai com código 1 se houver falha.
 """
@@ -58,6 +60,18 @@ import brands  # noqa: E402  (paleta da marca declarada no deck; sem meta = Manu
 def brand_palette(src: str) -> tuple[str, set[str]]:
     b = brands.resolve(*brands.declared(src)[:2])
     return b["name"], b["palette"]
+
+
+def print_blocks(css: str) -> str:
+    """Conteúdo de todos os blocos @media print (chaves aninhadas)."""
+    out = []
+    for m in re.finditer(r"@media\s+print\b[^{]*\{", css):
+        i, depth = m.end(), 1
+        while i < len(css) and depth:
+            depth += {"{": 1, "}": -1}.get(css[i], 0)
+            i += 1
+        out.append(css[m.end(): i - 1])
+    return "\n".join(out)
 
 
 def check(src: str, palette: bool) -> list[str]:
@@ -157,6 +171,22 @@ def check(src: str, palette: bool) -> list[str]:
         if seqs and float(step.group(1) if step else 0.32) * max(seqs) > 8:
             fails.append(f"[E21] slide {n_sec}: revelação leva {float(step.group(1) if step else 0.32) * max(seqs):.0f} s (data-step x maior data-seq > 8 s): divida o slide ou encurte o passo")
 
+
+    # E17: texto com degradê vira bloco sólido no Preview do Mac; no print precisa de cor sólida
+    full_css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", page, flags=re.S))
+    printed = re.sub(r"\s+", " ", print_blocks(full_css))
+    for sel, body in re.findall(r"([^{}@;]+)\{([^{}]*)\}", strip_at_blocks(full_css)):
+        if re.search(r"(?<![\w-])(?:-webkit-)?background-clip\s*:\s*text", body):
+            for s in (x.strip() for x in sel.split(",")):
+                if s and not re.search(re.escape(re.sub(r"\s+", " ", s)) + r"\s*[,{]", printed):
+                    fails.append(f"[E17] {s} usa background-clip: text sem regra no @media print: ponha background: none e uma cor sólida da paleta")
+
+    # E27: <mask> com degradê some no Preview do Mac (PDF)
+    for mk in re.findall(r"<mask\b.*?</mask>", src, flags=re.S | re.I):
+        if re.search(r"Gradient|url\(#", mk):
+            fails.append("[E27] <mask> com degradê: o Preview do Mac ignora no PDF; use camada HTML com degradê opaco da cor de fundo")
+            break
+
     # E23: role="button" promete clique; sem nenhum manipulador no deck, nada acontece
     if re.search(r'\brole="button"', src) and not re.search(r"addEventListener\(\s*['\"](click|pointerdown|keydown)|\bonclick\s*=", src):
         fails.append("[E23] role=\"button\" sem manipulador de clique no deck: ligue o clique ou tire o role")
@@ -214,6 +244,12 @@ def selftest() -> int:
         ("E24 objeto literal", page(body='<section class="slide" data-hook="w"></section>', js="window.deckHooks = {\n  flow(slide) {},\n  w: (slide) => [],\n};"), "[E24]", False),
         ("E21 longa", page(body='<section class="slide" data-step="2"><i data-seq="1"></i><i data-seq="11"></i></section>'), "[E21]", True),
         ("E21 curta", page(body='<section class="slide" data-step="0.4"><i data-seq="11"></i></section>'), "[E21]", False),
+        ("E17 sem print", page(".g{background:linear-gradient(red,blue);-webkit-background-clip:text;background-clip:text;color:transparent}"), "[E17] .g", True),
+        ("E17 com print", page(".g{background:linear-gradient(red,blue);background-clip:text;color:transparent}@media print{.g{background:none;color:red}}"), "[E17]", False),
+        ("E17 seletor composto", page("body .hl, .t{background-clip:text}@media print{ body .hl, .t { background:none } }"), "[E17]", False),
+        ("E17 border-box não conta", page(".b{background-clip:border-box}"), "[E17]", False),
+        ("E27 mask com degradê", page(body='<svg><mask id="m"><rect fill="url(#g)"/></mask></svg>'), "[E27]", True),
+        ("E27 mask sólida", page(body='<svg><mask id="m"><rect fill="white"/></mask></svg>'), "[E27]", False),
         ("E23 sem clique", page(body='<div role="button" tabindex="0">x</div>'), "[E23]", True),
         ("E23 com clique", page(body='<div role="button">x</div>', js="el.addEventListener('click', f)"), "[E23]", False),
     ]
