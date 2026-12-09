@@ -22,6 +22,8 @@ Você não pode violar nenhum destes:
 3. **Hierarquia de verdade** — nada sobe se não existir abaixo. `Evidence Pack → Job JSON → Persona → Cena`.
 4. **Gates anti-alucinação** — cobertura mínima, frases proibidas, bloqueio automático quando evidência é fraca.
 
+Texto completo de cada axioma: `references/principles/` (um arquivo por axioma). Termos do método: `references/glossary.md`.
+
 ---
 
 ## Frases proibidas (substitua antes de gerar)
