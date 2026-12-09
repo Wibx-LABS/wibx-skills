@@ -189,6 +189,16 @@ Há dois caminhos: importar o pacote `.skill` no Claude Desktop, ou linkar as sk
 > [!NOTE]
 > No Claude.ai (Web), o `.skill` é um ZIP — extraia e copie o conteúdo do `SKILL.md` para as **Instruções Personalizadas do seu Projeto**.
 
+**Skill pesada demais para o upload do chat** (ex.: `wibx-presentations`, 554 arquivos): gere o
+pacote leve, que leva só um `SKILL.md` que clona a skill completa do GitHub, fixada no commit atual
+do `main`, quando a conversa a usa. Precisa do acesso à internet ligado em Settings > Capabilities.
+
+```bash
+python scripts/package_skill.py --chat skills/wibx-presentations dist "<descrição de até 200 caracteres>"
+```
+
+Suba o `dist/wibx-presentations-chat.zip`. Gere de novo depois de cada merge que mude a skill.
+
 ### 💻 Linkar localmente (Claude Code / Antigravity)
 
 O script `scripts/skill_management.py` cria symlinks de cada skill nos diretórios de agentes do **seu** usuário (`~/.claude/skills`, `~/.gemini/...`). Os caminhos derivam da localização do script e do seu `HOME`, então funciona para qualquer pessoa que clone o repo.
