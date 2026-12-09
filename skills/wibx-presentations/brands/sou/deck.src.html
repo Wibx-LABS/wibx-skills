@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="apthtml-brand" content="sou">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título do deck | SOU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend:wght@300;400;500;600&display=swap">
+<style>
+%%STAGE_CSS%%
+%%VIZ_CSS%%
+
+/* ===========================================
+   TOKENS: SOU (brands/sou/manual.md). Só HEX do brand.json; qa_static.py confere.
+   Base azul acinzentado e preto quente; creme, amarelo alaranjado e ferrugem destacam (Apresentação SOU, CORE).
+   Título Space Grotesk, texto Lexend (as fontes da apresentação).
+   =========================================== */
+:root {
+  --cream: #ffe4bf; --sun: #ffbb54; --orange: #ffa726; --rust: #8b1d00; --sky: #7aa8aa;
+  --night: #0d0000; --text: #f3f3f3; --white: #ffffff;
+  --card: rgba(255, 228, 191, 0.06); --line: rgba(255, 228, 191, 0.16);
+  --packet: #ffbb54; --stage-bg: #0d0000; --slide-bg: var(--night);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --display: 'Space Grotesk', sans-serif; --body: 'Lexend', sans-serif;
+  /* Os três degradês da apresentação, só com as cores da paleta */
+  --g-warm: linear-gradient(90deg, #ffe4bf 0%, #ffbb54 38%, #8b1d00 82%, #0d0000 100%);
+  --g-cold: linear-gradient(90deg, #0d0000 0%, #7aa8aa 28%, #ffbb54 100%);
+  --g-mix: linear-gradient(90deg, #ffe4bf 0%, #ffbb54 14%, #8b1d00 46%, #0d0000 84%, #7aa8aa 100%);
+  /* componentes de dados (templates/viz) */
+  --viz-fg: #f3f3f3; --viz-muted: #7aa8aa; --viz-bg: #0d0000; --viz-card: rgba(255, 228, 191, 0.06); --viz-surface: rgba(255, 228, 191, 0.06);
+  --viz-line: rgba(255, 228, 191, 0.16); --viz-accent: #ffbb54; --viz-accent-2: #7aa8aa;
+  --viz-up: #ffbb54; --viz-down: #8b1d00; --viz-display: 'Space Grotesk', sans-serif; --viz-body: 'Lexend', sans-serif; --viz-radius: 28px;
+  --viz-1: #ffbb54; --viz-2: #7aa8aa; --viz-3: #ffe4bf; --viz-4: #8b1d00; --viz-5: #ffa726;
+}
+body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: var(--body); }
+
+/* Tipografia (títulos laranja como na apresentação; palavra-chave em destaque) */
+.kicker { font: 500 22px var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); }
+h1, h2 { font-family: var(--display); font-weight: 600; margin: 0; letter-spacing: -0.03em; }
+h1 { font-size: 132px; line-height: 1.04; padding-bottom: 0.12em; }  /* descendente do ç e do g no QA de navegador */
+h2 { font-size: 88px; line-height: 1.0; }
+.lead { font: 300 32px/1.45 var(--body); color: var(--text); margin: 0; max-width: 980px; }
+.sun { color: var(--sun); }
+.or { color: var(--orange); }
+
+/* Sol: disco com o degradê quente, o mesmo motivo do O do logo */
+.sol { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffe4bf 0%, #ffbb54 34%, #8b1d00 72%, rgba(13, 0, 0, 0) 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .sol { animation: sol-rise 2.4s var(--ease) both; }
+}
+@keyframes sol-rise { from { transform: translateY(140px) scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Moldura comum */
+.head { position: absolute; left: 128px; right: 128px; top: 112px; display: grid; gap: 26px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; display: flex; align-items: center; gap: 22px;
+  font: 500 18px var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
+.foot .sym { width: 40px; height: 27px; color: var(--sun); }
+.foot .sec { flex: 1; }
+.foot .pg { color: var(--text); }
+
+/* 01 Capa: sol nascendo atrás do horizonte, logo creme */
+.cover .sol { width: 1200px; height: 1200px; right: -260px; bottom: -640px; }
+.cover .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--g-warm); }
+.cover .logo { position: absolute; left: 128px; top: 112px; width: 360px; color: var(--cream); }
+.cover .by { position: absolute; left: 512px; top: 150px; font: 500 22px var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream); }
+.cover .title { position: absolute; left: 128px; top: 360px; width: 1120px; display: grid; gap: 40px; }
+
+/* 02 Conceito: Sou / Sol */
+.concept .pair { position: absolute; left: 128px; top: 300px; display: flex; align-items: baseline; gap: 56px;
+  font: 600 260px/1.25 var(--display); letter-spacing: -0.04em; }
+.concept .pair .eq { font-size: 120px; color: var(--sky); }
+.concept .lead { position: absolute; left: 128px; top: 660px; }
+
+/* 03 Assinatura: slide todo no degradê quente, texto preto quente */
+.sign { background: var(--g-warm); color: var(--night); }
+.sign .head { top: 300px; }
+.sign h2 { font-size: 120px; line-height: 1.08; max-width: 1300px; }
+.sign .kicker, .sign .foot, .sign .foot .pg { color: var(--night); }
+.sign .foot .sym { color: var(--night); }
+.sign .foot .pg { color: var(--cream); }  /* o degradê termina no preto quente */
+
+/* 04 Passos: anéis numerados (o anel do O do logo) ligados por linha */
+.steps { position: absolute; left: 128px; right: 128px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.step { display: grid; gap: 34px; align-content: start; }
+.step .ring { width: 150px; height: 150px; border-radius: 50%; box-shadow: inset 0 0 0 14px var(--sun);
+  display: grid; place-items: center; font: 600 64px/1 var(--display); color: var(--cream); }
+.step h3 { margin: 0; font: 600 40px/1.1 var(--display); color: var(--cream); }
+.step p { margin: 0; font: 300 26px/1.5 var(--body); }
+
+/* 05 Números: bento de cartões de raio grande; o destaque usa o degradê quente */
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: var(--card); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
+.card.hero { background: linear-gradient(135deg, #ffe4bf 0%, #ffbb54 55%, #ffa726 100%); color: var(--night); }  /* trecho claro do degradê quente: texto preto legível */
+.card .stat { font: 600 132px/1.1 var(--display); letter-spacing: -0.04em; }
+.card .unit { font: 500 48px var(--display); }
+.card .desc { font: 400 24px/1.35 var(--body); color: var(--sky); }
+.card.hero .desc { color: var(--night); }
+
+/* 06 Fechamento: faixa com o degradê frio e o sol pondo */
+.close .sol { width: 900px; height: 900px; left: 50%; margin-left: -450px; bottom: -560px; }
+.close .band { position: absolute; left: 128px; right: 128px; top: 112px; height: 18px; border-radius: 999px; background: var(--g-cold); }
+.close .cta { position: absolute; left: 128px; top: 260px; display: grid; gap: 40px; width: 1400px; }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font: 500 14px var(--display); letter-spacing: 0.14em; color: var(--sky); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(13, 0, 0, 0.6); color: var(--text); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--sun); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--sun); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--sun); color: var(--night); font: 500 14px var(--display); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(255, 187, 84, 0.6); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa -->
+  <section class="slide cover">
+    <i class="sol" aria-hidden="true" data-qa-ignore></i>
+    <i class="horizon" aria-hidden="true" data-qa-ignore></i>
+    <div class="logo">%%LOGO%%</div>
+    <span class="by">by Hinode</span>
+    <div class="title">
+      <div class="kicker" data-r>Apresentação</div>
+      <h1 data-r>Uma frase que <span class="sun">ilumina</span> a sala</h1>
+      <p class="lead" data-r>Subtítulo curto, no tom da marca: amigo, caloroso e explicativo.</p>
+    </div>
+  </section>
+
+  <!-- 02 Conceito -->
+  <section class="slide concept">
+    <div class="head"><div class="kicker" data-r>O conceito</div></div>
+    <div class="pair" data-r><span class="or">Sou</span><span class="eq">≈</span><span class="sun">Sol</span></div>
+    <p class="lead" data-r>Quem é <span class="or">SOU</span> é o sol que transforma realidades. Troque por uma frase do seu tema.</p>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Conceito</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Assinatura -->
+  <section class="slide sign">
+    <div class="head">
+      <div class="kicker" data-r>Assinatura</div>
+      <h2 data-r>SOU. A força do Sol na palma da sua mão.</h2>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Assinatura</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Passos -->
+  <section class="slide">
+    <div class="head">
+      <div class="kicker" data-r>Como funciona</div>
+      <h2 data-r>Três passos para o <span class="sun">afiliado</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-r><div class="ring">1</div><h3>Entra no app</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+      <div class="step" data-r><div class="ring">2</div><h3>Cumpre missões</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+      <div class="step" data-r><div class="ring">3</div><h3>Ganha e cresce</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Como funciona</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 05 Números -->
+  <section class="slide">
+    <div class="head">
+      <div class="kicker" data-r>Resultados</div>
+      <h2 data-r>Os números que <span class="sun">importam</span></h2>
+    </div>
+    <div class="bento">
+      <div class="card hero" data-r><div><span class="stat" data-count="98">98</span><span class="unit">%</span></div><div class="desc">Métrica principal, com fonte e período.</div></div>
+      <div class="card" data-r><div><span class="stat" data-count="12">12</span><span class="unit">mil</span></div><div class="desc">Métrica de apoio.</div></div>
+      <div class="card" data-r><div><span class="stat" data-count="340">340</span></div><div class="desc">Métrica de apoio.</div></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultados</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 06 Fechamento -->
+  <section class="slide close">
+    <i class="sol" aria-hidden="true" data-qa-ignore></i>
+    <i class="band" aria-hidden="true" data-qa-ignore></i>
+    <div class="cta">
+      <div class="kicker" data-r>Próximo passo</div>
+      <h1 data-r>Uma decisão, <span class="sun">um dono</span>, uma data</h1>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">SOU by Hinode</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 06</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>

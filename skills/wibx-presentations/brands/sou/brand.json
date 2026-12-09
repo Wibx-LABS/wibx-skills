@@ -1,0 +1,29 @@
+{
+  "name": "SOU",
+  "source": "Apresentação SOU da CORE (Google Slides 'Hinode_Core_SOU', link na página Notion 'SOU (HINODE WL)'), lida em 2026-12-09: paleta e degradês do PDF exportado, fontes do PDF (pdffonts), logo vetorizado do PNG do slide 13 (sem SVG oficial). Hinode e OULAB não entram.",
+  "palette": [
+    "#ffe4bf",
+    "#ffbb54",
+    "#ffa726",
+    "#8b1d00",
+    "#7aa8aa",
+    "#0d0000",
+    "#f3f3f3",
+    "#ffffff"
+  ],
+  "fonts": [
+    "Space Grotesk",
+    "Lexend"
+  ],
+  "logo": {
+    "file": "assets/logo.svg",
+    "recolor": {},
+    "symbol_viewbox": "690 -10 750 504"
+  },
+  "styles": [
+    "escuro"
+  ],
+  "parts": {},
+  "starter": "deck.src.html",
+  "diagram_map": "diagram-map.json"
+}
