@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="apthtml-brand" content="sou">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título do deck | SOU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+%%STAGE_CSS%%
+%%VIZ_CSS%%
+
+/* ===========================================
+   TOKENS: SOU (brands/sou/manual.md). Só HEX do brand.json; qa_static.py confere.
+   Uso de cor dos banners oficiais do app: fundos claros e chapados (creme, amarelo, céu, azul acinzentado),
+   texto preto quente. Escolha do Caio: todo slide segue a capa (céu para creme, texto preto)
+   ou o fechamento (sol nascendo no preto quente, texto creme), alternando.
+   Fonte: grotesca larga dos banners; Mona Sans em largura 125 (OFL) é a aberta mais próxima.
+   =========================================== */
+:root {
+  --cream: #ffe4bf; --sun: #ffbb54; --sun-l: #ffd471; --orange: #ffa726; --rust: #8b1d00;
+  --sky: #74b4d4; --teal: #7aa8aa; --night: #0d0000; --white: #ffffff;
+  --packet: #8b1d00; --stage-bg: #0d0000; --slide-bg: var(--cream);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --font: 'Mona Sans', sans-serif;
+  /* degradês dos banners: céu do banner principal, degraus do carrossel, ícone de perfil */
+  --g-sky: linear-gradient(180deg, #74b4d4 0%, #ffe4bf 100%);
+  --g-warm: linear-gradient(90deg, #ffe4bf 0%, #ffd471 30%, #ffbb54 60%, #ffa726 100%);
+  --g-night: radial-gradient(120% 90% at 50% 110%, #ffbb54 0%, #8b1d00 45%, #0d0000 85%);
+  /* componentes de dados (templates/viz): claro, texto preto quente */
+  --viz-fg: #0d0000; --viz-muted: #8b1d00; --viz-bg: #ffe4bf; --viz-card: #ffffff; --viz-surface: #ffffff;
+  --viz-line: rgba(13, 0, 0, 0.14); --viz-accent: #8b1d00; --viz-accent-2: #74b4d4;
+  --viz-up: #8b1d00; --viz-down: #7aa8aa; --viz-display: 'Mona Sans', sans-serif; --viz-body: 'Mona Sans', sans-serif; --viz-radius: 28px;
+  --viz-1: #8b1d00; --viz-2: #74b4d4; --viz-3: #ffbb54; --viz-4: #7aa8aa; --viz-5: #ffa726;
+}
+body { font-family: var(--font); font-stretch: 125%; color: var(--night); -webkit-font-smoothing: antialiased; }
+pre, code, kbd, samp { font-family: var(--font); }
+
+/* Tipografia dos banners: grotesca larga, entreletra fechada, frase em caixa baixa, uma palavra em negrito */
+.kicker { font: 500 24px var(--font); font-stretch: 125%; letter-spacing: 0.02em; }
+h1, h2 { font-family: var(--font); font-stretch: 125%; font-weight: 400; margin: 0; letter-spacing: -0.035em; }
+h1 b, h2 b { font-weight: 650; }
+h1 { font-size: 112px; line-height: 1.04; padding-bottom: 0.12em; }
+h2 { font-size: 80px; line-height: 1.06; padding-bottom: 0.14em; }
+.lead { font: 400 30px/1.45 var(--font); font-stretch: 112%; margin: 0; max-width: 980px; }
+
+/* Moldura comum */
+.head { position: absolute; left: 128px; right: 128px; top: 112px; display: grid; gap: 26px; }
+.foot { position: absolute; left: 128px; right: 128px; bottom: 52px; display: flex; align-items: center; gap: 22px;
+  font: 500 18px var(--font); font-stretch: 125%; letter-spacing: 0.04em; }
+.foot .sym { width: 40px; height: 27px; color: var(--night); }
+.foot .sec { flex: 1; }
+
+/* 01 Capa: o banner principal; céu que esquenta para creme, logo gigante preto sangrando no rodapé */
+.cover { background: var(--g-sky); }
+.cover .title { position: absolute; left: 128px; top: 150px; width: 1200px; display: grid; gap: 36px; }
+.cover .giant { position: absolute; left: 40px; right: 40px; bottom: -70px; color: var(--night); }
+.cover .giant svg { width: 100%; height: auto; display: block; }
+
+/* 02 Conceito: fundo creme chapado, Sou e Sol em preto, o O em ferrugem */
+.concept .pair { position: absolute; left: 128px; top: 290px; display: flex; align-items: baseline; gap: 56px;
+  font: 400 250px/1.35 var(--font); font-stretch: 125%; letter-spacing: -0.04em; }
+.concept .pair b { font-weight: 650; }
+.concept .pair .eq { font-size: 110px; color: var(--sun); }
+.concept .lead { position: absolute; left: 128px; top: 680px; }
+.rust { color: var(--rust); }
+.concept { background: var(--g-night); color: var(--cream); }
+.concept .rust { color: var(--sun); }
+.concept .foot .sym, .numbers .foot .sym { color: var(--cream); }
+
+/* 03 Assinatura: fundo amarelo chapado (banner Circuito) */
+.sign { background: var(--g-sky); }
+.sign .head { top: 330px; }
+.sign h2 { font-size: 112px; line-height: 1.08; max-width: 1500px; }
+
+/* 04 Passos: os degraus do carrossel, cartões do creme ao laranja com ícone de traço preto */
+.steps { position: absolute; left: 128px; right: 128px; top: 360px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step { background: rgba(255, 255, 255, 0.55); border-radius: 28px; padding: 48px; min-height: 480px; display: grid; gap: 28px; align-content: end; }
+.steps-slide { background: var(--g-sky); }
+
+.step:nth-child(3) { background: var(--g-warm); }
+.step .ring { width: 110px; height: 110px; border-radius: 50%; box-shadow: inset 0 0 0 10px var(--night);
+  display: grid; place-items: center; font: 650 48px/1 var(--font); font-stretch: 125%; }
+.step h3 { margin: 0; font: 650 38px/1.1 var(--font); font-stretch: 125%; letter-spacing: -0.02em; }
+.step p { margin: 0; font: 400 24px/1.5 var(--font); font-stretch: 112%; }
+
+/* 05 Números: fundo céu (banner Play), cartões brancos, destaque amarelo */
+.numbers { background: var(--g-night); color: var(--cream); }
+.bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.card { background: rgba(255, 228, 191, 0.08); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
+.card.hero { background: var(--g-warm); color: var(--night); }
+.card .stat { font: 650 128px/1.25 var(--font); font-stretch: 125%; letter-spacing: -0.04em; }
+.card .unit { font: 500 46px var(--font); font-stretch: 125%; }
+.card .desc { font: 400 24px/1.35 var(--font); font-stretch: 112%; }
+
+/* 06 Fechamento: o único slide escuro, o ícone de perfil (sol nascendo no preto quente, O creme) */
+.close { background: var(--g-night); color: var(--cream); }
+.close .cta { position: absolute; left: 128px; top: 240px; display: grid; gap: 40px; width: 1120px; }
+.close .ring-o { position: absolute; right: 150px; top: 200px; width: 420px; color: var(--cream); }
+.close .foot .sym { color: var(--cream); }
+
+/* Controles, progresso e modo edição (IDs exigidos pelo controller.js) */
+.deck-controls { display: flex; align-items: center; gap: 16px; font: 500 14px var(--font); letter-spacing: 0.14em; color: var(--cream); }
+.deck-controls button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255, 228, 191, 0.3);
+  background: rgba(13, 0, 0, 0.6); color: var(--cream); cursor: pointer; transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+.deck-controls button:hover { border-color: var(--sun); transform: scale(1.06); }
+.deck-controls button:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--rust); z-index: 1000; transition: width 0.6s var(--ease); }
+.edit-hotzone { position: fixed; left: 0; top: 0; width: 48px; height: 48px; z-index: 1001; }
+.edit-toggle { position: fixed; left: 16px; top: 16px; z-index: 1002; padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--night); color: var(--cream); font: 500 14px var(--font); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">Editar texto</button>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+
+  <!-- 01 Capa (banner principal do app) -->
+  <section class="slide cover">
+    <div class="title">
+      <div class="kicker" data-r>SOU by Hinode</div>
+      <h1 data-r>Uma frase que <b>ilumina</b> a sala</h1>
+      <p class="lead" data-r>Subtítulo curto, no tom da marca: amigo, caloroso e explicativo.</p>
+    </div>
+    <div class="giant" aria-hidden="true" data-qa-ignore>%%LOGO%%</div>
+  </section>
+
+  <!-- 02 Conceito: o escuro do fechamento -->
+  <section class="slide concept">
+    <div class="head"><div class="kicker" data-r>O conceito</div></div>
+    <div class="pair" data-r><b>Sou</b><span class="eq">≈</span><b>S<span class="rust">o</span>l</b></div>
+    <p class="lead" data-r>Quem é <b>SOU</b> é o sol que transforma realidades. Troque por uma frase do seu tema.</p>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Conceito</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 03 Assinatura: céu da capa -->
+  <section class="slide sign">
+    <div class="head">
+      <div class="kicker" data-r>Assinatura</div>
+      <h2 data-r><b>SOU.</b> A força do Sol na palma da sua mão.</h2>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Assinatura</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 04 Passos: céu da capa, cartões translúcidos, o último no degradê quente -->
+  <section class="slide steps-slide">
+    <div class="head">
+      <div class="kicker" data-r>Como funciona</div>
+      <h2 data-r>Três passos para o <b>afiliado</b></h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-r><div class="ring">1</div><h3>Entra no app</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+      <div class="step" data-r><div class="ring">2</div><h3>Cumpre missões</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+      <div class="step" data-r><div class="ring">3</div><h3>Ganha e cresce</h3><p>Uma frase sobre o passo, falando com o afiliado.</p></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Como funciona</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 05 Números: o escuro do fechamento, destaque no degradê quente -->
+  <section class="slide numbers">
+    <div class="head">
+      <div class="kicker" data-r>Resultados</div>
+      <h2 data-r>Os números que <b>importam</b></h2>
+    </div>
+    <div class="bento">
+      <div class="card hero" data-r><div><span class="stat" data-count="98">98</span><span class="unit">%</span></div><div class="desc">Métrica principal, com fonte e período.</div></div>
+      <div class="card" data-r><div><span class="stat" data-count="12">12</span><span class="unit">mil</span></div><div class="desc">Métrica de apoio.</div></div>
+      <div class="card" data-r><div><span class="stat" data-count="340">340</span></div><div class="desc">Métrica de apoio.</div></div>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultados</span><span class="pg">00</span></footer>
+  </section>
+
+  <!-- 06 Fechamento (ícone de perfil) -->
+  <section class="slide close">
+    <div class="ring-o">%%SYMBOL%%</div>
+    <div class="cta">
+      <div class="kicker" data-r>Próximo passo</div>
+      <h1 data-r>Uma decisão, <b>um dono</b>, uma data</h1>
+    </div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">SOU by Hinode</span><span class="pg">00</span></footer>
+  </section>
+
+</div>
+</div>
+
+<nav class="deck-controls" aria-label="Navegação">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <span id="count">01 / 06</span>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+%%CONTROLLER_JS%%
+</script>
+</body>
+</html>
