@@ -11,6 +11,7 @@ Example:
 """
 
 import fnmatch
+import json
 import sys
 import zipfile
 from pathlib import Path
@@ -121,7 +122,63 @@ def package_skill(skill_path, output_dir=None):
         return None
 
 
+REPO_URL = "https://github.com/Wibx-LABS/wibx-skills"
+
+# Claude chat (claude.ai / Desktop) rejects big skill uploads, so --chat ships
+# only this bootstrap: it clones the full skill, pinned to one commit, into the
+# sandbox and hands over to the real SKILL.md. github.com is on claude.ai's
+# default network allowlist.
+CHAT_SKILL_MD = """---
+name: {name}
+description: {description}
+---
+
+# {name} (pacote leve do Claude chat)
+
+Este pacote traz só este arquivo. A skill completa (scripts, templates, marcas, vendor)
+mora no GitHub e é baixada no primeiro uso da conversa:
+
+```bash
+d=/tmp/wibx-skills
+[ -d $d ] || {{ git clone -q --filter=blob:none --no-checkout {repo} $d &&
+  git -C $d sparse-checkout set skills/{name} && git -C $d checkout -q {sha}; }}
+```
+
+Depois leia `/tmp/wibx-skills/skills/{name}/SKILL.md` e siga-o, com essa pasta como raiz
+da skill (todo caminho relativo dele parte dali).
+
+Se o clone falhar por rede, peça ao usuário para ligar o acesso à internet em
+Settings > Capabilities (em conta de organização, o dono libera `github.com`).
+"""
+
+
+def package_chat(skill_path, output_dir, description, sha):
+    """Write <name>-chat.zip holding only the bootstrap SKILL.md."""
+    name = Path(skill_path).resolve().name
+    out = Path(output_dir).resolve() / f"{name}-chat.zip"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = CHAT_SKILL_MD.format(name=name, description=json.dumps(description, ensure_ascii=False), repo=REPO_URL, sha=sha)
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zipf:
+        zipf.writestr(zipfile.ZipInfo(f"{name}/SKILL.md", date_time=ZIP_EPOCH), text)
+    return out
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--chat":
+        # ponytail: pins origin/main as fetched now; build after the release merges.
+        import subprocess
+        if len(sys.argv) != 5:
+            sys.exit('Usage: package_skill.py --chat <skill-folder> <output-dir> "<description, max 200>"')
+        _, _, skill, out, desc = sys.argv
+        if len(desc) > 200:
+            sys.exit(f"description has {len(desc)} chars; claude.ai allows 200")
+        root = Path(__file__).resolve().parent.parent
+        subprocess.run(["git", "-C", str(root), "fetch", "-q", "origin", "main"], check=True)
+        sha = subprocess.run(["git", "-C", str(root), "rev-parse", "origin/main"],
+                             check=True, capture_output=True, text=True).stdout.strip()
+        print(package_chat(skill, out, desc, sha), "pinned to", sha)
+        return
+
     if len(sys.argv) < 2:
         print("Usage: python utils/package_skill.py <path/to/skill-folder> [output-directory]")
         print("\nExample:")
