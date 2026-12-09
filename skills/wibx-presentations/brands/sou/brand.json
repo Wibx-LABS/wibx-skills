@@ -1,19 +1,19 @@
 {
   "name": "SOU",
-  "source": "Apresentação SOU da CORE (Google Slides 'Hinode_Core_SOU', link na página Notion 'SOU (HINODE WL)'), lida em 2026-12-09: paleta e degradês do PDF exportado, fontes do PDF (pdffonts), logo vetorizado do PNG do slide 13 (sem SVG oficial). Hinode e OULAB não entram.",
+  "source": "Apresentação SOU da CORE (Google Slides 'Hinode_Core_SOU', link na página Notion 'SOU (HINODE WL)') e banners oficiais do app (Drive), lidos em 2026-12-09: paleta e degradês do PDF exportado; amarelo claro e céu e o uso de cor medidos dos banners; fonte dos banners sem nome conhecido, Mona Sans largura 125 como substituta aberta; logo vetorizado do PNG do slide 13 (sem SVG oficial). Hinode e OULAB não entram.",
   "palette": [
     "#ffe4bf",
     "#ffbb54",
+    "#ffd471",
     "#ffa726",
     "#8b1d00",
+    "#74b4d4",
     "#7aa8aa",
     "#0d0000",
-    "#f3f3f3",
     "#ffffff"
   ],
   "fonts": [
-    "Space Grotesk",
-    "Lexend"
+    "Mona Sans"
   ],
   "logo": {
     "file": "assets/logo.svg",
