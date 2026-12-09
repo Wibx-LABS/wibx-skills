@@ -15,7 +15,8 @@
 /* ===========================================
    TOKENS: SOU (brands/sou/manual.md). Só HEX do brand.json; qa_static.py confere.
    Uso de cor dos banners oficiais do app: fundos claros e chapados (creme, amarelo, céu, azul acinzentado),
-   texto preto quente; ferrugem e preto só no fim do degradê e no slide escuro (o ícone de perfil).
+   texto preto quente. Escolha do Caio: todo slide segue a capa (céu para creme, texto preto)
+   ou o fechamento (sol nascendo no preto quente, texto creme), alternando.
    Fonte: grotesca larga dos banners; Mona Sans em largura 125 (OFL) é a aberta mais próxima.
    =========================================== */
 :root {
@@ -62,31 +63,34 @@ h2 { font-size: 80px; line-height: 1.06; padding-bottom: 0.14em; }
 .concept .pair { position: absolute; left: 128px; top: 290px; display: flex; align-items: baseline; gap: 56px;
   font: 400 250px/1.35 var(--font); font-stretch: 125%; letter-spacing: -0.04em; }
 .concept .pair b { font-weight: 650; }
-.concept .pair .eq { font-size: 110px; color: var(--rust); }
+.concept .pair .eq { font-size: 110px; color: var(--sun); }
 .concept .lead { position: absolute; left: 128px; top: 680px; }
 .rust { color: var(--rust); }
+.concept { background: var(--g-night); color: var(--cream); }
+.concept .rust { color: var(--sun); }
+.concept .foot .sym, .numbers .foot .sym { color: var(--cream); }
 
 /* 03 Assinatura: fundo amarelo chapado (banner Circuito) */
-.sign { background: var(--sun-l); }
+.sign { background: var(--g-sky); }
 .sign .head { top: 330px; }
 .sign h2 { font-size: 112px; line-height: 1.08; max-width: 1500px; }
 
 /* 04 Passos: os degraus do carrossel, cartões do creme ao laranja com ícone de traço preto */
 .steps { position: absolute; left: 128px; right: 128px; top: 360px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.step { border-radius: 28px; padding: 48px; min-height: 480px; display: grid; gap: 28px; align-content: end; }
-.step:nth-child(1) { background: var(--cream); box-shadow: inset 0 0 0 2px rgba(13, 0, 0, 0.1); }
-.step:nth-child(2) { background: var(--sun-l); }
-.step:nth-child(3) { background: var(--sun); }
+.step { background: rgba(255, 255, 255, 0.55); border-radius: 28px; padding: 48px; min-height: 480px; display: grid; gap: 28px; align-content: end; }
+.steps-slide { background: var(--g-sky); }
+
+.step:nth-child(3) { background: var(--g-warm); }
 .step .ring { width: 110px; height: 110px; border-radius: 50%; box-shadow: inset 0 0 0 10px var(--night);
   display: grid; place-items: center; font: 650 48px/1 var(--font); font-stretch: 125%; }
 .step h3 { margin: 0; font: 650 38px/1.1 var(--font); font-stretch: 125%; letter-spacing: -0.02em; }
 .step p { margin: 0; font: 400 24px/1.5 var(--font); font-stretch: 112%; }
 
 /* 05 Números: fundo céu (banner Play), cartões brancos, destaque amarelo */
-.numbers { background: var(--sky); }
+.numbers { background: var(--g-night); color: var(--cream); }
 .bento { position: absolute; left: 128px; right: 128px; top: 420px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
-.card { background: var(--white); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
-.card.hero { background: var(--sun-l); }
+.card { background: rgba(255, 228, 191, 0.08); border-radius: 28px; padding: 44px 48px; display: grid; gap: 14px; align-content: end; min-height: 400px; }
+.card.hero { background: var(--g-warm); color: var(--night); }
 .card .stat { font: 650 128px/1.25 var(--font); font-stretch: 125%; letter-spacing: -0.04em; }
 .card .unit { font: 500 46px var(--font); font-stretch: 125%; }
 .card .desc { font: 400 24px/1.35 var(--font); font-stretch: 112%; }
@@ -129,7 +133,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6
     <div class="giant" aria-hidden="true" data-qa-ignore>%%LOGO%%</div>
   </section>
 
-  <!-- 02 Conceito -->
+  <!-- 02 Conceito: o escuro do fechamento -->
   <section class="slide concept">
     <div class="head"><div class="kicker" data-r>O conceito</div></div>
     <div class="pair" data-r><b>Sou</b><span class="eq">≈</span><b>S<span class="rust">o</span>l</b></div>
@@ -137,7 +141,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Conceito</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 03 Assinatura (banner Circuito) -->
+  <!-- 03 Assinatura: céu da capa -->
   <section class="slide sign">
     <div class="head">
       <div class="kicker" data-r>Assinatura</div>
@@ -146,8 +150,8 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Assinatura</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 04 Passos (degraus do carrossel) -->
-  <section class="slide">
+  <!-- 04 Passos: céu da capa, cartões translúcidos, o último no degradê quente -->
+  <section class="slide steps-slide">
     <div class="head">
       <div class="kicker" data-r>Como funciona</div>
       <h2 data-r>Três passos para o <b>afiliado</b></h2>
@@ -160,7 +164,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Como funciona</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 05 Números (banner Play) -->
+  <!-- 05 Números: o escuro do fechamento, destaque no degradê quente -->
   <section class="slide numbers">
     <div class="head">
       <div class="kicker" data-r>Resultados</div>
@@ -174,7 +178,7 @@ body.editing [contenteditable="true"] { outline: 1px dashed rgba(139, 29, 0, 0.6
     <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">Resultados</span><span class="pg">00</span></footer>
   </section>
 
-  <!-- 06 Fechamento (ícone de perfil: o único slide escuro) -->
+  <!-- 06 Fechamento (ícone de perfil) -->
   <section class="slide close">
     <div class="ring-o">%%SYMBOL%%</div>
     <div class="cta">

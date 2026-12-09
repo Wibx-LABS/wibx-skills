@@ -81,7 +81,7 @@ A skill faz decks de várias marcas da casa. Escolha marca e estilo no briefing;
 | `music-lovers` | `escuro` | `brands/music-lovers/deck.src.html` (com componentes animados: `brands/music-lovers/components/README.md`) | `brands/music-lovers/manual.md` |
 | `bora` (provisório) | `escuro` | `brands/bora/deck.src.html` (componentes animados e selo 3D: `brands/bora/manual.md`) | `brands/bora/manual.md` |
 | `uau-caixa` (deck Wibx falando do parceiro) | `escuro` | `brands/uau-caixa/deck.src.html` (chrome Wibx; logo, case azul e barras da Uau) | manual Wibx + `brands/uau-caixa/manual.md` |
-| `sou` (white label do Grupo SALC/Hinode) | `escuro` | `brands/sou/deck.src.html` (uso de cor dos banners do app: fundos claros, texto preto; Mona Sans larga) | `brands/sou/manual.md` |
+| `sou` (white label do Grupo SALC/Hinode) | `escuro` | `brands/sou/deck.src.html` (céu da capa e noite do fechamento alternando; Mona Sans larga) | `brands/sou/manual.md` |
 | `boostzone` | `escuro` | `brands/boostzone/deck.src.html` (pixel 8-bit: melt, capítulo verde, cartão chanfrado, grafismos) | `brands/boostzone/manual.md` |
 
 Bora é provisório: medido do site e do app, não da identidade oficial (plataforma do Dom, em manutenção). Avise no briefing; quando a oficial chegar, ela vence o pacote. Marca nova: mesmo formato (`templates/brands.py` documenta o `brand.json`). Marca ou estilo sem pacote: o build para com erro, nunca cai em outra marca.

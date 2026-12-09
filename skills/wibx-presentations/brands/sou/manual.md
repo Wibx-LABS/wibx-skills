@@ -46,11 +46,14 @@ que são a marca aplicada. Nos banners o fundo é claro e chapado, o texto é pr
 | Preto quente | `#0d0000` | apresentação | todo texto e ícone nos fundos claros; fundo do slide escuro |
 | Branco | `#ffffff` | banners | cards sobre o céu |
 
-Regras de uso (dos banners):
-- Fundo claro e chapado domina; um slide por fundo (creme, amarelo claro ou céu), sem misturar dois no mesmo slide.
-- Texto sempre preto quente nos claros; nunca texto amarelo, laranja ou céu sobre claro.
-- Ferrugem só em detalhe (uma letra, um número, uma barra), nunca em bloco grande sobre fundo claro.
-- Escuro só no fechamento ou num slide de virada: o ícone de perfil, sol nascendo no preto quente, texto creme.
+Regras de uso (Caio, 2026-12-09: os slides seguem a capa e o fechamento):
+- Todo slide usa um de dois fundos, alternando: **céu** (`--g-sky`, céu para creme, texto preto quente) ou
+  **noite** (`--g-night`, sol nascendo no preto quente, texto creme). Nada de fundo chapado amarelo, céu ou creme.
+- No céu: cards brancos translúcidos, o card de destaque no degradê quente, texto preto.
+- Na noite: cards creme a 8%, o card de destaque no degradê quente com texto preto, palavra-chave em amarelo.
+- Ferrugem só em detalhe (uma letra, a barra de progresso) e dentro do degradê da noite.
+- Versão anterior, com fundos chapados dos banners (creme, amarelo, céu) e escuro só no fechamento: recusada
+  pelo Caio no uso de cor.
 
 ## Degradês
 
@@ -78,18 +81,18 @@ Quando aparecer o nome da fonte dos banners, ela substitui a Mona Sans.
 
 ## Elementos do starter
 
-| Elemento | Onde |
-|---|---|
-| Céu para creme e logo gigante preto sangrando no rodapé | capa (banner principal) |
-| "Sou ≈ Sol" com o O em ferrugem | conceito |
-| Frase sobre amarelo chapado | assinatura (banner Circuito) |
-| Três cartões nos degraus do carrossel, anel preto com número | passos |
-| Fundo céu, cartões brancos, destaque amarelo | números (banner Play) |
-| Sol nascendo no preto quente, O creme gigante | fechamento (ícone de perfil) |
+| Slide | Fundo | Elemento |
+|---|---|---|
+| Capa | céu | logo gigante preto sangrando no rodapé (banner principal) |
+| Conceito | noite | "Sou ≈ Sol" em creme, o O em amarelo |
+| Assinatura | céu | frase grande em preto |
+| Passos | céu | cards brancos translúcidos, o último no degradê quente, anel preto com número |
+| Números | noite | cards creme a 8%, destaque no degradê quente |
+| Fechamento | noite | O creme gigante (ícone de perfil) |
 
 ## O que quebra a identidade
 
-Deck escuro dominando; texto colorido sobre fundo claro; verde Wibx `#22ff7b` ou qualquer verde; roxo e
+Fundo chapado de cor no lugar do céu ou da noite; texto colorido sobre fundo claro; verde Wibx `#22ff7b` ou qualquer verde; roxo e
 amarelo da Hinode (a Hinode é perfil dentro do app); dourado da OULAB como cor de marca; fonte estreita ou
 título todo em caixa alta; texto com degradê; logotipo redesenhado em fonte comum.
 
