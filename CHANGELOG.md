@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.6.0...wibx-skills-v0.7.0) (2026-12-09)
+
+
+### Features
+
+* **prisma:** princípios e glossário do repo PRISMA entram na skill ([#79](https://github.com/Wibx-LABS/wibx-skills/issues/79)) ([29eca61](https://github.com/Wibx-LABS/wibx-skills/commit/29eca6104690705512db2e66676295b10453ec49))
+
 ## [0.6.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.5.1...wibx-skills-v0.6.0) (2026-12-09)
 
 
