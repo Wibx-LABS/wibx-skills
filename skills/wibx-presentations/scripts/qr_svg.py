@@ -7,7 +7,7 @@ No parts.py do projeto, com o endereço fora do git:
     from qr_svg import qr_svg
     PARTS = {"MOCKUP_QR": qr_svg(os.environ["MOCKUP_URL"], "Abrir o app no celular")}
 
-e %%MOCKUP_QR%% no slide. Ou direto: MOCKUP_URL=https://... python3 qr_svg.py > qr.svg
+e %%MOCKUP_QR%% no slide (templates/qr-slide.html). Ou direto: MOCKUP_URL=https://... python3 qr_svg.py > qr.svg
 
 O código sai escuro sobre branco, com a margem que a câmera precisa: fundo do slide e cor da marca não entram nele.
 O tamanho é do CSS do slide; num palco de 1920x1080, use pelo menos 420 px.
@@ -32,7 +32,8 @@ def qr_svg(url: str, title: str) -> str:
     rows = [bytes(r) for r in segno.make(url, error="m", micro=False).matrix_iter(border=4)]
     path = "".join(f"M{x} {y}h1v1h-1z" for y, row in enumerate(rows) for x, dark in enumerate(row) if dark)
     n, t = len(rows), html.escape(title)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-label="{t}" viewBox="0 0 {n} {n}" shape-rendering="crispEdges">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-labelledby="qr-title qr-desc" viewBox="0 0 {n} {n}" shape-rendering="crispEdges">'
+            f'<title id="qr-title">{t}</title><desc id="qr-desc">Código QR: aponte a câmera do celular.</desc>'
             f'<rect width="{n}" height="{n}" fill="#fff"/><path d="{path}" fill="#000"/></svg>')
 
 

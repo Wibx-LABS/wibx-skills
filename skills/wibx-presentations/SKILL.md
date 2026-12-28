@@ -36,6 +36,7 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `templates/wibx-objects/` | Objetos Wibx para qualquer marca: moeda 3D, moeda que cai na carteira, moeda wireframe e wireframes gerados por `scripts/wireframe.py` (`README.md`, exemplo em `examples/`) |
 | `templates/motion/` | Componentes animados sem marca: tour de celulares (hook `tour`), toque guiado, divisor de capítulo, tela que rola (`README.md`, exemplo em `examples/`) |
 | `templates/duel-*` | Padrão Confronto ("nós × concorrente"): `duel-slide.html` (o `<section>`), `duel.css`, `duel-hook.js` (hook `duel`) |
+| `templates/qr-slide.html` | Slide do QR: o público abre no celular o app com a marca dele. O código vem do `scripts/qr_svg.py` |
 | `templates/check_verbatim.py` | Copiado para o projeto: confere se todo texto visível do deck é literal de `<projeto>/source/proposta.txt` |
 | `references/report-perfil.md` | **Modo report de perfil ou white label** (não é deck): de onde vêm os números (pergunta antes, sem presumir Grafana), contrato do `data.json`, build, QA S1 |
 | `templates/report/` | `build_report.py`, `report.js` (seções e seletores), CSS de layout, partes do MCP do Maestro, exemplos fictícios |
