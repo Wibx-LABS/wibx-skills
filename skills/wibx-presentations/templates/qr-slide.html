@@ -1,0 +1,23 @@
+  <!-- Slide do QR: o público aponta a câmera e abre o app com a marca dele (receitas-comerciais.md, "Arco de proposta comercial":
+       depois da jornada, antes de ganho e preço). Copie o CSS para o do deck e o slide para a ordem.
+       O código entra por %%MOCKUP_QR%% (scripts/qr_svg.py, no parts.py). Troque EMPRESA. Cor e fonte vêm do deck. -->
+  <style>
+  .s-qr .qr-steps { position: absolute; left: 128px; bottom: 190px; width: 860px; margin: 0; padding: 0; list-style: none; display: grid; gap: 28px; }
+  .s-qr .qr-steps li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; font-size: 34px; line-height: 1.25; }
+  .s-qr .qr-steps b { font-weight: 600; opacity: .55; }
+  .s-qr .qr-box { position: absolute; right: 128px; top: 50%; width: 600px; margin-top: -300px; padding: 28px; background: #ffffff; border-radius: 40px; box-sizing: border-box; }
+  .s-qr .qr-box svg { display: block; width: 100%; height: auto; }
+  </style>
+  <section class="slide s-qr" data-sec="No celular">
+    <div class="head" style="right:820px">
+      <div class="eyebrow" data-r>No seu celular</div>
+      <h2 data-r style="margin-top:28px">O app da EMPRESA já cabe no seu bolso</h2>
+    </div>
+    <ol class="qr-steps">
+      <li data-r><b>1</b><span>Aponte a câmera para o código</span></li>
+      <li data-r><b>2</b><span>Abra o link: não pede login</span></li>
+      <li data-r><b>3</b><span>Adicione à tela de início</span></li>
+    </ol>
+    <div class="qr-box" data-r>%%MOCKUP_QR%%</div>
+    <footer class="foot"><span class="sym">%%SYMBOL%%</span><span class="sec">No celular</span><span class="pg">00</span></footer>
+  </section>
