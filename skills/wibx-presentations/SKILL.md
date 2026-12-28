@@ -26,8 +26,8 @@ Caminhos abaixo são relativos à pasta desta skill.
 | `scripts/qa_headless.mjs` | Roda o `qa_browser.js` e as capturas do meio e do fim num Chromium local, quando o Claude in Chrome não está conectado |
 | `scripts/test_edits.mjs` | Testa o modo edição de um deck pronto: migração da chave antiga, edição velha não cai em deck mudado, cópia sem edição navega (lições E25, E26) |
 | `scripts/strip_editor.py` | Cópia "só apresentação" sem o botão de edição e sem lixo de extensão, para mandar a cliente (lições E26) |
-| `scripts/qr_svg.py` | QR de um endereço como SVG dentro do deck, para o público abrir algo no celular (ex.: o app com a marca do cliente). Entra no lugar de `%%MOCKUP_QR%%` pelo `parts.py`; recusa endereço de túnel temporário ou de rede interna. O endereço vem de variável de ambiente, nunca do git |
-| `scripts/compare_decks.py` | Compara os decks mais novos de vários clientes e separa o núcleo comum, os slides de preencher e os feitos para um cliente só. Passo a passo em `references/modelo-nucleo-e-cliente.md`. Teste: `scripts/test_compare_decks.py` |
+| `scripts/qr_svg.py` | QR de um endereço como SVG dentro do deck, para o público abrir algo no celular (ex.: o app com a marca do cliente). Entra no lugar de `%%MOCKUP_QR%%` pelo `parts.py`; recusa IP, túnel temporário e nome de rede interna (teste: `scripts/test_qr_svg.py`). O endereço vem de variável de ambiente, nunca do git |
+| `scripts/compare_decks.py` | Compara os decks mais novos de vários clientes e separa o núcleo comum, os slides de preencher e os feitos para um cliente só. Nada sai pronto: lista nome de cliente, número e preço a limpar, e `--check` reprova enquanto faltar. Passo a passo em `references/modelo-nucleo-e-cliente.md`. Teste: `scripts/test_compare_decks.py` |
 | `scripts/check_glyphs.py` | Confere acento e pontuação do português numa fonte (TTF, OTF, WOFF) antes de propô-la (lições D9) |
 | `scripts/brand_gallery.py` | Gera a galeria inteira na marca Wibx |
 | `scripts/extract_svg.py` | Tira o SVG de um modelo com ids prefixados (e marcação de animação) |

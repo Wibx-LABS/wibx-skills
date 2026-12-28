@@ -14,19 +14,46 @@ O tamanho é do CSS do slide; num palco de 1920x1080, use pelo menos 420 px.
 Precisa do segno (Python puro): ~/.venvs/apthtml/bin/pip install segno
 """
 import html
+import ipaddress
 import os
+import re
 import sys
 from urllib.parse import urlsplit
 
 
-def qr_svg(url: str, title: str) -> str:
-    u = urlsplit(url)
-    if u.scheme != "https" or not u.hostname or u.username or any(c.isspace() for c in url):
-        raise ValueError("o QR do deck precisa de um endereço https completo")
-    if u.hostname.endswith(".trycloudflare.com"):
+# endereço de túnel ou de teste: muda, vence ou some, e o QR impresso no deck fica morto
+TEMPORARY = ("trycloudflare.com", "cfargotunnel.com", "ngrok.io", "ngrok.app", "ngrok.dev", "ngrok-free.app", "ngrok-free.dev", "loca.lt", "localtunnel.me",
+             "localhost.run", "lhr.life", "serveo.net", "serveousercontent.com", "devtunnels.ms", "pinggy.link", "pinggy.io", "bore.pub", "tunnelmole.net",
+             "zrok.io", "telebit.io", "playit.gg", "nip.io", "sslip.io", "app.github.dev", "gitpod.io")
+# nome que só existe dentro de uma rede
+INTERNAL = ("local", "localhost", "localdomain", "internal", "intranet", "lan", "home", "corp", "private", "arpa", "test", "example", "invalid", "onion", "ts.net")
+DOMAIN = re.compile(r"(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})")
+
+
+def check_url(url: str) -> None:
+    try:
+        u = urlsplit(url)
+        host, port = (u.hostname or "").rstrip("."), u.port
+    except ValueError:
+        raise ValueError("endereço ilegível") from None
+    if u.scheme != "https" or not host or u.username is not None or port not in (None, 443) or any(c.isspace() or not c.isprintable() for c in url):
+        raise ValueError("o QR do deck precisa de um endereço https completo, sem usuário e sem porta")
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("o QR do deck precisa de um nome, não de um número de IP")
+    within = lambda names: any(host == n or host.endswith("." + n) for n in names)  # noqa: E731
+    if within(TEMPORARY):
         raise ValueError("endereço de túnel temporário: muda a cada início e o QR do deck fica morto")
-    if u.hostname == "localhost" or u.hostname.endswith((".local", ".ts.net")) or u.hostname.replace(".", "").isdigit():
+    # 127.1 e 0x7f.1 também são IP para o navegador, e caem aqui: a última parte tem de ser um domínio
+    if within(INTERNAL) or not DOMAIN.fullmatch(host):
         raise ValueError("endereço que o celular do cliente não alcança")
+
+
+def qr_svg(url: str, title: str) -> str:
+    check_url(url)
     import segno
 
     rows = [bytes(r) for r in segno.make(url, error="m", micro=False).matrix_iter(border=4)]
