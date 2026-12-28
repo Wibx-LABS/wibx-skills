@@ -88,6 +88,17 @@ class CompareDecks(unittest.TestCase):
                 self.assertEqual(len(c["clients"]), 1)
         self.assertEqual(c["figures"], ["12/2026"])
 
+    def test_client_slot_before_a_shared_slide_does_not_hide_the_name(self):
+        end = '<section class="slide end"><h2>Próximo passo</h2><p>Marcar uma conversa de trinta minutos com o time.</p><footer class="foot">Oficina Lua</footer></section>'
+        own = '<section class="slide x"><h2>Forno aberto ao público</h2><table><tr><td>sábado</td></tr></table></section>'
+        self.put("padaria.html", deck(MAP, own, end))
+        self.put("oficina.html", deck(MAP, end))
+        self.put("escola.html", deck(MAP, end))
+        decks, _, found, _ = self.kinds()
+        out = cd.outline(found, [d["client"] for d in decks])
+        self.assertEqual([o["kind"] for o in out], ["core", "client", "core"])
+        self.assertEqual(out[2]["to_clear"]["clients"], ["Oficina Lua"])
+
     def test_check_fails_until_every_slide_is_cleared(self):
         run = lambda *a: subprocess.run([sys.executable, str(HERE / "compare_decks.py"), *map(str, a)], capture_output=True, text=True)  # noqa: E731
         self.assertEqual(run(self.dir).returncode, 0)

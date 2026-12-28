@@ -195,8 +195,8 @@ def outline(found: list, clients: list) -> list:
         high = f["at"] if f else 2.0
         here = [o for o in own if low <= o["at"] < high]
         if here:
-            clients = {s["client"] for o in here for s in o["slides"]}
-            out.append({"kind": "client", "decks": len(clients), "seen": len(here)})
+            owners = {s["client"] for o in here for s in o["slides"]}
+            out.append({"kind": "client", "decks": len(owners), "seen": len(here)})
         if f:
             s = f["slides"][0]
             out.append({"kind": f["kind"], "title": s["title"], "deck": s["deck"], "slide": s["n"], "decks": len(f["slides"]),
