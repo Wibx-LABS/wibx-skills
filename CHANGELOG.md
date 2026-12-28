@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.8.0...wibx-skills-v0.9.0) (2026-12-28)
+
+
+### Features
+
+* **wibx-presentations:** modelo pelos decks mais novos e slide do QR ([#83](https://github.com/Wibx-LABS/wibx-skills/issues/83)) ([6572864](https://github.com/Wibx-LABS/wibx-skills/commit/6572864975770f0c807d03f0aadc5d842f30ce12))
+
 ## [0.8.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.7.0...wibx-skills-v0.8.0) (2026-12-10)
 
 
