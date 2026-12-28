@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.7.0...wibx-skills-v0.8.0) (2026-12-10)
+
+
+### Features
+
+* **wibx-presentations:** camada de storyline para o argumento do deck ([#81](https://github.com/Wibx-LABS/wibx-skills/issues/81)) ([27fd468](https://github.com/Wibx-LABS/wibx-skills/commit/27fd468e1b7ee7efcc1f2011ed0226aa1a6c23b4))
+
 ## [0.7.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.6.0...wibx-skills-v0.7.0) (2026-12-09)
 
 
