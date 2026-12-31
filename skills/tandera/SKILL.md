@@ -35,13 +35,13 @@ soma os 75 pontos automáticos com os 25 do modo presença.
 |---|---|---|
 | `references/robots_txt_para_geo.md` | política de bots por categoria (treino, search, user-fetch) | auditoria, SEO (`audit.sh`, `audit.py`) |
 | `references/gotchas_2026.md` | 13 gotchas empíricos; ler antes de interpretar qualquer relatório | auditoria, SEO |
-| `references/compliance_wbx.md` | vocabulário, substituições, formas de claim e fecho canônico WBX (verbatim da Bíblia Wibx) | conteúdo; também o modo Wibx da skill `sexy-copy` |
+| `references/compliance_wbx.md` | como ler a regra de compliance no Maestro e o gate antes de entregar (a lista não mora aqui) | conteúdo; também o modo Wibx da skill `sexy-copy` |
 | `references/prompts_wibx.md` | pack de queries reais (famílias A-G) com framing-alvo | presença, conteúdo |
 | `references/template_relatorio_mensal.md` | relatório mensal de SoV | presença |
 | `references/seo_checklist.md`, `references/seo_stacks.md` | itens de SEO técnico e onde corrigir por stack | SEO |
 
-Não copie regra de um arquivo para outro: aponte para ele. Mudou a política de bots ou o
-compliance, muda só o arquivo de origem.
+Não copie regra de um arquivo para outro: aponte para ele. Mudou a política de bots, muda só o
+arquivo de origem. O compliance muda no Maestro, nunca aqui.
 
 ## Scripts
 
@@ -55,6 +55,7 @@ compliance, muda só o arquivo de origem.
   válido. Registre e siga `references/gotchas_2026.md` §1; nunca estime.
 - Rating técnico não prevê visibilidade: ~84% das citações de IA vêm de terceiros. Diga isso
   ao entregar qualquer nota.
-- Conteúdo público Wibx passa pelo gate de `references/compliance_wbx.md` e sai marcado
+- Conteúdo público Wibx passa pelo gate de `references/compliance_wbx.md` (sem o documento do
+  Maestro, pare e peça) e sai marcado
   "⚠ requer revisão humana antes de publicar".
 - Correção em código segue a regra de branch/PR do repo do site; nunca direto na main.

@@ -1,7 +1,7 @@
-# Notas de melhoria: draft vs doc-casa Cimed
+# Notas de melhoria: draft vs doc-casa
 
-Comparação do smoke-test (`blueprints/CIMED/BLUEPRINT_CIMED.notion.md`) contra o doc real
-autoral (Matheus Domm, Notion 39ecef37). Fonte para iterar a skill. Data: 2026-07-17.
+Comparação do smoke-test da skill contra um documento real feito à mão. Fonte para iterar a
+skill. Data: 2026-07-17.
 
 ## Veredito
 
@@ -13,24 +13,21 @@ personalidades e matriz marca x rede.
 ## 2 causas-raiz
 
 - **A) Fase 0 não puxou dados internos** (precificação, cases, catálogo de produtos com UAU
-  Caixa) e caiu no fallback template de 2 linhas. Corrigir `config.md` com fallback rico fecha
-  os 3 gaps de maior impacto de uma vez.
+  Caixa) e caiu no template de 2 linhas. Garantir o acesso à fonte na Fase 0
+  fecha os 3 gaps de maior impacto de uma vez.
 - **B) Montagem do prompt-3 achata em prosa** dados estruturados que o diagnóstico já capturou
   (matriz marca x rede, personalidades com quote). Fix: prompt-3 renderiza TABELA a partir dos
   artefatos, não re-resume.
 
 ## 12 melhorias acionáveis (ranqueadas, generalizáveis)
 
-1. **Precificação completa no config como fallback**, não 2 linhas. Lista default: clique
-   R$ 0,40, lead R$ 25, pesquisa R$ 1,50, view R$ 0,10 a 0,15, like R$ 0,08, DM R$ 0,50,
-   download R$ 2,50. Arquivo: `config.md` + Fase 0. (Draft shipou 5 de 7 linhas vazias.)
-2. **Tabela de cases como requisito duro, com fallback numérico no config**. Sebrae/
-   Americanas/Banco Pan com volume, custo WiBX, custo mercado, economia %. Proibir tabela de
-   cases vazia. Arquivo: `config.md`, `prompt-2-mercado.md` secao 5.
+1. **Precificação completa, lida da fonte na Fase 0**, com as 7 linhas do schema. Preço não
+   mora no repo. Arquivo: `config.md` + Fase 0. (Draft saiu com 5 de 7 linhas vazias.)
+2. **Tabela de cases como requisito duro**, lida da fonte, com volume, custo WiBX, custo
+   mercado, economia %. Proibir tabela de cases vazia. Arquivo: `config.md`, `prompt-2-mercado.md` secao 5.
 3. **Expandir catálogo de produtos WiBX no prompt-3 + forçar mapeamento por iniciativa**.
    Adicionar UAU Caixa (loyalty CAIXA), reforçar WBCS/TKN Driver/PTWAE/Seller Token Layer.
-   Instrução: mapear produto NOMEADO a cada iniciativa (ex: Meu Carmed = Wallet API + TKN
-   Driver). Arquivo: `prompt-3-cruzamento.md`.
+   Instrução: mapear produto NOMEADO a cada iniciativa. Arquivo: `prompt-3-cruzamento.md`.
 4. **Pesquisar campanhas em curso do cliente e ancorar Frente 1 nelas por nome**. Novo alvo
    de research no diagnóstico: "ações/ativações agora" (promos, votações, licenciados, TV
    tie-ins). Arquivo: `prompt-1-diagnostico.md` (nova subsecao) + `prompt-3` frentes.
@@ -63,8 +60,7 @@ personalidades e matriz marca x rede.
 
 - Sourcing: fonte+ano em tudo, câmbio explícito e datado, coluna confiança, proxies
   sinalizados. Doc-casa é mais solto (números redondos sem fonte).
-- Financeiro atual: draft tem a virada de 2025 (lucro -30%, Ebitda 16% vs 21%, caixa negativo,
-  Fitch AA(bra), dívida 3,7x, ICMS-ST R$ 590 mi). Doc-casa lê 2024 otimista.
+- Financeiro atual: o draft traz a virada do último ano; o doc-casa lia o ano anterior.
 - Regulação por plataforma: draft detalha Meta/Google/TikTok BR; doc-casa é mais narrativo.
 
 Conclusão de design: manter rigor de pesquisa nos artefatos intermediários e no report de

@@ -26,7 +26,7 @@ grep -rniE '\b(probably fine|should be enough|por ora|talvez seja)\b' <scope>
 | Hit | Verdict |
 |---|---|
 | `used to compare what git returned` | keep — *employed to*, not *formerly* |
-| `compliance_wbx.md §10` | keep — a committed document owning its numbering |
+| `gotchas_2026.md §1` | keep — a committed document owning its numbering |
 | `no longer matches CRED_PATTERN` in a runtime failure message | keep — runtime state, not repository history |
 | `#[allow(dead_code)] // no caller until the wiring lands` | keep — suppression justification, required |
 | `measured 22.45s without the index, 0.068s with` | keep — measured bound, provenance load-bearing |

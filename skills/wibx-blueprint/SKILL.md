@@ -1,7 +1,7 @@
 ---
 name: wibx-blueprint
 description: >-
-  Gera o documento WiBX Project Blueprint completo (padrão house, equivalente ao doc Cimed)
+  Gera o documento WiBX Project Blueprint completo (padrão house)
   a partir de 2 parâmetros: o link da homepage da empresa alvo e a URL da página Notion destino.
   Orquestra 3 fases encadeadas de deep research (Diagnóstico, Mercado e Custos, Cruzamento de
   Oportunidades) com subagents paralelos para economizar tokens, e escreve o resultado final
@@ -43,7 +43,7 @@ Faltando um dos dois, pergunte antes de começar.
 3. Buscar dados internos WiBX: leia `references/config.md` e faça notion-fetch das URLs de
    precificação e cases. Puxar a planilha de precificação COMPLETA (as 7 linhas do schema em
    config.md, não só clique e lead) e a tabela de cases COM números. URL placeholder ou fetch
-   falhou: tente notion-search. Nada encontrado: use o fallback nível 2 e registre a
+   falhou: tente notion-search. Nada encontrado: não use preço de memória; registre a
    precificação incompleta e os cases sem número como BLOQUEADORES de qualidade no report
    final (não são GAPs menores: derrubam a força do doc para board).
 4. Crie o diretório de trabalho `blueprints/<EMPRESA_ALVO>/` no cwd. Os artefatos

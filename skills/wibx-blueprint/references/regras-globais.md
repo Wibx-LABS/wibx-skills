@@ -64,7 +64,7 @@ Ler o spec `notion://docs/enhanced-markdown-spec` antes de escrever. Padrões da
 - Tabela de canais oficiais na seção "Quem é a empresa": colunas "CANAL" e "LINK" em CAPS
   bold, colgroup 225/444, emoji por tipo de canal. Pesquisar canais reais antes. Canais não
   encontrados: não listar no doc, reportar no chat.
-- Emoji por linha nas tabelas de marca e de vertical (💄 Carmed, 💊 Lavitan, 🧴 higiene).
+- Emoji por linha nas tabelas de marca e de vertical (💄 beleza, 💊 saúde, 🧴 higiene).
 - `fit-page-width="true"` em toda tabela larga (benchmark, matriz, verticais).
 - Fences de diagrama plain text usam a tag de linguagem ```plain text (não fence pelada).
 - Callout "o que fura no board" / "resposta ao CFO" usa ícone 🥷 (assinatura da casa, amarra

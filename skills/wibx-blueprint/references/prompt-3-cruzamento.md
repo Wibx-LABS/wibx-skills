@@ -75,7 +75,7 @@ A virada de chave, o problema em blocos de dores, plain text da definição do p
 ### 🧩 As frentes detalhadas (toggle)
 
 Cada frente com tabela iniciativa/como o WBX entra e diagrama plain text de exemplo (fence com
-tag ```plain text). Cada iniciativa mapeia um PRODUTO WiBX nomeado (ex: "Meu Carmed = WBX
+tag ```plain text). Cada iniciativa mapeia um PRODUTO WiBX nomeado (ex: "Meu App = WBX
 Wallet API + TKN Driver"), não mecânica genérica. Ancorar as iniciativas nas campanhas em
 curso do cliente levantadas na Fase 1 (nome próprio da ação), não em exemplos abstratos.
 

@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|
 | A | | | | | | | |
 
-> `Framing ok?` = resposta descreve a marca no framing-alvo do pack (utilidade/execução), não como ativo especulativo NEM em caixa errada da tri-negação (fidelidade · mídia tradicional · rede social · "um token"). Positivo com framing errado NÃO é vitória — marcar `framing_errado`; não pontua em Brand awareness.
+> `Framing ok?` = resposta descreve a marca no framing-alvo do pack (utilidade/execução), não como ativo especulativo NEM numa categoria que o documento de compliance nega (`references/compliance_wbx.md`). Positivo com framing errado NÃO é vitória — marcar `framing_errado`; não pontua em Brand awareness.
 
 ## Mapa de fontes citadas (a alavanca de PR)
 
