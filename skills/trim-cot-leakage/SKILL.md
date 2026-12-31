@@ -39,7 +39,7 @@ Unaided citation-hunting fails in both directions, deleting durable references w
 - **Measured bounds** — "(measured: 22.45s without the index, 0.068s with)". The provenance word *measured* is load-bearing.
 - **Runtime old/new states** — "the old connection drains before the new one accepts" is lifecycle, not history.
 - **Epistemic status markers** — "not verified", "hypothesis", "does not reproduce", "assumed". **Never trim these.** Cutting a hedge that marks what was actually checked turns a guess into a claim, which is the one edit that costs more than it saves.
-- **Section references into committed documents** — `compliance_wbx.md §10` resolves at HEAD. The §-ban covers uncommitted drafts.
+- **Section references into committed documents** — `gotchas_2026.md §1` resolves at HEAD. The §-ban covers uncommitted drafts.
 - **Project voice** — "we" as project voice; an Alternatives-considered section.
 
 ## Workflow

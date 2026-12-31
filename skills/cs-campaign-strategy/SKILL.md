@@ -62,8 +62,8 @@ Pesquisa · Shopping · Grupo VIP · posições de HOME (banners) · LP.
 
 <!-- TODO(time-CS): completar limites das demais mecânicas conforme a documentação oficial. -->
 
-Toda copy proposta já sai contada dentro do limite. Recompensa: padrão 5 Wibx por engajamento
-(exceção exige aprovação — ver `cs-budgeter`).
+Toda copy proposta já sai contada dentro do limite. Recompensa: a padrão
+vigente, confirmada no dia (exceção exige aprovação — ver `cs-budgeter`).
 
 ## Triagem por tamanho (define quem executa)
 

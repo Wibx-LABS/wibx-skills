@@ -32,16 +32,7 @@ não só clique e lead. Linha faltando na fonte vira GAP no artefato e bloqueado
 
 1. URL placeholder ou notion-fetch falhou: notion-search por "precificação WiBX" e
    "cases WiBX"; validar que a página encontrada é mesmo a fonte certa antes de usar.
-2. Nada encontrado: usar os valores mínimos conhecidos abaixo, marcar as demais linhas como
-   GAP, e reportar no chat como bloqueador de qualidade (precificação incompleta e cases sem
-   número derrubam a força do doc para board).
-
-## Valores mínimos conhecidos (fallback nível 2, só se o Notion falhar)
-
-| Métrica | Preço WiBX |
-|---|---|
-| Clique em link | R$ 0,40 |
-| Lead/cadastro | R$ 25,00 |
-
-As demais 5 linhas de precificação e todos os números de cases vêm do Notion. Sem eles, o
-doc sai incompleto por definição, sinalizar claramente.
+2. Nada encontrado: peça a planilha à pessoa. Sem ela, marque as linhas como GAP e reporte no
+   chat como bloqueador de qualidade (precificação incompleta e cases sem número derrubam a
+   força do doc para board). Nunca preencha preço de memória: preço muda e não mora neste
+   repo, que é público.

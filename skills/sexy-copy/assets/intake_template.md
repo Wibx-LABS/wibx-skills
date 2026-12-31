@@ -64,8 +64,7 @@ Use este template quando o briefing recebido é incompleto. **Pergunte de forma 
 
 - Qual WL (Wibx, BORA, Music Lovers, Gate0, WomanX, Amplyfiq, Uau CAIXA)?
 - É copy para canal interno ou externo?
-- Há referência regulatória obrigatória?
-- Citação obrigatória do Lei 14.478/2022?
+- O documento de compliance do Maestro foi lido? Ele pede referência regulatória nesta peça?
 
 ---
 

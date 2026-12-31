@@ -167,13 +167,7 @@ Pare e peça input do humano antes de gerar quando:
 
 ## Compliance — vocabulário WIBX LABS (quando aplicável)
 
-Se o conteúdo é institucional Wibx (BORA, MINU, AMOS, ACSOS, Music Lovers, Gate0, WomanX, Amplyfiq, Uau CAIXA), aplique:
-
-- "valor demonstrado" → "transparência operacional"
-- "investimentos ESG" → "iniciativas ESG"
-- "retorno" → "resultado operacional"
-
-**Nunca** descreva WBX como investimento/valorização/ROI/yield/ativo especulativo.
+Se o conteúdo é institucional Wibx ou de uma marca do ecossistema, leia antes o documento de compliance no conector Maestro: `read_canon` com `doc_name: "onboarding:doc:compliance"`, no white label Wibx. Aplique as substituições e proibições de lá. Sem o documento, pare e peça; nunca aplique de memória.
 
 Não se aplica a personas/simulações genéricas sem ligação ao ecossistema Wibx.
 

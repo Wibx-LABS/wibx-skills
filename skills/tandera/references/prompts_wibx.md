@@ -1,8 +1,8 @@
 # Pack de prompts Wibx — conjunto canônico de SoV
 
-> v1.1 (2026-08-06), sincronizado com a Bíblia Wibx 2026-08-06 (canon vivo): BORA/Music Lovers = **comunidades/apps próprios do Hub** (não "WLs"; Whitelabel é plano contratado, nenhum WL público nomeado); Iuby = vertical de games, todo roster pré-lançamento; Gate0/WomanX/Amplyfiq NÃO existem; Uau Caixa = programa parceiro da Caixa via BORA. v1.0 (2026-08-02) derivou do baseline audit de 2026-05-04. Núcleo ★ = 10 queries já medidas na lente Claude+web (baseline 2026-08-02, n=1 exploratório — ciclo 1 oficial deve re-rodar com n=5).
+> v1.2. Núcleo ★ = 10 queries já medidas na lente Claude+web (baseline 2026-08-02, n=1 exploratório — ciclo 1 oficial deve re-rodar com n=5).
 >
-> **Framing-alvo global**: Wibx = "Sistema Operacional da Economia da Atenção". Tríade canônica: **É** — o Sistema Operacional da Economia da Atenção · **Vende** — Prova de Comportamento™ (*Proof of Behavior*) · **Se compra** — o ato verificado (X1 = ato premium); "atos, não cliques". WBX = token de UTILIDADE, execução e prova — NUNCA investimento/yield/"vai subir". `framing_errado` = descrever a marca como cripto-de-investimento OU encaixá-la em qualquer das quatro caixas erradas da tri-negação canônica ("o que a Wibx NÃO é"): **programa de fidelidade · mídia tradicional · rede social · "um token"** — mesmo com sentimento positivo.
+> **Framing-alvo global**: o posicionamento sai do documento de compliance no Maestro (`references/compliance_wbx.md` §1), lido no início do ciclo; o status de cada marca do ecossistema, confirme com a pessoa. Se a tabela abaixo divergir do documento, vale o documento. `framing_errado` = descrever a marca como investimento OU numa categoria que o documento nega, mesmo com sentimento positivo.
 
 ## Família A — Brand awareness
 
