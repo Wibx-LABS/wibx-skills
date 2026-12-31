@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.9.0...wibx-skills-v0.9.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* skills só com o método, valores e regras lidos no Maestro ([#85](https://github.com/Wibx-LABS/wibx-skills/issues/85)) ([dd6d252](https://github.com/Wibx-LABS/wibx-skills/commit/dd6d252ea717ae56ee37ccfffb0284519689da15))
+
 ## [0.9.0](https://github.com/Wibx-LABS/wibx-skills/compare/wibx-skills-v0.8.0...wibx-skills-v0.9.0) (2026-12-28)
 
 
