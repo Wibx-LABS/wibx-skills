@@ -46,7 +46,7 @@ Antes de escrever uma linha, decida o modo.
 - Pedro indicar que a copy é institucional / vai pra canal Wibx
 - Diretório de trabalho indicar contexto Wibx (`/Desktop/LABS/`, `WIBX LABS/`, etc.)
 
-No modo Wibx, leia o documento de compliance **inteiro** ANTES de escrever: no conector Maestro, `read_canon` com `doc_name: "onboarding:doc:compliance"`, no white label Wibx. Sem ele, **pare e peça**: não escreva sobre a Wibx nem sobre o token dela de memória. Violar compliance é falha grave. O passo a passo e o gate estão na **§10**.
+No modo Wibx, leia o documento de compliance **inteiro** ANTES de escrever: no conector Maestro, `read_canon` com `doc_name: "onboarding:doc:compliance"` e depois com `doc_name: "regras-de-comunicacao-wibx"`, no white label Wibx. Sem ele, **pare e peça**: não escreva sobre a Wibx nem sobre o token dela de memória. Violar compliance é falha grave. O passo a passo e o gate estão na **§10**.
 
 **Modo Genérico** — qualquer outra coisa. Sem amarras de compliance Wibx, mas o resto da skill (frameworks, voz, VS) continua valendo.
 

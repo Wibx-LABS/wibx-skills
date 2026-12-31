@@ -9,16 +9,18 @@ Vale para o modo conteúdo da `tandera` e para o modo Wibx da `sexy-copy`.
    white label Wibx (o código vai em `white_label`; `list_white_labels` mostra os seus).
 2. Se o documento não aparecer, ache a marca Wibx com `list_brands` e repita com o
    `enterprise_id` dela em `profile`.
-3. Leia o documento **inteiro**, na hora. Nunca use de memória, de outra conversa ou de uma
+3. Leia também `regras-de-comunicacao-wibx`, o complemento: frases oficiais, ressalvas de números,
+   regras de games e fecho de peça.
+4. Leia os dois documentos **inteiros**, na hora. Nunca use de memória, de outra conversa ou de uma
    cópia antiga desta skill.
 
-**Sem o documento (Maestro não conectado, sem acesso, documento ausente): pare e peça.** Peça à
+**Sem os documentos (Maestro não conectado, sem acesso, documento ausente): pare e peça.** Peça à
 pessoa que conecte o Maestro ou consiga o texto com quem cuida do compliance. Não escreva a
 peça "por enquanto", nem com aviso.
 
 ## 2. Gate antes de entregar
 
-- [ ] O documento foi lido nesta conversa, inteiro
+- [ ] Os dois documentos foram lidos nesta conversa, inteiros
 - [ ] Nenhum termo proibido, inclusive em sentido figurado; toda substituição obrigatória feita
 - [ ] Toda proibição, tema proibido e linguagem por camada conferidos
 - [ ] Regra do canal de destino conferida

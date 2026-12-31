@@ -167,7 +167,7 @@ Pare e peça input do humano antes de gerar quando:
 
 ## Compliance — vocabulário WIBX LABS (quando aplicável)
 
-Se o conteúdo é institucional Wibx ou de uma marca do ecossistema, leia antes o documento de compliance no conector Maestro: `read_canon` com `doc_name: "onboarding:doc:compliance"`, no white label Wibx. Aplique as substituições e proibições de lá. Sem o documento, pare e peça; nunca aplique de memória.
+Se o conteúdo é institucional Wibx ou de uma marca do ecossistema, leia antes o documento de compliance no conector Maestro: `read_canon` com `doc_name: "onboarding:doc:compliance"` e depois com `doc_name: "regras-de-comunicacao-wibx"`, no white label Wibx. Aplique as substituições e proibições de lá. Sem o documento, pare e peça; nunca aplique de memória.
 
 Não se aplica a personas/simulações genéricas sem ligação ao ecossistema Wibx.
 
